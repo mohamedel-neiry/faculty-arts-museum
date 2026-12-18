@@ -148,7 +148,7 @@ void main() {
 
     final Finder list = find.byType(Scrollable).first;
     final Finder englishChip = segment('language-segmented', 'English');
-    final Finder lastEntry = find.byKey(const ValueKey('developer-credit'));
+    final Finder lastEntry = find.byKey(const ValueKey('footer-settings'));
 
     // Scroll through the whole page in Arabic so every section is laid out.
     await tester.scrollUntilVisible(lastEntry, 200, scrollable: list);
@@ -164,6 +164,10 @@ void main() {
     expect(directionOf(tester), TextDirection.ltr);
     await tester.scrollUntilVisible(lastEntry, 200, scrollable: list);
     expect(tester.takeException(), isNull);
+    // Let the scroll fully settle before navigating away: a route change
+    // started while the Scrollable's own semantics update is still in
+    // flight can race Flutter's semantics-tree build for the new page.
+    await tester.pumpAndSettle();
 
     // The home page, at the same size, in English: scrolled to the footer.
     await tester.tap(find.byKey(const ValueKey('brand-home')));
