@@ -8,6 +8,7 @@ import '../../models/artifact.dart';
 import '../../providers/admin_artifact_providers.dart';
 import '../../routing/app_routes.dart';
 import '../../theme/app_tokens.dart';
+import '../../theme/museum_colors.dart';
 import '../../widgets/admin/admin_audio_editor.dart';
 import '../../widgets/glass/glass_button.dart';
 import '../../widgets/glass/glass_card.dart';
@@ -218,7 +219,16 @@ class _AdminArtifactEditorScreenState extends ConsumerState<AdminArtifactEditorS
                   const SizedBox(height: AppSpacing.md),
                   Semantics(
                     liveRegion: true,
-                    child: Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Icon(Icons.error_outline, size: 20, color: Theme.of(context).colorScheme.error),
+                        const SizedBox(width: AppSpacing.sm),
+                        Expanded(
+                          child: Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
                 const SizedBox(height: AppSpacing.xl),
@@ -250,7 +260,22 @@ class _AdminArtifactEditorScreenState extends ConsumerState<AdminArtifactEditorS
   Widget _buildAudioSection(AppLocalizations l10n) {
     final String? id = widget.artifactId;
     if (id == null) {
-      return GlassCard(child: Text(l10n.adminAudioUnavailableBeforeSave));
+      final MuseumColors colors = MuseumColors.of(context);
+      return GlassCard(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(Icons.info_outline, size: 20, color: colors.accentGold),
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: Text(
+                l10n.adminAudioUnavailableBeforeSave,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: colors.mutedText),
+              ),
+            ),
+          ],
+        ),
+      );
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

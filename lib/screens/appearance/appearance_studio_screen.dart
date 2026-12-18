@@ -172,14 +172,15 @@ class _AppearanceStudioScreenState extends ConsumerState<AppearanceStudioScreen>
               const SizedBox(height: AppSpacing.lg),
               controls,
               const SizedBox(height: AppSpacing.lg),
-              // A quieter "card" material (not `floating`, reserved for
-              // navigation/dialogs/sheets) for this repeated action strip:
-              // the preview panel above is already a full `floating` glass
-              // surface, and this screen is specifically about glass
-              // rendering, so a second heavy blur pass right under it would
-              // read as excessive rather than calm (DESIGN_SYSTEM.md §1, §6).
+              // The quietest material (`crystal`, "inline panels, grouped
+              // controls") for this repeated action strip: the preview panel
+              // above is already a full `floating` glass surface (reserved
+              // for navigation/dialogs/sheets), and this screen is
+              // specifically about glass rendering, so a second heavy blur
+              // pass right under it would read as excessive rather than calm
+              // (DESIGN_SYSTEM.md §1, §6).
               GlassContainer(
-                material: GlassMaterial.liquid,
+                material: GlassMaterial.crystal,
                 borderRadius: BorderRadius.circular(AppRadii.lg),
                 padding: const EdgeInsets.all(AppSpacing.md),
                 child: actions.build(context, suffix: '-end', includeRestore: false),
