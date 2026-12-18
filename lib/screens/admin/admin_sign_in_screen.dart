@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart' show debugPrint, kDebugMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,9 +8,13 @@ import '../../core/utils/sign_in_validators.dart';
 import '../../localization/generated/app_localizations.dart';
 import '../../providers/auth_providers.dart';
 import '../../routing/app_routes.dart';
+import '../../services/auth_service.dart';
 import '../../theme/app_tokens.dart';
+import '../../theme/glass_theme.dart';
+import '../../theme/museum_colors.dart';
 import '../../widgets/glass/glass_button.dart';
 import '../../widgets/glass/glass_card.dart';
+import '../../widgets/glass/glass_container.dart';
 import '../../widgets/glass/glass_scaffold.dart';
 import '../../widgets/glass/glass_section_header.dart';
 import '../../widgets/glass/glass_text_field.dart';
@@ -68,10 +73,18 @@ class _AdminSignInScreenState extends ConsumerState<AdminSignInScreen> {
       // invalidated, so submitting again retries it.
       if (ref.read(firebaseInitProvider).hasError) ref.invalidate(firebaseInitProvider);
       await ref.read(firebaseInitProvider.future);
-      await ref.read(authServiceProvider).signIn(email: _email.text, password: _password.text);
+      final AuthService authService = ref.read(authServiceProvider);
+      await authService.signIn(email: _email.text, password: _password.text);
+      if (kDebugMode) {
+        // The UID is what must match an `admins/{uid}` document in the
+        // Firebase Console for this account to pass AdminGuard — never the
+        // email or password, which this never logs.
+        debugPrint('[AdminSignIn] Firebase Auth succeeded, uid=${authService.currentUser?.uid}');
+      }
       if (mounted) context.go(AdminSignInScreen.returnLocation(widget.from));
     } on FirebaseAuthException catch (e) {
       if (!mounted) return;
+      if (kDebugMode) debugPrint('[AdminSignIn] sign-in failed: code=${e.code}');
       setState(() => _error = _friendlyError(l10n, e.code));
     } catch (_) {
       if (!mounted) return;
@@ -97,6 +110,7 @@ class _AdminSignInScreenState extends ConsumerState<AdminSignInScreen> {
     // wait for it (a listen: this screen never rebuilds when it resolves).
     ref.listen(firebaseInitProvider, (previous, next) {});
     final AppLocalizations l10n = AppLocalizations.of(context);
+    final MuseumColors colors = MuseumColors.of(context);
     return GlassScaffold(
       title: Text(l10n.adminSignInTitle),
       body: Center(
@@ -111,6 +125,23 @@ class _AdminSignInScreenState extends ConsumerState<AdminSignInScreen> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   mainAxisSize: MainAxisSize.min,
                   children: [
+                    Center(
+                      child: GlassContainer(
+                        material: GlassMaterial.crystal,
+                        borderRadius: BorderRadius.circular(AppRadii.pill),
+                        fill: colors.accentGold.withValues(alpha: 0.10),
+                        edgeColor: colors.accentGold.withValues(alpha: 0.35),
+                        showShadow: false,
+                        blurBackdrop: false,
+                        child: SizedBox.square(
+                          dimension: 56,
+                          child: ExcludeSemantics(
+                            child: Icon(Icons.admin_panel_settings_outlined, color: colors.accentGold, size: 26),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.lg),
                     GlassSectionHeader(title: l10n.adminSignInTitle, subtitle: l10n.adminSignInSubtitle),
                     const SizedBox(height: AppSpacing.lg),
                     GlassTextFormField(
@@ -121,6 +152,7 @@ class _AdminSignInScreenState extends ConsumerState<AdminSignInScreen> {
                       textInputAction: TextInputAction.next,
                       autofillHints: const [AutofillHints.email],
                       textDirection: TextDirection.ltr,
+                      prefixIcon: Icons.alternate_email,
                       validator: (value) => SignInValidators.email(value, l10n),
                     ),
                     const SizedBox(height: AppSpacing.md),
@@ -132,6 +164,7 @@ class _AdminSignInScreenState extends ConsumerState<AdminSignInScreen> {
                       textInputAction: TextInputAction.done,
                       autofillHints: const [AutofillHints.password],
                       textDirection: TextDirection.ltr,
+                      prefixIcon: Icons.lock_outline,
                       onFieldSubmitted: (_) => _submit(),
                       validator: (value) => SignInValidators.password(value, l10n),
                     ),
@@ -139,9 +172,18 @@ class _AdminSignInScreenState extends ConsumerState<AdminSignInScreen> {
                       const SizedBox(height: AppSpacing.md),
                       Semantics(
                         liveRegion: true,
-                        child: Text(
-                          _error!,
-                          style: TextStyle(color: Theme.of(context).colorScheme.error),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Icon(Icons.error_outline, size: 20, color: Theme.of(context).colorScheme.error),
+                            const SizedBox(width: AppSpacing.sm),
+                            Expanded(
+                              child: Text(
+                                _error!,
+                                style: TextStyle(color: Theme.of(context).colorScheme.error),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ],
