@@ -596,6 +596,7 @@ class _Header extends StatelessWidget {
               key: const ValueKey('collection-count'),
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
               decoration: BoxDecoration(
+                color: colors.accentGold.withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(AppRadii.pill),
                 border: Border.all(color: colors.accentGold.withValues(alpha: 0.45)),
               ),

@@ -9,6 +9,8 @@ import '../../providers/admin_artifact_providers.dart';
 import '../../providers/auth_providers.dart';
 import '../../routing/app_routes.dart';
 import '../../theme/app_tokens.dart';
+import '../../theme/glass_theme.dart';
+import '../../theme/museum_colors.dart';
 import '../../widgets/glass/glass_button.dart';
 import '../../widgets/glass/glass_card.dart';
 import '../../widgets/glass/glass_dashboard_card.dart';
@@ -162,26 +164,47 @@ class _RecentArtifactTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
+    final MuseumColors colors = MuseumColors.of(context);
+    final GlassTheme glass = GlassTheme.of(context);
     final DateTime? updated = artifact.updatedAt;
     return GlassCard(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.smd),
       onTap: () => context.go(AppRoute.adminArtifactEdit.path.replaceFirst(':${AppRoute.artifactIdParam}', artifact.id)),
       child: Row(
         children: [
-          Icon(
-            artifact.published ? Icons.check_circle_outline : Icons.edit_note,
-            size: 20,
-            color: Theme.of(context).colorScheme.primary,
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: glass.fillFor(GlassLevel.subtle),
+              borderRadius: BorderRadius.circular(AppRadii.smd),
+              border: Border.all(color: glass.edge),
+            ),
+            child: SizedBox.square(
+              dimension: 40,
+              child: ExcludeSemantics(
+                child: Icon(
+                  artifact.published ? Icons.check_circle_outline : Icons.edit_note,
+                  size: 20,
+                  color: colors.accentGold,
+                ),
+              ),
+            ),
           ),
           const SizedBox(width: AppSpacing.sm),
           Expanded(
-            child: Text(artifact.nameAr, maxLines: 1, overflow: TextOverflow.ellipsis),
+            child: Text(
+              artifact.nameAr,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
           ),
-          if (updated != null)
+          if (updated != null) ...[
+            const SizedBox(width: AppSpacing.sm),
             Text(
               DateFormat.yMd(l10n.localeName).format(updated),
-              style: Theme.of(context).textTheme.bodySmall,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(color: colors.mutedText),
             ),
+          ],
         ],
       ),
     );

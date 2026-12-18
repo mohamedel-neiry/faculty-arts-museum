@@ -79,7 +79,8 @@ class _AdminArtifactsListScreenState extends ConsumerState<AdminArtifactsListScr
             ),
             const SizedBox(height: AppSpacing.sm),
             Wrap(
-              spacing: AppSpacing.xs,
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.xs,
               children: [
                 GlassChip(
                   label: l10n.adminFilterAll,
@@ -169,11 +170,13 @@ class _ArtifactRow extends ConsumerWidget {
               ],
             ),
           ),
+          const SizedBox(width: AppSpacing.sm),
           GlassChip(
             label: artifact.published ? l10n.adminFilterPublished : l10n.adminFilterDrafts,
             selected: artifact.published,
             onPressed: () => ref.read(adminArtifactRepositoryProvider).setPublished(artifact.id, !artifact.published),
           ),
+          const SizedBox(width: AppSpacing.sm),
           GlassIconButton(
             icon: Icons.delete_outline,
             tooltip: l10n.adminDeleteConfirmAction,

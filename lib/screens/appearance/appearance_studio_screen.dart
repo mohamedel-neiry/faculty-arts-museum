@@ -172,8 +172,14 @@ class _AppearanceStudioScreenState extends ConsumerState<AppearanceStudioScreen>
               const SizedBox(height: AppSpacing.lg),
               controls,
               const SizedBox(height: AppSpacing.lg),
+              // A quieter "card" material (not `floating`, reserved for
+              // navigation/dialogs/sheets) for this repeated action strip:
+              // the preview panel above is already a full `floating` glass
+              // surface, and this screen is specifically about glass
+              // rendering, so a second heavy blur pass right under it would
+              // read as excessive rather than calm (DESIGN_SYSTEM.md §1, §6).
               GlassContainer(
-                material: GlassMaterial.floating,
+                material: GlassMaterial.liquid,
                 borderRadius: BorderRadius.circular(AppRadii.lg),
                 padding: const EdgeInsets.all(AppSpacing.md),
                 child: actions.build(context, suffix: '-end', includeRestore: false),
@@ -451,7 +457,10 @@ class _StyleSection extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, constraints) {
           const double spacing = AppSpacing.smd;
-          final int columns = ((constraints.maxWidth + spacing) / (170 + spacing)).floor().clamp(2, 5);
+          // Allow a single, full-width column on the narrowest phones (320 px):
+          // forcing a 2-column minimum there squeezed each card to ~120 px,
+          // crowding the miniature, name and hint text (DESIGN_SYSTEM.md §5/§11).
+          final int columns = ((constraints.maxWidth + spacing) / (170 + spacing)).floor().clamp(1, 5);
           final double width = (constraints.maxWidth - spacing * (columns - 1)) / columns;
           return Semantics(
             container: true,

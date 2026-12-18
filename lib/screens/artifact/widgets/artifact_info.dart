@@ -428,7 +428,7 @@ class ArtifactCatalogueReference extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.menu_book_outlined, size: 18, color: colors.accentGold),
+          Icon(Icons.menu_book_outlined, size: 20, color: colors.accentGold),
           const SizedBox(width: AppSpacing.smd),
           Expanded(
             child: Column(

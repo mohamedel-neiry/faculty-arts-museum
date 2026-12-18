@@ -172,7 +172,7 @@ class _RowInfo extends StatelessWidget {
       display: true,
       maxLines: 2,
       overflow: TextOverflow.ellipsis,
-      style: theme.textTheme.titleMedium?.copyWith(fontSize: 17, fontWeight: FontWeight.w600),
+      style: theme.textTheme.titleMedium,
     );
     final Widget? noteLine = note == null
         ? null

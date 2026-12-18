@@ -12,6 +12,7 @@ import '../../../providers/settings_provider.dart';
 import '../../../routing/app_routes.dart';
 import '../../../theme/app_tokens.dart';
 import '../../../theme/app_typography.dart';
+import '../../../theme/glass_theme.dart';
 import '../../../theme/museum_colors.dart';
 import '../../../widgets/experience/experience_mode_selector.dart';
 import '../../../widgets/glass/glass_button.dart';
@@ -39,7 +40,12 @@ class SettingsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final MuseumColors colors = MuseumColors.of(context);
+    final GlassTheme glass = GlassTheme.of(context);
     return GlassCard(
+      // Grouped controls (DESIGN_SYSTEM.md §6): crystal, the lightest
+      // material, instead of the card-level "liquid" glass — calmer, and
+      // cheaper to stack eleven of down one page.
+      material: GlassMaterial.crystal,
       padding: EdgeInsets.all(WindowClass.of(context).isMobile ? AppSpacing.md : AppSpacing.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -47,7 +53,20 @@ class SettingsSection extends StatelessWidget {
         children: [
           Row(
             children: [
-              ExcludeSemantics(child: Icon(icon, size: 22, color: colors.accentGold)),
+              // Same 40 px icon-tile treatment as the rows below it
+              // (GlassSettingsTile), so the section header reads as part of
+              // the same icon vocabulary rather than a bare icon.
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  color: glass.fillFor(GlassLevel.subtle),
+                  borderRadius: BorderRadius.circular(AppRadii.smd),
+                  border: Border.all(color: glass.edge),
+                ),
+                child: SizedBox.square(
+                  dimension: 36,
+                  child: ExcludeSemantics(child: Icon(icon, size: 18, color: colors.accentGold)),
+                ),
+              ),
               const SizedBox(width: AppSpacing.smd),
               Expanded(
                 child: Semantics(header: true, child: Text(title, style: Theme.of(context).textTheme.titleLarge)),

@@ -180,7 +180,12 @@ class _SearchScreenState extends State<SearchScreen> {
                 EditorialHeading(eyebrow: l10n.searchEyebrow, title: l10n.searchTitle, large: true),
                 const SizedBox(height: AppSpacing.xl),
                 GlassContainer(
-                  material: GlassMaterial.liquid,
+                  // An inline panel of grouped controls (field, scope, fields
+                  // list), not a card — crystal is the quiet material DESIGN_SYSTEM.md
+                  // §6 reserves for that, and it avoids stacking a second,
+                  // more prominent glass layer directly around the field's
+                  // own liquid glass pill.
+                  material: GlassMaterial.crystal,
                   borderRadius: BorderRadius.circular(AppRadii.xl),
                   padding: EdgeInsets.all(window.isMobile ? AppSpacing.md : AppSpacing.lg),
                   child: Column(

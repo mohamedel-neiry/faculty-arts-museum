@@ -521,7 +521,6 @@ class _AddSlotState extends State<_AddSlot> {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final ThemeData theme = Theme.of(context);
-    final MuseumColors colors = MuseumColors.of(context);
     final BorderRadius radius = BorderRadius.circular(AppRadii.lg);
     return Semantics(
       button: true,
@@ -534,11 +533,15 @@ class _AddSlotState extends State<_AddSlot> {
           borderRadius: radius,
           onTap: widget.onAdd,
           onHover: (value) => setState(() => _hover = value),
-          child: CustomPaint(
-            painter: _DashedBorderPainter(
-              color: (_hover ? theme.colorScheme.primary : colors.mutedText).withValues(alpha: _hover ? 0.7 : 0.45),
-              radius: AppRadii.lg,
-            ),
+          // DESIGN_SYSTEM.md §6: GlassMaterial.edge is the design system's own
+          // vocabulary for "hairline frames, outlines, decorative borders over
+          // the page" — a quiet rim with no fill and no blur. It replaces a
+          // bespoke dashed-line CustomPainter, which read as a generic
+          // dashboard placeholder rather than this app's own glass language.
+          child: GlassContainer(
+            material: GlassMaterial.edge,
+            borderRadius: radius,
+            edgeColor: _hover ? theme.colorScheme.primary : null,
             // Level with the images of the compared artifacts.
             child: Align(
               alignment: Alignment.topCenter,
@@ -575,29 +578,4 @@ class _AddSlotState extends State<_AddSlot> {
       ),
     );
   }
-}
-
-class _DashedBorderPainter extends CustomPainter {
-  const _DashedBorderPainter({required this.color, required this.radius});
-
-  final Color color;
-  final double radius;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final Paint paint = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.2;
-    final Path outline = Path()
-      ..addRRect(RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(radius)).deflate(0.6));
-    for (final metric in outline.computeMetrics()) {
-      for (double d = 0; d < metric.length; d += 10) {
-        canvas.drawPath(metric.extractPath(d, d + 5), paint);
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(_DashedBorderPainter oldDelegate) => oldDelegate.color != color || oldDelegate.radius != radius;
 }

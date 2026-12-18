@@ -40,7 +40,7 @@ class HomeHero extends StatelessWidget {
               height: height,
               child: const Padding(
                 padding: EdgeInsets.symmetric(vertical: AppSpacing.xl),
-                child: Entrance(index: 3, child: FacultyBuildingPhoto()),
+                child: Entrance(index: 4, child: FacultyBuildingPhoto()),
               ),
             ),
           ),
@@ -56,7 +56,7 @@ class HomeHero extends StatelessWidget {
           const SizedBox(height: AppSpacing.xl),
           SizedBox(
             height: artHeight,
-            child: const Entrance(index: 4, child: FacultyBuildingPhoto()),
+            child: const Entrance(index: 5, child: FacultyBuildingPhoto()),
           ),
         ],
       );
@@ -170,7 +170,7 @@ class _HeroText extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.md),
         Entrance(
-          index: 1,
+          index: 2,
           child: Text(
             '${l10n.facultyName} · ${l10n.universityName}',
             style: (window.isMobile ? theme.textTheme.titleMedium : theme.textTheme.titleLarge)?.copyWith(
@@ -180,14 +180,14 @@ class _HeroText extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.lg),
         Entrance(
-          index: 2,
+          index: 3,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 520),
             child: Text(l10n.homeHeroLead, style: theme.textTheme.bodyLarge?.copyWith(color: colors.mutedText)),
           ),
         ),
         SizedBox(height: window.isMobile ? AppSpacing.lg : AppSpacing.xl),
-        Entrance(index: 3, child: actions),
+        Entrance(index: 4, child: actions),
       ],
     );
   }
