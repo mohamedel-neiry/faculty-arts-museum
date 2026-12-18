@@ -89,10 +89,12 @@ class AboutHero extends StatelessWidget {
   }
 }
 
-/// The large pull-quote area. No quotation has been supplied, so it shows
-/// only a marked placeholder; nothing is invented.
-class PullQuotePlaceholder extends StatelessWidget {
-  const PullQuotePlaceholder({super.key});
+/// A quick overview of the museum: what it is, its founding idea, its
+/// history, what it holds, where it is, and a note for visitors — the
+/// official text supplied by the Faculty of Arts, shown where this section
+/// used to hold an unsupplied placeholder quotation.
+class MuseumOverview extends StatelessWidget {
+  const MuseumOverview({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -100,10 +102,17 @@ class PullQuotePlaceholder extends StatelessWidget {
     final MuseumColors colors = MuseumColors.of(context);
     final AppLocalizations l10n = AppLocalizations.of(context);
     final bool mobile = WindowClass.of(context).isMobile;
+    final List<(String title, String body)> facts = [
+      (l10n.aboutOverviewIdeaTitle, l10n.aboutOverviewIdeaBody),
+      (l10n.aboutOverviewHistoryTitle, l10n.aboutOverviewHistoryBody),
+      (l10n.aboutOverviewContentTitle, l10n.aboutOverviewContentBody),
+      (l10n.aboutOverviewLocationTitle, l10n.aboutOverviewLocationBody),
+      (l10n.aboutOverviewNoteTitle, l10n.aboutOverviewNoteBody),
+    ];
     return Semantics(
       container: true,
       child: Container(
-        key: const ValueKey('about-quote-placeholder'),
+        key: const ValueKey('about-overview'),
         padding: EdgeInsetsDirectional.only(
           start: mobile ? AppSpacing.lg : AppSpacing.xxl,
           top: AppSpacing.lg,
@@ -115,21 +124,17 @@ class PullQuotePlaceholder extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                ExcludeSemantics(child: Icon(Icons.format_quote, size: 40, color: colors.accentGold)),
-                const Spacer(),
-                const PlaceholderTag(),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.md),
             Text(
-              l10n.aboutQuotePlaceholder,
-              style: (mobile ? theme.textTheme.headlineSmall : theme.textTheme.headlineLarge)?.copyWith(
-                color: colors.mutedText,
-                fontStyle: FontStyle.italic,
-              ),
+              l10n.aboutOverviewLead,
+              style: (mobile ? theme.textTheme.headlineSmall : theme.textTheme.headlineMedium),
             ),
+            const SizedBox(height: AppSpacing.lg),
+            for (int i = 0; i < facts.length; i++) ...[
+              if (i > 0) const SizedBox(height: AppSpacing.md),
+              Text(facts[i].$1, style: AppTypography.eyebrow(context, color: colors.accentGold)),
+              const SizedBox(height: AppSpacing.xs),
+              Text(facts[i].$2, style: theme.textTheme.bodyLarge?.copyWith(color: colors.mutedText, height: 1.6)),
+            ],
           ],
         ),
       ),

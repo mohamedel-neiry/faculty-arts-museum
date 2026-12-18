@@ -2171,18 +2171,6 @@ abstract class AppLocalizations {
   /// **'This website presents the artifacts of the Faculty of Arts catalogue file, exactly as they are written in it.'**
   String get aboutHeroLead;
 
-  /// About page: tag marking a block whose official text has not been supplied.
-  ///
-  /// In en, this message translates to:
-  /// **'Placeholder'**
-  String get aboutPlaceholderTag;
-
-  /// About page: placeholder for the large pull quote (no quotation is invented).
-  ///
-  /// In en, this message translates to:
-  /// **'A quotation chosen by the Faculty of Arts will appear here.'**
-  String get aboutQuotePlaceholder;
-
   /// About page: eyebrow of the chapters section.
   ///
   /// In en, this message translates to:
@@ -5572,6 +5560,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Kafr El-Sheikh University is one of the distinguished educational institutions striving for excellence in education, scientific research and community service. The Faculty of Arts stands as a beacon of the humanities and cultural sciences, contributing to building cultural and intellectual awareness and preparing scholars capable of studying and preserving history and heritage. The Archaeology Museum at the faculty reflects this role, serving as a link between academic knowledge and the civilizational evidence that preserves the memory of the past for generations to come.'**
   String get aboutChapterFacultyBody;
+
+  /// About page: overview section, lead statement supplied by the Faculty of Arts (replaces the former unsupplied pull-quote placeholder).
+  ///
+  /// In en, this message translates to:
+  /// **'The Educational Archaeology Museum at the Faculty of Arts, Kafr El-Sheikh University, is an academic and training laboratory belonging to the Faculty\'s Department of Archaeology — not a tourist museum open to the public daily.'**
+  String get aboutOverviewLead;
+
+  /// About page: overview section, label of the core-idea fact.
+  ///
+  /// In en, this message translates to:
+  /// **'The core idea'**
+  String get aboutOverviewIdeaTitle;
+
+  /// About page: overview section, body of the core-idea fact.
+  ///
+  /// In en, this message translates to:
+  /// **'It was designed as a bridge between theoretical study and practical application for archaeology students, training them to read inscriptions, classify artefacts, and understand museum display methods.'**
+  String get aboutOverviewIdeaBody;
+
+  /// About page: overview section, label of the founding/development fact.
+  ///
+  /// In en, this message translates to:
+  /// **'Founding and development'**
+  String get aboutOverviewHistoryTitle;
+
+  /// About page: overview section, body of the founding/development fact.
+  ///
+  /// In en, this message translates to:
+  /// **'It first opened in August 2014, then was reopened and redeveloped in March 2022 in the presence of governorate and university leadership, and receives faculty students as well as university delegations and visitors.'**
+  String get aboutOverviewHistoryBody;
+
+  /// About page: overview section, label of the historical-content fact.
+  ///
+  /// In en, this message translates to:
+  /// **'Historical content'**
+  String get aboutOverviewContentTitle;
+
+  /// About page: overview section, body of the historical-content fact.
+  ///
+  /// In en, this message translates to:
+  /// **'It houses educational archaeological models and artefacts spanning various periods of Egyptian history — the Ancient Egyptian, Greco-Roman, and Islamic eras — helping students draw historical and artistic comparisons.'**
+  String get aboutOverviewContentBody;
+
+  /// About page: overview section, label of the location fact.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get aboutOverviewLocationTitle;
+
+  /// About page: overview section, body of the location fact.
+  ///
+  /// In en, this message translates to:
+  /// **'It is located inside the Faculty of Arts building on the Kafr El-Sheikh University campus.'**
+  String get aboutOverviewLocationBody;
+
+  /// About page: overview section, label of the visitor note.
+  ///
+  /// In en, this message translates to:
+  /// **'A note for visitors'**
+  String get aboutOverviewNoteTitle;
+
+  /// About page: overview section, body of the visitor note.
+  ///
+  /// In en, this message translates to:
+  /// **'The museum is educational and primarily intended for students and academic purposes; external visits require prior coordination with the Faculty administration and the Department of Archaeology.'**
+  String get aboutOverviewNoteBody;
 }
 
 class _AppLocalizationsDelegate

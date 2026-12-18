@@ -1160,12 +1160,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'يعرض هذا الموقع قطع ملف كتالوج كلية الآداب كما وردت فيه تمامًا.';
 
   @override
-  String get aboutPlaceholderTag => 'نص مؤقت';
-
-  @override
-  String get aboutQuotePlaceholder => 'سيظهر هنا اقتباس تختاره كلية الآداب.';
-
-  @override
   String get aboutChaptersEyebrow => 'حكاية المتحف';
 
   @override
@@ -3188,4 +3182,43 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get aboutChapterFacultyBody =>
       'تُعد جامعة كفر الشيخ من الصروح التعليمية المتميزة التي تسعى إلى تحقيق الريادة في التعليم والبحث العلمي وخدمة المجتمع، وتأتي كلية الآداب باعتبارها منارة للعلوم الإنسانية والحضارية، تسهم في بناء الوعي الثقافي والمعرفي، وإعداد كوادر علمية قادرة على دراسة التاريخ والتراث وصونهما، ويأتي متحف الآثار بالكلية ليعكس هذا الدور، باعتباره حلقة وصل بين المعرفة الأكاديمية والشواهد الحضارية التي تحفظ ذاكرة الماضي للأجيال القادمة.';
+
+  @override
+  String get aboutOverviewLead =>
+      'متحف الآثار التعليمي داخل كلية الآداب – جامعة كفر الشيخ معملٌ أكاديمي وتدريبي تابع لقسم الآثار بالكلية، وليس متحفًا سياحيًا مفتوحًا للجمهور بشكل يومي.';
+
+  @override
+  String get aboutOverviewIdeaTitle => 'الفكرة الأساسية';
+
+  @override
+  String get aboutOverviewIdeaBody =>
+      'صُمِّم ليكون جسرًا بين الدراسة النظرية والتطبيق العملي لطلاب قسم الآثار، بحيث يتدربون من خلاله على قراءة النقوش، وتصنيف القطع، وفهم أساليب العرض المتحفي.';
+
+  @override
+  String get aboutOverviewHistoryTitle => 'النشأة والتطوير';
+
+  @override
+  String get aboutOverviewHistoryBody =>
+      'بدأ افتتاحه الأول في أغسطس 2014، ثم أُعيد افتتاحه وتطويره في مارس 2022 بحضور قيادات المحافظة والجامعة، ويُستقبل فيه طلاب الكلية ووفود وزوار الجامعة.';
+
+  @override
+  String get aboutOverviewContentTitle => 'المحتوى التاريخي';
+
+  @override
+  String get aboutOverviewContentBody =>
+      'يضم نماذج ومقتنيات أثرية تعليمية تغطي فترات متنوعة من التاريخ المصري، مثل العصر المصري القديم والعصرين اليوناني والروماني، والعصر الإسلامي، لمساعدة الطلاب على عقد المقارنات التاريخية والفنية.';
+
+  @override
+  String get aboutOverviewLocationTitle => 'الموقع';
+
+  @override
+  String get aboutOverviewLocationBody =>
+      'يقع داخل مبنى كلية الآداب بحرم جامعة كفر الشيخ.';
+
+  @override
+  String get aboutOverviewNoteTitle => 'ملاحظة للزوار';
+
+  @override
+  String get aboutOverviewNoteBody =>
+      'المتحف تعليمي ومخصص بالأساس للطلاب والأغراض الأكاديمية، والزيارات الخارجية تكون بالتنسيق المسبق مع إدارة الكلية وقسم الآثار.';
 }

@@ -69,15 +69,60 @@
     "ar": "يعرض هذا الموقع قطع ملف كتالوج كلية الآداب كما وردت فيه تمامًا.",
     "description": "About page: hero lead. States only a verifiable fact about the website."
   },
-  "aboutPlaceholderTag": {
-    "en": "Placeholder",
-    "ar": "نص مؤقت",
-    "description": "About page: tag marking a block whose official text has not been supplied."
+  "aboutOverviewLead": {
+    "en": "The Educational Archaeology Museum at the Faculty of Arts, Kafr El-Sheikh University, is an academic and training laboratory belonging to the Faculty's Department of Archaeology — not a tourist museum open to the public daily.",
+    "ar": "متحف الآثار التعليمي داخل كلية الآداب – جامعة كفر الشيخ معملٌ أكاديمي وتدريبي تابع لقسم الآثار بالكلية، وليس متحفًا سياحيًا مفتوحًا للجمهور بشكل يومي.",
+    "description": "About page: overview section, lead statement supplied by the Faculty of Arts (replaces the former unsupplied pull-quote placeholder)."
   },
-  "aboutQuotePlaceholder": {
-    "en": "A quotation chosen by the Faculty of Arts will appear here.",
-    "ar": "سيظهر هنا اقتباس تختاره كلية الآداب.",
-    "description": "About page: placeholder for the large pull quote (no quotation is invented)."
+  "aboutOverviewIdeaTitle": {
+    "en": "The core idea",
+    "ar": "الفكرة الأساسية",
+    "description": "About page: overview section, label of the core-idea fact."
+  },
+  "aboutOverviewIdeaBody": {
+    "en": "It was designed as a bridge between theoretical study and practical application for archaeology students, training them to read inscriptions, classify artefacts, and understand museum display methods.",
+    "ar": "صُمِّم ليكون جسرًا بين الدراسة النظرية والتطبيق العملي لطلاب قسم الآثار، بحيث يتدربون من خلاله على قراءة النقوش، وتصنيف القطع، وفهم أساليب العرض المتحفي.",
+    "description": "About page: overview section, body of the core-idea fact."
+  },
+  "aboutOverviewHistoryTitle": {
+    "en": "Founding and development",
+    "ar": "النشأة والتطوير",
+    "description": "About page: overview section, label of the founding/development fact."
+  },
+  "aboutOverviewHistoryBody": {
+    "en": "It first opened in August 2014, then was reopened and redeveloped in March 2022 in the presence of governorate and university leadership, and receives faculty students as well as university delegations and visitors.",
+    "ar": "بدأ افتتاحه الأول في أغسطس 2014، ثم أُعيد افتتاحه وتطويره في مارس 2022 بحضور قيادات المحافظة والجامعة، ويُستقبل فيه طلاب الكلية ووفود وزوار الجامعة.",
+    "description": "About page: overview section, body of the founding/development fact."
+  },
+  "aboutOverviewContentTitle": {
+    "en": "Historical content",
+    "ar": "المحتوى التاريخي",
+    "description": "About page: overview section, label of the historical-content fact."
+  },
+  "aboutOverviewContentBody": {
+    "en": "It houses educational archaeological models and artefacts spanning various periods of Egyptian history — the Ancient Egyptian, Greco-Roman, and Islamic eras — helping students draw historical and artistic comparisons.",
+    "ar": "يضم نماذج ومقتنيات أثرية تعليمية تغطي فترات متنوعة من التاريخ المصري، مثل العصر المصري القديم والعصرين اليوناني والروماني، والعصر الإسلامي، لمساعدة الطلاب على عقد المقارنات التاريخية والفنية.",
+    "description": "About page: overview section, body of the historical-content fact."
+  },
+  "aboutOverviewLocationTitle": {
+    "en": "Location",
+    "ar": "الموقع",
+    "description": "About page: overview section, label of the location fact."
+  },
+  "aboutOverviewLocationBody": {
+    "en": "It is located inside the Faculty of Arts building on the Kafr El-Sheikh University campus.",
+    "ar": "يقع داخل مبنى كلية الآداب بحرم جامعة كفر الشيخ.",
+    "description": "About page: overview section, body of the location fact."
+  },
+  "aboutOverviewNoteTitle": {
+    "en": "A note for visitors",
+    "ar": "ملاحظة للزوار",
+    "description": "About page: overview section, label of the visitor note."
+  },
+  "aboutOverviewNoteBody": {
+    "en": "The museum is educational and primarily intended for students and academic purposes; external visits require prior coordination with the Faculty administration and the Department of Archaeology.",
+    "ar": "المتحف تعليمي ومخصص بالأساس للطلاب والأغراض الأكاديمية، والزيارات الخارجية تكون بالتنسيق المسبق مع إدارة الكلية وقسم الآثار.",
+    "description": "About page: overview section, body of the visitor note."
   },
   "aboutChaptersEyebrow": {
     "en": "The museum's story",

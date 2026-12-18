@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../localization/generated/app_localizations.dart';
 import '../../../theme/app_tokens.dart';
 import '../../../theme/app_typography.dart';
 import '../../../theme/museum_colors.dart';
@@ -82,32 +81,6 @@ class _ArchPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_ArchPainter old) => old.line != line || old.light != light || old.wall != wall;
-}
-
-/// A small tag marking content whose official text has not been supplied.
-class PlaceholderTag extends StatelessWidget {
-  const PlaceholderTag({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final MuseumColors colors = MuseumColors.of(context);
-    final AppLocalizations l10n = AppLocalizations.of(context);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.smd, vertical: AppSpacing.xs),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(AppRadii.pill),
-        border: Border.all(color: colors.accentGold.withValues(alpha: 0.6)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.edit_note, size: 16, color: colors.accentGold),
-          const SizedBox(width: AppSpacing.xs),
-          Flexible(child: Text(l10n.aboutPlaceholderTag, style: AppTypography.eyebrow(context))),
-        ],
-      ),
-    );
-  }
 }
 
 /// Lays [children] out in rows of [columns] equally wide cells.

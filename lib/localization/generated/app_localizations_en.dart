@@ -1161,13 +1161,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'This website presents the artifacts of the Faculty of Arts catalogue file, exactly as they are written in it.';
 
   @override
-  String get aboutPlaceholderTag => 'Placeholder';
-
-  @override
-  String get aboutQuotePlaceholder =>
-      'A quotation chosen by the Faculty of Arts will appear here.';
-
-  @override
   String get aboutChaptersEyebrow => 'The museum\'s story';
 
   @override
@@ -3168,4 +3161,43 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get aboutChapterFacultyBody =>
       'Kafr El-Sheikh University is one of the distinguished educational institutions striving for excellence in education, scientific research and community service. The Faculty of Arts stands as a beacon of the humanities and cultural sciences, contributing to building cultural and intellectual awareness and preparing scholars capable of studying and preserving history and heritage. The Archaeology Museum at the faculty reflects this role, serving as a link between academic knowledge and the civilizational evidence that preserves the memory of the past for generations to come.';
+
+  @override
+  String get aboutOverviewLead =>
+      'The Educational Archaeology Museum at the Faculty of Arts, Kafr El-Sheikh University, is an academic and training laboratory belonging to the Faculty\'s Department of Archaeology — not a tourist museum open to the public daily.';
+
+  @override
+  String get aboutOverviewIdeaTitle => 'The core idea';
+
+  @override
+  String get aboutOverviewIdeaBody =>
+      'It was designed as a bridge between theoretical study and practical application for archaeology students, training them to read inscriptions, classify artefacts, and understand museum display methods.';
+
+  @override
+  String get aboutOverviewHistoryTitle => 'Founding and development';
+
+  @override
+  String get aboutOverviewHistoryBody =>
+      'It first opened in August 2014, then was reopened and redeveloped in March 2022 in the presence of governorate and university leadership, and receives faculty students as well as university delegations and visitors.';
+
+  @override
+  String get aboutOverviewContentTitle => 'Historical content';
+
+  @override
+  String get aboutOverviewContentBody =>
+      'It houses educational archaeological models and artefacts spanning various periods of Egyptian history — the Ancient Egyptian, Greco-Roman, and Islamic eras — helping students draw historical and artistic comparisons.';
+
+  @override
+  String get aboutOverviewLocationTitle => 'Location';
+
+  @override
+  String get aboutOverviewLocationBody =>
+      'It is located inside the Faculty of Arts building on the Kafr El-Sheikh University campus.';
+
+  @override
+  String get aboutOverviewNoteTitle => 'A note for visitors';
+
+  @override
+  String get aboutOverviewNoteBody =>
+      'The museum is educational and primarily intended for students and academic purposes; external visits require prior coordination with the Faculty administration and the Department of Archaeology.';
 }

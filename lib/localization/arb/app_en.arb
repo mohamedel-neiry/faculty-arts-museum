@@ -1558,14 +1558,6 @@
   "@aboutHeroLead": {
     "description": "About page: hero lead. States only a verifiable fact about the website."
   },
-  "aboutPlaceholderTag": "Placeholder",
-  "@aboutPlaceholderTag": {
-    "description": "About page: tag marking a block whose official text has not been supplied."
-  },
-  "aboutQuotePlaceholder": "A quotation chosen by the Faculty of Arts will appear here.",
-  "@aboutQuotePlaceholder": {
-    "description": "About page: placeholder for the large pull quote (no quotation is invented)."
-  },
   "aboutChaptersEyebrow": "The museum's story",
   "@aboutChaptersEyebrow": {
     "description": "About page: eyebrow of the chapters section."
@@ -4173,5 +4165,49 @@
   "aboutChapterFacultyBody": "Kafr El-Sheikh University is one of the distinguished educational institutions striving for excellence in education, scientific research and community service. The Faculty of Arts stands as a beacon of the humanities and cultural sciences, contributing to building cultural and intellectual awareness and preparing scholars capable of studying and preserving history and heritage. The Archaeology Museum at the faculty reflects this role, serving as a link between academic knowledge and the civilizational evidence that preserves the memory of the past for generations to come.",
   "@aboutChapterFacultyBody": {
     "description": "About page: official text of the Faculty and university chapter, supplied by the Faculty of Arts."
+  },
+  "aboutOverviewLead": "The Educational Archaeology Museum at the Faculty of Arts, Kafr El-Sheikh University, is an academic and training laboratory belonging to the Faculty's Department of Archaeology — not a tourist museum open to the public daily.",
+  "@aboutOverviewLead": {
+    "description": "About page: overview section, lead statement supplied by the Faculty of Arts (replaces the former unsupplied pull-quote placeholder)."
+  },
+  "aboutOverviewIdeaTitle": "The core idea",
+  "@aboutOverviewIdeaTitle": {
+    "description": "About page: overview section, label of the core-idea fact."
+  },
+  "aboutOverviewIdeaBody": "It was designed as a bridge between theoretical study and practical application for archaeology students, training them to read inscriptions, classify artefacts, and understand museum display methods.",
+  "@aboutOverviewIdeaBody": {
+    "description": "About page: overview section, body of the core-idea fact."
+  },
+  "aboutOverviewHistoryTitle": "Founding and development",
+  "@aboutOverviewHistoryTitle": {
+    "description": "About page: overview section, label of the founding/development fact."
+  },
+  "aboutOverviewHistoryBody": "It first opened in August 2014, then was reopened and redeveloped in March 2022 in the presence of governorate and university leadership, and receives faculty students as well as university delegations and visitors.",
+  "@aboutOverviewHistoryBody": {
+    "description": "About page: overview section, body of the founding/development fact."
+  },
+  "aboutOverviewContentTitle": "Historical content",
+  "@aboutOverviewContentTitle": {
+    "description": "About page: overview section, label of the historical-content fact."
+  },
+  "aboutOverviewContentBody": "It houses educational archaeological models and artefacts spanning various periods of Egyptian history — the Ancient Egyptian, Greco-Roman, and Islamic eras — helping students draw historical and artistic comparisons.",
+  "@aboutOverviewContentBody": {
+    "description": "About page: overview section, body of the historical-content fact."
+  },
+  "aboutOverviewLocationTitle": "Location",
+  "@aboutOverviewLocationTitle": {
+    "description": "About page: overview section, label of the location fact."
+  },
+  "aboutOverviewLocationBody": "It is located inside the Faculty of Arts building on the Kafr El-Sheikh University campus.",
+  "@aboutOverviewLocationBody": {
+    "description": "About page: overview section, body of the location fact."
+  },
+  "aboutOverviewNoteTitle": "A note for visitors",
+  "@aboutOverviewNoteTitle": {
+    "description": "About page: overview section, label of the visitor note."
+  },
+  "aboutOverviewNoteBody": "The museum is educational and primarily intended for students and academic purposes; external visits require prior coordination with the Faculty administration and the Department of Archaeology.",
+  "@aboutOverviewNoteBody": {
+    "description": "About page: overview section, body of the visitor note."
   }
 }

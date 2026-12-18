@@ -8,7 +8,6 @@ import 'package:kfs_digital_museum/models/museum_collection.dart';
 import 'package:kfs_digital_museum/providers/collection_providers.dart';
 import 'package:kfs_digital_museum/screens/about/about_screen.dart';
 import 'package:kfs_digital_museum/screens/about/widgets/about_sections.dart';
-import 'package:kfs_digital_museum/screens/about/widgets/editorial_widgets.dart';
 import 'package:kfs_digital_museum/screens/public/widgets/public_page.dart';
 import 'package:kfs_digital_museum/services/preferences_service.dart';
 import 'package:material_ui/material_ui.dart';
@@ -76,14 +75,25 @@ String statValue(WidgetTester tester, String key) {
 }
 
 void main() {
-  testWidgets('chapters show their official text; the pull quote stays a clearly marked placeholder (Arabic)', (
-    tester,
-  ) async {
+  testWidgets('the overview and all four chapters show their official text (Arabic)', (tester) async {
     await openAbout(tester, size: tallDesktop);
     expect(tester.takeException(), isNull);
     expect(Directionality.of(tester.element(find.byType(AboutScreen))), TextDirection.rtl);
     expect(find.text(ar.siteFullName), findsWidgets);
     expect(find.text(ar.aboutHeroLead), findsOneWidget);
+
+    final Finder overview = find.byKey(const ValueKey('about-overview'));
+    expect(overview, findsOneWidget);
+    expect(find.descendant(of: overview, matching: find.text(ar.aboutOverviewLead)), findsOneWidget);
+    for (final String body in [
+      ar.aboutOverviewIdeaBody,
+      ar.aboutOverviewHistoryBody,
+      ar.aboutOverviewContentBody,
+      ar.aboutOverviewLocationBody,
+      ar.aboutOverviewNoteBody,
+    ]) {
+      expect(find.descendant(of: overview, matching: find.text(body)), findsOneWidget);
+    }
 
     final List<(String title, String body)> chapters = [
       (ar.aboutChapterIntroduction, ar.aboutChapterIntroductionBody),
@@ -94,14 +104,8 @@ void main() {
     for (final (String title, String body) in chapters) {
       final Finder card = find.ancestor(of: find.text(title), matching: find.byType(ChapterCard));
       expect(card, findsOneWidget, reason: title);
-      expect(find.descendant(of: card, matching: find.byType(PlaceholderTag)), findsNothing, reason: title);
       expect(find.descendant(of: card, matching: find.text(body)), findsOneWidget, reason: title);
     }
-    // The chapters no longer carry a placeholder tag; only the pull quote does.
-    final Finder quote = find.byKey(const ValueKey('about-quote-placeholder'));
-    expect(find.descendant(of: quote, matching: find.byType(PlaceholderTag)), findsOneWidget);
-    expect(find.descendant(of: quote, matching: find.text(ar.aboutQuotePlaceholder)), findsOneWidget);
-    expect(find.text(ar.aboutPlaceholderTag), findsOneWidget);
   });
 
   testWidgets('figures are computed from the loaded collection (21 artifacts)', (tester) async {
@@ -130,16 +134,16 @@ void main() {
     expect(find.text('برمجة و تطوير'), findsNothing);
   });
 
-  testWidgets('English interface, left to right, with the chapters translated', (tester) async {
+  testWidgets('English interface, left to right, with the overview and chapters translated', (tester) async {
     await openAbout(tester, size: tallDesktop, english: true);
     expect(tester.takeException(), isNull);
     expect(Directionality.of(tester.element(find.byType(AboutScreen))), TextDirection.ltr);
+    expect(find.text(en.aboutOverviewLead), findsOneWidget);
     expect(find.text(en.aboutChapterMission), findsOneWidget);
     expect(find.text(en.aboutChapterMissionBody), findsOneWidget);
     expect(find.text(en.aboutChapterIntroductionBody), findsOneWidget);
     expect(find.text(en.aboutChapterEducationBody), findsOneWidget);
     expect(find.text(en.aboutChapterFacultyBody), findsOneWidget);
-    expect(find.text(en.aboutPlaceholderTag), findsOneWidget);
     expect(find.text(en.aboutFactEnglishBody), findsOneWidget);
     expect(find.text(en.aboutHowLinksBody(Bidi.isolateLtr('ART-0001'))), findsOneWidget);
   });
