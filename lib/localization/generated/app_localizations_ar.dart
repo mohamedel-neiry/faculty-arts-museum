@@ -3026,4 +3026,161 @@ class AppLocalizationsAr extends AppLocalizations {
   String artifactAudioStop(String title) {
     return 'إيقاف $title';
   }
+
+  @override
+  String get exploreEyebrow => 'مجموعة خارجية';
+
+  @override
+  String get exploreTitle => 'الفن المصري في متحف المتروبوليتان';
+
+  @override
+  String get exploreLead =>
+      'اكتشف قطعًا مصرية يقتنيها متحف المتروبوليتان للفنون في نيويورك، تُحمَّل مباشرةً من واجهة مجموعته العامة.';
+
+  @override
+  String get exploreSourceNotice =>
+      'مصدر خارجي: واجهة مجموعة متحف المتروبوليتان للفنون. هذه القطع ليست ضمن مجموعة متحف الكلية ولم يتحقق منها المتحف.';
+
+  @override
+  String get exploreEnglishOnlyNotice =>
+      'تُعرض بيانات القطع بالإنجليزية كما نشرها المصدر، دون ترجمة.';
+
+  @override
+  String get exploreSearchHint => 'ابحث في الفن المصري بمتحف المتروبوليتان';
+
+  @override
+  String exploreResultsCount(int shown, int total) {
+    return 'عرض $shown من $total قطعة';
+  }
+
+  @override
+  String get exploreLoading => 'جارٍ تحميل القطع من متحف المتروبوليتان';
+
+  @override
+  String get exploreEmptyTitle => 'لم يُعثر على قطع';
+
+  @override
+  String exploreEmptyBody(String query) {
+    return 'لا توجد في المجموعة المصرية بمتحف المتروبوليتان قطعة مصوَّرة تطابق «$query». جرّب كلمة أخرى.';
+  }
+
+  @override
+  String get exploreEmptyAllBody =>
+      'لم يُرجع متحف المتروبوليتان أي قطع. حاول لاحقًا.';
+
+  @override
+  String get exploreErrorNoConnectionTitle => 'لا يوجد اتصال بالإنترنت';
+
+  @override
+  String get exploreErrorNoConnectionBody =>
+      'تحقق من اتصالك ثم أعد المحاولة. تظل مجموعة متحف الكلية متاحة دون إنترنت.';
+
+  @override
+  String get exploreErrorConnectionTimeoutTitle => 'انتهت مهلة الاتصال';
+
+  @override
+  String get exploreErrorConnectionTimeoutBody =>
+      'تعذّر الوصول إلى خادم المتحف في الوقت المحدد. أعد المحاولة بعد قليل.';
+
+  @override
+  String get exploreErrorReceiveTimeoutTitle => 'استغرق الرد وقتًا طويلًا';
+
+  @override
+  String get exploreErrorReceiveTimeoutBody =>
+      'بدأ الخادم في الرد لكنه لم يكمله في الوقت المحدد. ربما يكون اتصالك بطيئًا.';
+
+  @override
+  String get exploreErrorServerTitle => 'أعاد خادم المتحف خطأً';
+
+  @override
+  String exploreErrorServerBody(String code) {
+    return 'فشل الطلب برمز الحالة $code. المشكلة لدى الخادم؛ أعد المحاولة لاحقًا.';
+  }
+
+  @override
+  String get exploreErrorNotFoundTitle => 'لم يُعثر على القطعة';
+
+  @override
+  String get exploreErrorNotFoundBody =>
+      'لا توجد لدى متحف المتروبوليتان قطعة بهذا الرقم.';
+
+  @override
+  String get exploreErrorInvalidDataTitle => 'رد غير متوقع';
+
+  @override
+  String get exploreErrorInvalidDataBody =>
+      'تعذّرت قراءة رد الخادم. أعد المحاولة لاحقًا.';
+
+  @override
+  String get exploreErrorUnexpectedTitle => 'حدث خطأ غير متوقع';
+
+  @override
+  String get exploreErrorUnexpectedBody => 'تعذّر تحميل القطع. أعد المحاولة.';
+
+  @override
+  String get exploreLoadMore => 'تحميل المزيد من القطع';
+
+  @override
+  String get exploreEndOfResults => 'عرضت جميع القطع المطابقة.';
+
+  @override
+  String get exploreUntitled => 'قطعة بلا عنوان';
+
+  @override
+  String get exploreNoImage => 'لا توجد صورة منشورة';
+
+  @override
+  String exploreOpenArtwork(String title) {
+    return 'افتح $title';
+  }
+
+  @override
+  String get exploreBackToList =>
+      'العودة إلى الفن المصري في متحف المتروبوليتان';
+
+  @override
+  String get exploreFieldObjectName => 'نوع القطعة';
+
+  @override
+  String get exploreFieldDate => 'التاريخ';
+
+  @override
+  String get exploreFieldPeriod => 'العصر';
+
+  @override
+  String get exploreFieldDynasty => 'الأسرة';
+
+  @override
+  String get exploreFieldMedium => 'المواد';
+
+  @override
+  String get exploreFieldDimensions => 'الأبعاد';
+
+  @override
+  String get exploreFieldFindspot => 'مكان العثور';
+
+  @override
+  String get exploreFieldCredit => 'سطر الاعتماد';
+
+  @override
+  String get exploreFieldAccession => 'رقم القيد';
+
+  @override
+  String get exploreFieldSourcePage => 'صفحة القطعة في متحف المتروبوليتان';
+
+  @override
+  String get explorePublicDomain => 'صورة في الملك العام';
+
+  @override
+  String get explorePhotographs => 'الصور';
+
+  @override
+  String exploreShowPhotograph(int index, int count) {
+    return 'اعرض الصورة $index من $count';
+  }
+
+  @override
+  String adminSignInPasswordTooShort(int min) {
+    return 'تتكون كلمة المرور من $min أحرف على الأقل.';
+  }
 }

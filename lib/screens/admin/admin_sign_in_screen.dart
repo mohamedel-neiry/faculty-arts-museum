@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/utils/sign_in_validators.dart';
 import '../../localization/generated/app_localizations.dart';
 import '../../providers/auth_providers.dart';
 import '../../routing/app_routes.dart';
@@ -17,7 +18,24 @@ import '../../widgets/glass/glass_text_field.dart';
 /// [AuthService] — no public registration, no "forgot password" link; the
 /// one account is created in the Firebase Console by the owner).
 class AdminSignInScreen extends ConsumerStatefulWidget {
-  const AdminSignInScreen({super.key});
+  const AdminSignInScreen({super.key, this.from});
+
+  /// The admin address the visitor asked for before being sent here (see
+  /// [AppRoute.fromParam]); opened after signing in instead of the dashboard.
+  final String? from;
+
+  /// Where to go after signing in. Only an admin address of this app is
+  /// accepted, never another site or the sign-in page itself, so the
+  /// parameter cannot be used to send an administrator elsewhere.
+  static String returnLocation(String? from) {
+    final Uri? uri = from == null ? null : Uri.tryParse(from);
+    final bool adminPath = uri != null &&
+        !uri.hasScheme &&
+        !uri.hasAuthority &&
+        (uri.path == AppRoute.adminDashboard.path || uri.path.startsWith('${AppRoute.adminDashboard.path}/')) &&
+        uri.path != AppRoute.adminSignIn.path;
+    return adminPath ? uri.toString() : AppRoute.adminDashboard.path;
+  }
 
   @override
   ConsumerState<AdminSignInScreen> createState() => _AdminSignInScreenState();
@@ -51,7 +69,7 @@ class _AdminSignInScreenState extends ConsumerState<AdminSignInScreen> {
       if (ref.read(firebaseInitProvider).hasError) ref.invalidate(firebaseInitProvider);
       await ref.read(firebaseInitProvider.future);
       await ref.read(authServiceProvider).signIn(email: _email.text, password: _password.text);
-      if (mounted) context.go(AppRoute.adminDashboard.path);
+      if (mounted) context.go(AdminSignInScreen.returnLocation(widget.from));
     } on FirebaseAuthException catch (e) {
       if (!mounted) return;
       setState(() => _error = _friendlyError(l10n, e.code));
@@ -103,8 +121,7 @@ class _AdminSignInScreenState extends ConsumerState<AdminSignInScreen> {
                       textInputAction: TextInputAction.next,
                       autofillHints: const [AutofillHints.email],
                       textDirection: TextDirection.ltr,
-                      validator: (value) =>
-                          (value == null || value.trim().isEmpty) ? l10n.adminSignInEmailRequired : null,
+                      validator: (value) => SignInValidators.email(value, l10n),
                     ),
                     const SizedBox(height: AppSpacing.md),
                     GlassTextFormField(
@@ -116,8 +133,7 @@ class _AdminSignInScreenState extends ConsumerState<AdminSignInScreen> {
                       autofillHints: const [AutofillHints.password],
                       textDirection: TextDirection.ltr,
                       onFieldSubmitted: (_) => _submit(),
-                      validator: (value) =>
-                          (value == null || value.isEmpty) ? l10n.adminSignInPasswordRequired : null,
+                      validator: (value) => SignInValidators.password(value, l10n),
                     ),
                     if (_error != null) ...[
                       const SizedBox(height: AppSpacing.md),

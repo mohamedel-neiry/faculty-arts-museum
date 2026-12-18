@@ -54,6 +54,12 @@
     "ar": "أدخل كلمة المرور.",
     "description": "Sign-in form: password field validation message."
   },
+  "adminSignInPasswordTooShort": {
+    "en": "A password has at least {min} characters.",
+    "ar": "تتكون كلمة المرور من {min} أحرف على الأقل.",
+    "description": "Sign-in form: password shorter than Firebase's minimum.",
+    "placeholders": {"min": {"type": "int"}}
+  },
   "adminSignInSubmit": {
     "en": "Sign in",
     "ar": "تسجيل الدخول",

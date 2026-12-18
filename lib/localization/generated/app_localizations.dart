@@ -5296,6 +5296,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stop {title}'**
   String artifactAudioStop(String title);
+
+  /// Explore page: eyebrow above the title.
+  ///
+  /// In en, this message translates to:
+  /// **'External collection'**
+  String get exploreEyebrow;
+
+  /// Explore page: title.
+  ///
+  /// In en, this message translates to:
+  /// **'Egyptian art at The Met'**
+  String get exploreTitle;
+
+  /// Explore page: lead paragraph.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover Egyptian objects held by The Metropolitan Museum of Art in New York, loaded live from its public collection API.'**
+  String get exploreLead;
+
+  /// Explore pages: notice that the content is external and unverified.
+  ///
+  /// In en, this message translates to:
+  /// **'External source: The Metropolitan Museum of Art Collection API. These objects are not part of the faculty museum\'s collection and are not verified by it.'**
+  String get exploreSourceNotice;
+
+  /// Explore pages: notice that the API content is English only.
+  ///
+  /// In en, this message translates to:
+  /// **'Object details are shown in English, as published by the source.'**
+  String get exploreEnglishOnlyNotice;
+
+  /// Explore page: search field placeholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Search Egyptian art at The Met'**
+  String get exploreSearchHint;
+
+  /// Explore page: number of objects shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing {shown} of {total} objects'**
+  String exploreResultsCount(int shown, int total);
+
+  /// Explore page: accessible label of the first-page loading indicator.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading objects from The Met'**
+  String get exploreLoading;
+
+  /// Explore page: empty result title.
+  ///
+  /// In en, this message translates to:
+  /// **'No objects found'**
+  String get exploreEmptyTitle;
+
+  /// Explore page: empty result message.
+  ///
+  /// In en, this message translates to:
+  /// **'The Met\'s Egyptian collection has no photographed object matching “{query}”. Try another word.'**
+  String exploreEmptyBody(String query);
+
+  /// Explore page: empty result message without a search.
+  ///
+  /// In en, this message translates to:
+  /// **'The Met returned no objects. Try again later.'**
+  String get exploreEmptyAllBody;
+
+  /// Explore pages: network error title.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection'**
+  String get exploreErrorNoConnectionTitle;
+
+  /// Explore pages: network error message.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again. The faculty museum\'s own collection keeps working offline.'**
+  String get exploreErrorNoConnectionBody;
+
+  /// Explore pages: connection timeout title.
+  ///
+  /// In en, this message translates to:
+  /// **'The connection timed out'**
+  String get exploreErrorConnectionTimeoutTitle;
+
+  /// Explore pages: connection timeout message.
+  ///
+  /// In en, this message translates to:
+  /// **'The Met\'s server could not be reached in time. Try again in a moment.'**
+  String get exploreErrorConnectionTimeoutBody;
+
+  /// Explore pages: receive timeout title.
+  ///
+  /// In en, this message translates to:
+  /// **'The answer took too long'**
+  String get exploreErrorReceiveTimeoutTitle;
+
+  /// Explore pages: receive timeout message.
+  ///
+  /// In en, this message translates to:
+  /// **'The server started answering but did not finish in time. Your connection may be slow.'**
+  String get exploreErrorReceiveTimeoutBody;
+
+  /// Explore pages: server error title.
+  ///
+  /// In en, this message translates to:
+  /// **'The Met\'s server returned an error'**
+  String get exploreErrorServerTitle;
+
+  /// Explore pages: server error message.
+  ///
+  /// In en, this message translates to:
+  /// **'The request failed with HTTP status {code}. The problem is on the server\'s side; try again later.'**
+  String exploreErrorServerBody(String code);
+
+  /// Explore details: the Met has no object with this ID.
+  ///
+  /// In en, this message translates to:
+  /// **'Object not found'**
+  String get exploreErrorNotFoundTitle;
+
+  /// Explore details: not found message.
+  ///
+  /// In en, this message translates to:
+  /// **'The Met has no object with this number.'**
+  String get exploreErrorNotFoundBody;
+
+  /// Explore pages: malformed response title.
+  ///
+  /// In en, this message translates to:
+  /// **'Unexpected answer'**
+  String get exploreErrorInvalidDataTitle;
+
+  /// Explore pages: malformed response message.
+  ///
+  /// In en, this message translates to:
+  /// **'The server\'s answer could not be read. Try again later.'**
+  String get exploreErrorInvalidDataBody;
+
+  /// Explore pages: unknown error title.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get exploreErrorUnexpectedTitle;
+
+  /// Explore pages: unknown error message.
+  ///
+  /// In en, this message translates to:
+  /// **'The objects could not be loaded. Try again.'**
+  String get exploreErrorUnexpectedBody;
+
+  /// Explore page: load more button.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more objects'**
+  String get exploreLoadMore;
+
+  /// Explore page: shown after the last page.
+  ///
+  /// In en, this message translates to:
+  /// **'You have seen every matching object.'**
+  String get exploreEndOfResults;
+
+  /// Explore pages: object without a title.
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled object'**
+  String get exploreUntitled;
+
+  /// Explore pages: object without a photograph.
+  ///
+  /// In en, this message translates to:
+  /// **'No photograph published'**
+  String get exploreNoImage;
+
+  /// Explore page: accessible label of an object card.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {title}'**
+  String exploreOpenArtwork(String title);
+
+  /// Explore details: back button.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Egyptian art at The Met'**
+  String get exploreBackToList;
+
+  /// Explore details: field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Object type'**
+  String get exploreFieldObjectName;
+
+  /// Explore details: field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get exploreFieldDate;
+
+  /// Explore details: field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get exploreFieldPeriod;
+
+  /// Explore details: field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Dynasty'**
+  String get exploreFieldDynasty;
+
+  /// Explore details: field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Materials'**
+  String get exploreFieldMedium;
+
+  /// Explore details: field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Dimensions'**
+  String get exploreFieldDimensions;
+
+  /// Explore details: field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Find-place'**
+  String get exploreFieldFindspot;
+
+  /// Explore details: field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit line'**
+  String get exploreFieldCredit;
+
+  /// Explore details: field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Accession number'**
+  String get exploreFieldAccession;
+
+  /// Explore details: field label of the source URL.
+  ///
+  /// In en, this message translates to:
+  /// **'Object page at The Met'**
+  String get exploreFieldSourcePage;
+
+  /// Explore details: the Met marks the image as public domain.
+  ///
+  /// In en, this message translates to:
+  /// **'Public domain image'**
+  String get explorePublicDomain;
+
+  /// Explore details: heading of the photograph strip.
+  ///
+  /// In en, this message translates to:
+  /// **'Photographs'**
+  String get explorePhotographs;
+
+  /// Explore details: photograph thumbnail label.
+  ///
+  /// In en, this message translates to:
+  /// **'Show photograph {index} of {count}'**
+  String exploreShowPhotograph(int index, int count);
+
+  /// Sign-in form: password shorter than Firebase's minimum.
+  ///
+  /// In en, this message translates to:
+  /// **'A password has at least {min} characters.'**
+  String adminSignInPasswordTooShort(int min);
 }
 
 class _AppLocalizationsDelegate

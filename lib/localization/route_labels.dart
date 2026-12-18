@@ -12,7 +12,7 @@ extension RouteLabels on AppLocalizations {
         AppRoute.search => pageSearch,
         AppRoute.favorites => pageFavorites,
         AppRoute.about => pageAbout,
-        AppRoute.explore => pageExplore,
+        AppRoute.explore || AppRoute.exploreArtwork => pageExplore,
         AppRoute.settings => pageSettings,
         AppRoute.compare => pageCompare,
         AppRoute.artifactGallery => pageGallery,

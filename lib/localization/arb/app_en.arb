@@ -3953,5 +3953,221 @@
         "type": "String"
       }
     }
+  },
+  "exploreEyebrow": "External collection",
+  "@exploreEyebrow": {
+    "description": "Explore page: eyebrow above the title."
+  },
+  "exploreTitle": "Egyptian art at The Met",
+  "@exploreTitle": {
+    "description": "Explore page: title."
+  },
+  "exploreLead": "Discover Egyptian objects held by The Metropolitan Museum of Art in New York, loaded live from its public collection API.",
+  "@exploreLead": {
+    "description": "Explore page: lead paragraph."
+  },
+  "exploreSourceNotice": "External source: The Metropolitan Museum of Art Collection API. These objects are not part of the faculty museum's collection and are not verified by it.",
+  "@exploreSourceNotice": {
+    "description": "Explore pages: notice that the content is external and unverified."
+  },
+  "exploreEnglishOnlyNotice": "Object details are shown in English, as published by the source.",
+  "@exploreEnglishOnlyNotice": {
+    "description": "Explore pages: notice that the API content is English only."
+  },
+  "exploreSearchHint": "Search Egyptian art at The Met",
+  "@exploreSearchHint": {
+    "description": "Explore page: search field placeholder."
+  },
+  "exploreResultsCount": "Showing {shown} of {total} objects",
+  "@exploreResultsCount": {
+    "description": "Explore page: number of objects shown.",
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "exploreLoading": "Loading objects from The Met",
+  "@exploreLoading": {
+    "description": "Explore page: accessible label of the first-page loading indicator."
+  },
+  "exploreEmptyTitle": "No objects found",
+  "@exploreEmptyTitle": {
+    "description": "Explore page: empty result title."
+  },
+  "exploreEmptyBody": "The Met's Egyptian collection has no photographed object matching “{query}”. Try another word.",
+  "@exploreEmptyBody": {
+    "description": "Explore page: empty result message.",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "exploreEmptyAllBody": "The Met returned no objects. Try again later.",
+  "@exploreEmptyAllBody": {
+    "description": "Explore page: empty result message without a search."
+  },
+  "exploreErrorNoConnectionTitle": "No internet connection",
+  "@exploreErrorNoConnectionTitle": {
+    "description": "Explore pages: network error title."
+  },
+  "exploreErrorNoConnectionBody": "Check your connection and try again. The faculty museum's own collection keeps working offline.",
+  "@exploreErrorNoConnectionBody": {
+    "description": "Explore pages: network error message."
+  },
+  "exploreErrorConnectionTimeoutTitle": "The connection timed out",
+  "@exploreErrorConnectionTimeoutTitle": {
+    "description": "Explore pages: connection timeout title."
+  },
+  "exploreErrorConnectionTimeoutBody": "The Met's server could not be reached in time. Try again in a moment.",
+  "@exploreErrorConnectionTimeoutBody": {
+    "description": "Explore pages: connection timeout message."
+  },
+  "exploreErrorReceiveTimeoutTitle": "The answer took too long",
+  "@exploreErrorReceiveTimeoutTitle": {
+    "description": "Explore pages: receive timeout title."
+  },
+  "exploreErrorReceiveTimeoutBody": "The server started answering but did not finish in time. Your connection may be slow.",
+  "@exploreErrorReceiveTimeoutBody": {
+    "description": "Explore pages: receive timeout message."
+  },
+  "exploreErrorServerTitle": "The Met's server returned an error",
+  "@exploreErrorServerTitle": {
+    "description": "Explore pages: server error title."
+  },
+  "exploreErrorServerBody": "The request failed with HTTP status {code}. The problem is on the server's side; try again later.",
+  "@exploreErrorServerBody": {
+    "description": "Explore pages: server error message.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "exploreErrorNotFoundTitle": "Object not found",
+  "@exploreErrorNotFoundTitle": {
+    "description": "Explore details: the Met has no object with this ID."
+  },
+  "exploreErrorNotFoundBody": "The Met has no object with this number.",
+  "@exploreErrorNotFoundBody": {
+    "description": "Explore details: not found message."
+  },
+  "exploreErrorInvalidDataTitle": "Unexpected answer",
+  "@exploreErrorInvalidDataTitle": {
+    "description": "Explore pages: malformed response title."
+  },
+  "exploreErrorInvalidDataBody": "The server's answer could not be read. Try again later.",
+  "@exploreErrorInvalidDataBody": {
+    "description": "Explore pages: malformed response message."
+  },
+  "exploreErrorUnexpectedTitle": "Something went wrong",
+  "@exploreErrorUnexpectedTitle": {
+    "description": "Explore pages: unknown error title."
+  },
+  "exploreErrorUnexpectedBody": "The objects could not be loaded. Try again.",
+  "@exploreErrorUnexpectedBody": {
+    "description": "Explore pages: unknown error message."
+  },
+  "exploreLoadMore": "Load more objects",
+  "@exploreLoadMore": {
+    "description": "Explore page: load more button."
+  },
+  "exploreEndOfResults": "You have seen every matching object.",
+  "@exploreEndOfResults": {
+    "description": "Explore page: shown after the last page."
+  },
+  "exploreUntitled": "Untitled object",
+  "@exploreUntitled": {
+    "description": "Explore pages: object without a title."
+  },
+  "exploreNoImage": "No photograph published",
+  "@exploreNoImage": {
+    "description": "Explore pages: object without a photograph."
+  },
+  "exploreOpenArtwork": "Open {title}",
+  "@exploreOpenArtwork": {
+    "description": "Explore page: accessible label of an object card.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "exploreBackToList": "Back to Egyptian art at The Met",
+  "@exploreBackToList": {
+    "description": "Explore details: back button."
+  },
+  "exploreFieldObjectName": "Object type",
+  "@exploreFieldObjectName": {
+    "description": "Explore details: field label."
+  },
+  "exploreFieldDate": "Date",
+  "@exploreFieldDate": {
+    "description": "Explore details: field label."
+  },
+  "exploreFieldPeriod": "Period",
+  "@exploreFieldPeriod": {
+    "description": "Explore details: field label."
+  },
+  "exploreFieldDynasty": "Dynasty",
+  "@exploreFieldDynasty": {
+    "description": "Explore details: field label."
+  },
+  "exploreFieldMedium": "Materials",
+  "@exploreFieldMedium": {
+    "description": "Explore details: field label."
+  },
+  "exploreFieldDimensions": "Dimensions",
+  "@exploreFieldDimensions": {
+    "description": "Explore details: field label."
+  },
+  "exploreFieldFindspot": "Find-place",
+  "@exploreFieldFindspot": {
+    "description": "Explore details: field label."
+  },
+  "exploreFieldCredit": "Credit line",
+  "@exploreFieldCredit": {
+    "description": "Explore details: field label."
+  },
+  "exploreFieldAccession": "Accession number",
+  "@exploreFieldAccession": {
+    "description": "Explore details: field label."
+  },
+  "exploreFieldSourcePage": "Object page at The Met",
+  "@exploreFieldSourcePage": {
+    "description": "Explore details: field label of the source URL."
+  },
+  "explorePublicDomain": "Public domain image",
+  "@explorePublicDomain": {
+    "description": "Explore details: the Met marks the image as public domain."
+  },
+  "explorePhotographs": "Photographs",
+  "@explorePhotographs": {
+    "description": "Explore details: heading of the photograph strip."
+  },
+  "exploreShowPhotograph": "Show photograph {index} of {count}",
+  "@exploreShowPhotograph": {
+    "description": "Explore details: photograph thumbnail label.",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminSignInPasswordTooShort": "A password has at least {min} characters.",
+  "@adminSignInPasswordTooShort": {
+    "description": "Sign-in form: password shorter than Firebase's minimum.",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
   }
 }

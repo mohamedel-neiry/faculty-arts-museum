@@ -3006,4 +3006,161 @@ class AppLocalizationsEn extends AppLocalizations {
   String artifactAudioStop(String title) {
     return 'Stop $title';
   }
+
+  @override
+  String get exploreEyebrow => 'External collection';
+
+  @override
+  String get exploreTitle => 'Egyptian art at The Met';
+
+  @override
+  String get exploreLead =>
+      'Discover Egyptian objects held by The Metropolitan Museum of Art in New York, loaded live from its public collection API.';
+
+  @override
+  String get exploreSourceNotice =>
+      'External source: The Metropolitan Museum of Art Collection API. These objects are not part of the faculty museum\'s collection and are not verified by it.';
+
+  @override
+  String get exploreEnglishOnlyNotice =>
+      'Object details are shown in English, as published by the source.';
+
+  @override
+  String get exploreSearchHint => 'Search Egyptian art at The Met';
+
+  @override
+  String exploreResultsCount(int shown, int total) {
+    return 'Showing $shown of $total objects';
+  }
+
+  @override
+  String get exploreLoading => 'Loading objects from The Met';
+
+  @override
+  String get exploreEmptyTitle => 'No objects found';
+
+  @override
+  String exploreEmptyBody(String query) {
+    return 'The Met\'s Egyptian collection has no photographed object matching “$query”. Try another word.';
+  }
+
+  @override
+  String get exploreEmptyAllBody =>
+      'The Met returned no objects. Try again later.';
+
+  @override
+  String get exploreErrorNoConnectionTitle => 'No internet connection';
+
+  @override
+  String get exploreErrorNoConnectionBody =>
+      'Check your connection and try again. The faculty museum\'s own collection keeps working offline.';
+
+  @override
+  String get exploreErrorConnectionTimeoutTitle => 'The connection timed out';
+
+  @override
+  String get exploreErrorConnectionTimeoutBody =>
+      'The Met\'s server could not be reached in time. Try again in a moment.';
+
+  @override
+  String get exploreErrorReceiveTimeoutTitle => 'The answer took too long';
+
+  @override
+  String get exploreErrorReceiveTimeoutBody =>
+      'The server started answering but did not finish in time. Your connection may be slow.';
+
+  @override
+  String get exploreErrorServerTitle => 'The Met\'s server returned an error';
+
+  @override
+  String exploreErrorServerBody(String code) {
+    return 'The request failed with HTTP status $code. The problem is on the server\'s side; try again later.';
+  }
+
+  @override
+  String get exploreErrorNotFoundTitle => 'Object not found';
+
+  @override
+  String get exploreErrorNotFoundBody =>
+      'The Met has no object with this number.';
+
+  @override
+  String get exploreErrorInvalidDataTitle => 'Unexpected answer';
+
+  @override
+  String get exploreErrorInvalidDataBody =>
+      'The server\'s answer could not be read. Try again later.';
+
+  @override
+  String get exploreErrorUnexpectedTitle => 'Something went wrong';
+
+  @override
+  String get exploreErrorUnexpectedBody =>
+      'The objects could not be loaded. Try again.';
+
+  @override
+  String get exploreLoadMore => 'Load more objects';
+
+  @override
+  String get exploreEndOfResults => 'You have seen every matching object.';
+
+  @override
+  String get exploreUntitled => 'Untitled object';
+
+  @override
+  String get exploreNoImage => 'No photograph published';
+
+  @override
+  String exploreOpenArtwork(String title) {
+    return 'Open $title';
+  }
+
+  @override
+  String get exploreBackToList => 'Back to Egyptian art at The Met';
+
+  @override
+  String get exploreFieldObjectName => 'Object type';
+
+  @override
+  String get exploreFieldDate => 'Date';
+
+  @override
+  String get exploreFieldPeriod => 'Period';
+
+  @override
+  String get exploreFieldDynasty => 'Dynasty';
+
+  @override
+  String get exploreFieldMedium => 'Materials';
+
+  @override
+  String get exploreFieldDimensions => 'Dimensions';
+
+  @override
+  String get exploreFieldFindspot => 'Find-place';
+
+  @override
+  String get exploreFieldCredit => 'Credit line';
+
+  @override
+  String get exploreFieldAccession => 'Accession number';
+
+  @override
+  String get exploreFieldSourcePage => 'Object page at The Met';
+
+  @override
+  String get explorePublicDomain => 'Public domain image';
+
+  @override
+  String get explorePhotographs => 'Photographs';
+
+  @override
+  String exploreShowPhotograph(int index, int count) {
+    return 'Show photograph $index of $count';
+  }
+
+  @override
+  String adminSignInPasswordTooShort(int min) {
+    return 'A password has at least $min characters.';
+  }
 }

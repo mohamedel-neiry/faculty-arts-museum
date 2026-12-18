@@ -1,9 +1,12 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/constants/app_constants.dart';
 import '../models/artifact.dart';
+import '../models/met_artwork.dart';
+import '../providers/auth_providers.dart';
 import '../providers/onboarding_provider.dart';
 import '../screens/about/about_screen.dart';
 import '../screens/admin/admin_artifact_editor_screen.dart';
@@ -16,12 +19,13 @@ import '../screens/categories/categories_screen.dart';
 import '../screens/collection/collection_screen.dart';
 import '../screens/compare/compare_screen.dart';
 import '../screens/design_system/design_system_shell.dart';
+import '../screens/explore/explore_artwork_screen.dart';
+import '../screens/explore/explore_screen.dart';
 import '../screens/favorites/favorites_screen.dart';
 import '../screens/gallery/fullscreen_gallery_screen.dart';
 import '../screens/home/home_screen.dart';
 import '../screens/not_found/not_found_screen.dart';
 import '../screens/onboarding/onboarding_screen.dart';
-import '../screens/placeholder/phase_placeholder_screen.dart';
 import '../screens/public/public_shell.dart';
 import '../screens/reading/reading_mode_screen.dart';
 import '../screens/search/search_screen.dart';
@@ -41,8 +45,11 @@ import 'app_routes.dart';
 /// the splash or the introduction. Tests override it to start elsewhere.
 final initialLocationProvider = Provider<String>((ref) => AppRoute.splash.path);
 
-/// The application router. Authentication guards and redirects are added in
-/// Phase 4, together with the sign-in and dashboard routes.
+/// The application router.
+///
+/// Two route guards use go_router's `redirect`: a finished introduction is
+/// not shown again from the browser history ([_introductionRedirect]), and a
+/// signed-out visitor cannot open an admin page ([_adminRedirect]).
 final appRouterProvider = Provider<GoRouter>((ref) {
   // An artifact opened from a list is pushed on top of it (the list keeps
   // its scroll and search underneath). The address bar must still show the
@@ -53,9 +60,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   // Remembers where in the navigation order the page on screen sits, so the
   // next page knows which way to slide (spec Part 9.3).
   final PageMoveTracker moves = PageMoveTracker();
+  final _AdminSession session = _AdminSession(ref);
   late final GoRouter router;
   router = GoRouter(
     initialLocation: ref.read(initialLocationProvider),
+    refreshListenable: session,
     routes: [
       GoRoute(
         name: AppRoute.splash.name,
@@ -186,6 +195,27 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               CompareScreen(ids: CompareScreen.parseIds(state.uri.queryParameters[AppRoute.idsParam])),
             ),
           ),
+          GoRoute(
+            name: AppRoute.explore.name,
+            path: AppRoute.explore.path,
+            pageBuilder: (context, state) => _tabPage(context, state, moves, AppRoute.explore, const ExploreScreen()),
+          ),
+          GoRoute(
+            name: AppRoute.exploreArtwork.name,
+            path: AppRoute.exploreArtwork.path,
+            // From the list the object arrives in `extra` and shows at once;
+            // from an address it is fetched by its ID.
+            pageBuilder: (context, state) => _detailPage(context, state, moves, () {
+              final int? objectId = int.tryParse(state.pathParameters[AppRoute.objectIdParam]!);
+              if (objectId == null || objectId <= 0) return NotFoundScreen(path: state.uri.path);
+              final Object? extra = state.extra;
+              return ExploreArtworkScreen(
+                key: ValueKey('met-$objectId'),
+                objectId: objectId,
+                initial: extra is MetArtwork && extra.id == objectId ? extra : null,
+              );
+            }()),
+          ),
         ],
       ),
       // Fullscreen artifact views, outside the shell. Only permanent IDs
@@ -212,24 +242,20 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           return ReadingModeScreen(key: ValueKey('reading-$artifactId'), artifactId: artifactId);
         }()),
       ),
-      // Built in Phase 6 (Wikimedia); until then an honest placeholder.
-      GoRoute(
-        name: AppRoute.explore.name,
-        path: AppRoute.explore.path,
-        builder: (context, state) => const PhasePlaceholderScreen(route: AppRoute.explore),
-      ),
       // Administrator area (Phase 4): its own routes, outside the visitor
-      // shell. Sign-in is ungated; every other route is wrapped in
-      // AdminGuard, so no dashboard content ever renders without a verified
-      // admins/{uid} document, never from sign-in alone.
+      // shell. Sign-in is ungated. Every other route is guarded twice: its
+      // redirect sends a signed-out visitor to sign in, and AdminGuard
+      // renders nothing without a verified admins/{uid} document, so
+      // dashboard content never shows from sign-in alone.
       GoRoute(
         name: AppRoute.adminSignIn.name,
         path: AppRoute.adminSignIn.path,
-        builder: (context, state) => const AdminSignInScreen(),
+        builder: (context, state) => AdminSignInScreen(from: state.uri.queryParameters[AppRoute.fromParam]),
       ),
       GoRoute(
         name: AppRoute.adminDashboard.name,
         path: AppRoute.adminDashboard.path,
+        redirect: (context, state) => _adminRedirect(session, state),
         builder: (context, state) => AdminGuard(
           onSignIn: () => context.go(AppRoute.adminSignIn.path),
           child: const AdminDashboardScreen(),
@@ -238,6 +264,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         name: AppRoute.adminArtifacts.name,
         path: AppRoute.adminArtifacts.path,
+        redirect: (context, state) => _adminRedirect(session, state),
         builder: (context, state) => AdminGuard(
           onSignIn: () => context.go(AppRoute.adminSignIn.path),
           child: const AdminArtifactsListScreen(),
@@ -246,6 +273,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         name: AppRoute.adminArtifactNew.name,
         path: AppRoute.adminArtifactNew.path,
+        redirect: (context, state) => _adminRedirect(session, state),
         builder: (context, state) => AdminGuard(
           onSignIn: () => context.go(AppRoute.adminSignIn.path),
           child: const AdminArtifactEditorScreen(),
@@ -254,6 +282,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         name: AppRoute.adminArtifactEdit.name,
         path: AppRoute.adminArtifactEdit.path,
+        redirect: (context, state) => _adminRedirect(session, state),
         builder: (context, state) => AdminGuard(
           onSignIn: () => context.go(AppRoute.adminSignIn.path),
           child: AdminArtifactEditorScreen(artifactId: state.pathParameters[AppRoute.artifactIdParam]!),
@@ -262,9 +291,51 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     ],
     errorBuilder: (context, state) => NotFoundScreen(path: state.uri.path),
   );
-  ref.onDispose(router.dispose);
+  ref.onDispose(() {
+    router.dispose();
+    session.dispose();
+  });
   return router;
 });
+
+/// The Firebase session as the router sees it.
+///
+/// Visitors never load Firebase: nothing here subscribes until an admin page
+/// is first opened. From then on, every change of the session (signing in or
+/// out, Firebase finishing its start) notifies the router, which runs the
+/// redirects again for the page on screen.
+class _AdminSession extends ChangeNotifier {
+  _AdminSession(this._ref);
+
+  final Ref _ref;
+  ProviderSubscription<AsyncValue<User?>>? _subscription;
+
+  AsyncValue<User?> read() =>
+      (_subscription ??= _ref.listen(authStateProvider, (previous, next) => notifyListeners())).read();
+
+  @override
+  void dispose() {
+    _subscription?.close();
+    super.dispose();
+  }
+}
+
+/// Sends a signed-out visitor who opens an admin page to the sign-in page,
+/// keeping the requested address in [AppRoute.fromParam] so signing in leads
+/// back to it.
+///
+/// While Firebase is starting or the session is not known yet the page opens
+/// and its AdminGuard shows progress (or the error, with Retry); the router
+/// asks again as soon as the session is known. Signed-in users pass, and
+/// AdminGuard then checks the administrator role.
+String? _adminRedirect(_AdminSession session, GoRouterState state) {
+  final AsyncValue<User?> auth = session.read();
+  if (!auth.hasValue || auth.value != null) return null;
+  return Uri(
+    path: AppRoute.adminSignIn.path,
+    queryParameters: {AppRoute.fromParam: state.uri.toString()},
+  ).toString();
+}
 
 /// A page of the public site's navigation: slides in from the side its
 /// place in [MuseumNavigation.order] suggests (later pages from the end

@@ -20,13 +20,20 @@ abstract final class MuseumNavigation {
     AppRoute.search,
     AppRoute.categories,
     AppRoute.compare,
+    AppRoute.explore,
     AppRoute.about,
     AppRoute.settings,
     AppRoute.appearance,
   ];
 
   /// Pages reached through the "More" menu that explore the collection.
-  static const List<AppRoute> moreExplore = [AppRoute.search, AppRoute.categories, AppRoute.compare, AppRoute.about];
+  static const List<AppRoute> moreExplore = [
+    AppRoute.search,
+    AppRoute.categories,
+    AppRoute.compare,
+    AppRoute.explore,
+    AppRoute.about,
+  ];
 
   /// Pages reached through the "More" menu that personalise the visit.
   static const List<AppRoute> morePersonalize = [AppRoute.settings, AppRoute.appearance];
@@ -84,6 +91,7 @@ abstract final class MuseumNavigation {
     AppRoute.categories => selected ? Icons.category : Icons.category_outlined,
     AppRoute.search => selected ? Icons.saved_search : Icons.search,
     AppRoute.compare => selected ? Icons.compare : Icons.compare_outlined,
+    AppRoute.explore => selected ? Icons.travel_explore : Icons.travel_explore_outlined,
     AppRoute.about => selected ? Icons.info : Icons.info_outline,
     AppRoute.settings => selected ? Icons.settings : Icons.settings_outlined,
     AppRoute.appearance => selected ? Icons.palette : Icons.palette_outlined,
