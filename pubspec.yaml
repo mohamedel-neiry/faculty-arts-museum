@@ -63,6 +63,12 @@ flutter:
     # landscape), supplied unmodified.
     - assets/images/brand/splash_hero_mobile.jpg
     - assets/images/brand/splash_hero_desktop.jpg
+    # Mobile-only derivative of splash_hero_mobile.jpg: the same photograph
+    # cropped to its measured content area (removing only the plain dark
+    # margin to the right of the mask, no part of the mask itself) so the
+    # phone splash screen can show it larger and centred. Desktop keeps
+    # using the original, untouched file above.
+    - assets/images/brand/splash_hero_mobile_cropped.jpg
     # Faculty of Arts building photograph (home hero) and the onboarding
     # "Discover Egyptian Heritage" photograph, both supplied unmodified.
     - assets/images/brand/faculty_building.jpg

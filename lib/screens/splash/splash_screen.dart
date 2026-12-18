@@ -122,13 +122,14 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with TickerProvider
       reduced: reduced,
       roomy: wide && !short,
       tight: tight,
+      overlay: !wide,
       onEnter: _leave,
     );
 
     final double gutter = AppSpacing.pagePadding(WindowClass.fromWidth(size.width));
     final Widget layout = wide
         ? _WideLayout(gutter: gutter, card: card)
-        : _StackedLayout(gutter: gutter, hero: hero, ambient: _ambient, reduced: reduced, card: card);
+        : _MobileOverlayLayout(gutter: gutter, card: card);
 
     // The splash never dismisses itself: it stays indefinitely until the
     // visitor presses the Enter Museum button (no timer, no tap-anywhere,
@@ -142,8 +143,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with TickerProvider
         child: Stack(
           fit: StackFit.expand,
           children: [
-            if (wide) _HeroPhotograph(reveal: hero, ambient: _ambient, reduced: reduced, wide: true),
-            const _Scrim(),
+            _HeroPhotograph(reveal: hero, ambient: _ambient, reduced: reduced, wide: wide),
+            _Scrim(emphasizeCenter: !wide),
             if (!reduced) _LightSweep(ambient: _ambient),
             SafeArea(child: layout),
           ],
@@ -183,37 +184,23 @@ class _WideLayout extends StatelessWidget {
   }
 }
 
-/// Stacked: the whole photograph above, a compact card below it, so the card
-/// never covers the mask's face.
-class _StackedLayout extends StatelessWidget {
-  const _StackedLayout({
-    required this.gutter,
-    required this.hero,
-    required this.ambient,
-    required this.reduced,
-    required this.card,
-  });
+/// The phone photograph is the full-screen backdrop (painted behind this
+/// layout; see [_SplashScreenState.build]). This just centres the compact
+/// glass card over it, so the card sits in the middle of the screen instead
+/// of stacked below the photograph.
+class _MobileOverlayLayout extends StatelessWidget {
+  const _MobileOverlayLayout({required this.gutter, required this.card});
 
   final double gutter;
-  final Animation<double> hero;
-  final Animation<double> ambient;
-  final bool reduced;
   final Widget card;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Expanded(
-          child: ClipRect(
-            child: _HeroPhotograph(reveal: hero, ambient: ambient, reduced: reduced, wide: false),
-          ),
-        ),
-        Padding(
-          padding: EdgeInsets.fromLTRB(gutter, AppSpacing.sm, gutter, gutter),
-          child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 440), child: card),
-        ),
-      ],
+    return Center(
+      child: SingleChildScrollView(
+        padding: EdgeInsets.symmetric(horizontal: gutter, vertical: AppSpacing.md),
+        child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 360), child: card),
+      ),
     );
   }
 }
@@ -227,6 +214,7 @@ class _SplashCard extends StatelessWidget {
     required this.reduced,
     required this.roomy,
     required this.tight,
+    required this.overlay,
     required this.onEnter,
   });
 
@@ -236,17 +224,24 @@ class _SplashCard extends StatelessWidget {
   final bool reduced;
   final bool roomy;
   final bool tight;
+
+  /// True on phones in portrait (see [_MobileOverlayLayout]): the card
+  /// floats, centred, directly over the full-screen photograph, so it is
+  /// drawn smaller and more transparent than the desktop/landscape card.
+  final bool overlay;
   final VoidCallback onEnter;
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final ThemeData theme = Theme.of(context);
-    final double emblemSize = roomy ? 64 : (tight ? 40 : 48);
+    final double emblemSize = roomy ? 64 : (overlay ? (tight ? 32 : 40) : (tight ? 40 : 48));
     return GlassContainer(
-      material: GlassMaterial.liquid,
+      material: overlay ? GlassMaterial.crystal : GlassMaterial.liquid,
       padding: roomy
           ? const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.lg)
+          : overlay
+          ? EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: tight ? AppSpacing.xs : AppSpacing.sm)
           : const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.md),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -270,6 +265,8 @@ class _SplashCard extends StatelessWidget {
                 style:
                     (roomy
                             ? theme.textTheme.headlineLarge
+                            : overlay
+                            ? (tight ? theme.textTheme.titleMedium : theme.textTheme.titleLarge)
                             : tight
                             ? theme.textTheme.titleLarge
                             : theme.textTheme.headlineSmall)
@@ -298,7 +295,13 @@ class _SplashCard extends StatelessWidget {
                     color: Colors.white.withValues(alpha: 0.7),
                   ),
                 ),
-                SizedBox(height: roomy ? AppSpacing.lg : (tight ? AppSpacing.smd : AppSpacing.md)),
+                SizedBox(
+                  height: roomy
+                      ? AppSpacing.lg
+                      : overlay
+                      ? (tight ? AppSpacing.xs : AppSpacing.sm)
+                      : (tight ? AppSpacing.smd : AppSpacing.md),
+                ),
                 // The visitor's only way to leave the splash.
                 GlassButton(
                   key: const ValueKey('splash-enter'),
@@ -359,7 +362,31 @@ class _HeroPhotograph extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String name = wide ? 'splash_hero_desktop' : 'splash_hero_mobile';
+    // Desktop/landscape: the original photograph, unchanged (WebP with a
+    // JPEG fallback if WebP decoding is ever unavailable on some platform).
+    // Phone portrait: a derivative cropped to the mask's measured content
+    // area (see pubspec.yaml) so it fills the screen without the plain dark
+    // margin the original frame has to its right; no part of the mask
+    // itself is cropped, and the original file is untouched.
+    final Widget source = wide
+        ? Image.asset(
+            'assets/images/brand/splash_hero_desktop.webp',
+            fit: BoxFit.contain,
+            alignment: Alignment.center,
+            excludeFromSemantics: true,
+            errorBuilder: (context, error, stackTrace) => Image.asset(
+              'assets/images/brand/splash_hero_desktop.jpg',
+              fit: BoxFit.contain,
+              alignment: Alignment.center,
+              excludeFromSemantics: true,
+            ),
+          )
+        : Image.asset(
+            'assets/images/brand/splash_hero_mobile_cropped.jpg',
+            fit: BoxFit.contain,
+            alignment: Alignment.center,
+            excludeFromSemantics: true,
+          );
     return RepaintBoundary(
       child: AnimatedBuilder(
         animation: Listenable.merge([reveal, ambient]),
@@ -378,21 +405,7 @@ class _HeroPhotograph extends StatelessWidget {
             ),
           );
         },
-        child: Image.asset(
-          'assets/images/brand/$name.webp',
-          fit: BoxFit.contain,
-          alignment: Alignment.center,
-          excludeFromSemantics: true,
-          // Falls back to the original JPEG if WebP decoding is ever
-          // unavailable on some platform; same photograph, just a far
-          // smaller, re-encoded file normally.
-          errorBuilder: (context, error, stackTrace) => Image.asset(
-            'assets/images/brand/$name.jpg',
-            fit: BoxFit.contain,
-            alignment: Alignment.center,
-            excludeFromSemantics: true,
-          ),
-        ),
+        child: source,
       ),
     );
   }
@@ -401,10 +414,17 @@ class _HeroPhotograph extends StatelessWidget {
 /// A gradient so the glass caption and the Skip button stay legible over
 /// whatever the photograph shows beneath them.
 class _Scrim extends StatelessWidget {
-  const _Scrim();
+  const _Scrim({this.emphasizeCenter = false});
+
+  /// Darkens the middle band too (phone portrait only, see
+  /// [_MobileOverlayLayout]): the glass card floats there, directly over
+  /// the photograph, and needs a little more contrast behind it than the
+  /// two-column desktop/landscape layout does.
+  final bool emphasizeCenter;
 
   @override
   Widget build(BuildContext context) {
+    final double middle = emphasizeCenter ? 0.22 : 0.05;
     return DecoratedBox(
       decoration: BoxDecoration(
         gradient: LinearGradient(
@@ -412,8 +432,8 @@ class _Scrim extends StatelessWidget {
           end: Alignment.bottomCenter,
           colors: [
             Colors.black.withValues(alpha: 0.45),
-            Colors.black.withValues(alpha: 0.05),
-            Colors.black.withValues(alpha: 0.05),
+            Colors.black.withValues(alpha: middle),
+            Colors.black.withValues(alpha: middle),
             Colors.black.withValues(alpha: 0.78),
           ],
           stops: const [0, 0.22, 0.55, 1],

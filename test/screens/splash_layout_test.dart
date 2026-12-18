@@ -48,7 +48,7 @@ void main() {
     }
 
     for (final Size size in portrait) {
-      testWidgets('$language ${size.width.toInt()}x${size.height.toInt()}: compact card below the photograph', (
+      testWidgets('$language ${size.width.toInt()}x${size.height.toInt()}: compact card centred over the full-screen photograph', (
         tester,
       ) async {
         await openSplash(tester, size, language);
@@ -56,16 +56,22 @@ void main() {
         final Rect photo = tester.getRect(find.byType(Image).first);
         expect(card.left, greaterThanOrEqualTo(0));
         expect(card.right, lessThanOrEqualTo(size.width));
+        expect(card.top, greaterThanOrEqualTo(0));
         expect(card.bottom, lessThanOrEqualTo(size.height));
         expect((card.center.dx - size.width / 2).abs(), lessThan(1), reason: 'centred horizontally');
-        expect(card.width, lessThanOrEqualTo(440));
-        // The card never covers the photograph (only the scaled entrance
-        // and drift may move it a few pixels, inside its own clipped area).
-        expect(photo.top, lessThan(card.top));
-        // Even with the test font (every glyph a full square, so text wraps
-        // far more than with the real fonts) the photograph keeps at least
-        // 40% of the height.
-        expect(card.top, greaterThanOrEqualTo(size.height * 0.4), reason: 'the photograph keeps its share of the screen');
+        // Noticeably smaller than before, and roughly centred vertically
+        // (not pinned to the top or bottom edge) over the full-screen photo.
+        expect(card.width, lessThanOrEqualTo(360));
+        // A little slack: the photograph has a continuous, very subtle
+        // ambient zoom (see _HeroPhotograph), so its painted size drifts by
+        // a percent or two from the screen's even mid-animation.
+        expect(
+          photo.height,
+          closeTo(size.height, size.height * 0.05),
+          reason: 'the photograph is the full-screen backdrop',
+        );
+        expect(card.center.dy, greaterThan(size.height * 0.25));
+        expect(card.center.dy, lessThan(size.height * 0.75));
         final Size enter = tester.getSize(find.byKey(enterKey));
         expect(enter.height, greaterThanOrEqualTo(AppTargets.minTouch));
         expect(enter.width, greaterThanOrEqualTo(AppTargets.minTouch));
