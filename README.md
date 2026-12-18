@@ -1,18 +1,16 @@
 # Digital Museum — Faculty of Arts, Kafr El-Sheikh University
 
-A bilingual (Arabic / English) digital museum built with **Flutter Web**. Firebase (Authentication, Cloud Firestore, Storage) is planned from Phase 4. The app uses `go_router`, `flutter_riverpod`, `dio` (from Phase 6) and `shared_preferences`.
+A bilingual (Arabic / English) digital museum built with **Flutter Web and Android**. The app uses `go_router`, `flutter_riverpod`, `dio`, `shared_preferences` and Firebase (Authentication + Cloud Firestore, Spark/free plan) for the administrator dashboard only.
 
-> **Current status (2026-12-17): Phase 3, including the expanded "Phase 3b" Pure Liquid Glass UI/UX work (appearance styles, experience modes, image presentations, compare, fullscreen gallery, reading mode, advanced search, three-item navigation), is complete and awaiting review.** Phases 1 and 2 are approved. Phase 4 has not been started. See [PHASE_3_REPORT.md](PHASE_3_REPORT.md) for the full verification record (tests, analyze, build, browser QA).
->
-> The app runs in **local preview mode**: Firebase is not configured and no credentials exist in the project. The public site reads the 21 artifacts from the bundled catalogue file (verified by SHA-256 before use). Authentication and the dashboard are not built yet. Sections marked *(Phase N)* are written when that phase is built.
+> **Current status (2026-12-18).** The public site is Firebase-free: it reads its 21 original artifacts from the bundled, SHA-256-verified catalogue file and keeps working even if every external service is unreachable. Firebase (Auth + Firestore) now exists, but strictly behind an `/admin` route guard — it is never initialised for a visitor who only browses the museum. An **Explore** section additionally calls a real external REST API (The Met Collection API, via `dio`) to show related Egyptian-art objects, entirely separate from the original catalogue. See [PHASE_2_REPORT.md](PHASE_2_REPORT.md) and [PHASE_3_REPORT.md](PHASE_3_REPORT.md) for the public-site delivery record (tests, analyze, build, browser QA) from earlier phases; the admin dashboard, Explore and the items below them in this document were added afterwards and are not yet covered by a phase report of their own.
 
 ## Project overview
 
 The site presents the faculty museum's artifacts.
-- **Visitors** can browse, search and filter the collection, view photographs, listen to Arabic and English audio, save favorites, and open any artifact from its QR code.
-- **Registered members** manage all content through a dashboard.
+- **Visitors** can browse, search and filter the collection, view photographs, listen to Arabic and English audio, save favorites, open any artifact from its QR code, and explore related Egyptian antiquities from The Met's public collection.
+- **Administrators** sign in at `/admin` and manage the artifact catalogue (create, edit, view stats) through a Firestore-backed dashboard.
 
-The initial collection is the 21 artifacts extracted verbatim from `داتة متحف الكليه.pdf`.
+The initial collection is the 21 artifacts extracted verbatim from `داتة متحف الكليه.pdf`. The Explore section's objects come from a different, external source (The Met Museum) and are never merged into this catalogue — see [API integration](#api-integration).
 
 ## Documentation
 
@@ -50,16 +48,23 @@ lib/
   main.dart                  entry point: path URL strategy, preferences, ProviderScope
   app/                       MuseumApp (MaterialApp.router), MuseumAppShell (backdrop, reduced motion), AppEnvironment
   core/constants/            AppConstants (permanent artifact ID pattern)
+  core/network/              createDioClient, ApiFailure (maps DioException by type: timeout, no connection,
+                             server, invalid data, cancelled, unexpected) — used by the Explore feature
   core/platform/             browser audio (HTMLAudioElement) and link sharing / clipboard, with VM stubs
   core/three_d/              3D engine: glTF/GLB loader, mesh, orbit camera, lighting, canvas renderer
-  core/utils/                Bidi (Unicode isolates), contrast (WCAG ratios), ArabicNormalizer (search)
+  core/utils/                Bidi (Unicode isolates), contrast (WCAG ratios), ArabicNormalizer (search), SignInValidators
   models/                    AppSettings, AppLanguage, AppThemePreference, ModelSource, Artifact, MuseumCollection,
-                             AppearanceSettings (AppearanceStyle, ColorDirection, ExperienceMode, ImagePresentation, …)
-  services/                  PreferencesService, ModelLoaderService, CollectionSearch (search, filter, sort, URL query)
-  repositories/              SettingsRepository, OnboardingRepository, SeedArtifactRepository (catalogue file + SHA-256)
+                             AppearanceSettings (AppearanceStyle, ColorDirection, ExperienceMode, ImagePresentation, …),
+                             AdminArtifact (Firestore-backed), MetArtwork / MetSearchResult (The Met API)
+  services/                  PreferencesService, ModelLoaderService, CollectionSearch (search, filter, sort, URL query),
+                             AuthService (Firebase Auth), MetMuseumApiService (dio, The Met Collection API)
+  repositories/              SettingsRepository, OnboardingRepository, SeedArtifactRepository (catalogue file + SHA-256),
+                             FirestoreAdminArtifactRepository, MetCollectionRepository (search + object cache, pagination)
   providers/                 core providers, settings, onboarding, 3D model, collection / artifact / query / layout / favorites,
-                             compareSelectionProvider, artifactImageResolverProvider
-  routing/                   AppRoute (named routes), appRouterProvider (GoRouter), initialLocationProvider
+                             compareSelectionProvider, artifactImageResolverProvider, auth providers (firebaseInitProvider,
+                             authStateProvider — started only when an admin screen is first opened), admin artifact
+                             providers, Explore providers (exploreProvider, metArtworkProvider)
+  routing/                   AppRoute (named routes), appRouterProvider (GoRouter) with an admin auth redirect, initialLocationProvider
   theme/                     AppPalette, tokens, motion, typography, MuseumColors, GlassTheme, AppTheme (3 themes), page transitions
   theme/appearance/          theme_variant.dart (resolveThemeVariant, forcedDarkReason), MuseumTokens (25 semantic design
                              tokens) + AppearanceTokenBuilder, liquid_glass_painter.dart (static optical approximation)
@@ -68,8 +73,11 @@ lib/
   localization/arb/          app_ar.arb, app_en.arb  (merged source strings)
   localization/generated/    generated AppLocalizations (do not edit)
   screens/                   public shell + pages: home, collection, categories, search, artifact, favorites, about, settings;
-                             splash, onboarding, design_system (review tools), placeholder (/explore), not_found;
-                             foundation (the Phase 1 start screen, no longer routed)
+                             splash, onboarding, design_system (review tools), not_found
+  screens/explore/           Explore (/explore, /explore/:objectId): The Met Collection search grid, infinite scroll,
+                             artifact detail, loading/empty/error states with Retry
+  screens/admin/             Sign-in, dashboard, artifact list and editor — reachable only through the auth-guarded
+                             /admin routes
   screens/appearance/        Appearance Studio (/settings/appearance): style, colour direction, live preview, apply/reset
   screens/compare/           Compare up to four artifacts side by side (/compare)
   screens/gallery/           Fullscreen gallery (/artifacts/:id/gallery): zoom/pan, keyboard + touch navigation
@@ -110,10 +118,17 @@ web/                         index.html, manifest, icons (Flutter default icons 
 | `flutter_web_plugins` | SDK | Path URL strategy (`/artifacts/ART-0001` without `#`) |
 | `crypto` | (direct) | SHA-256 check of the bundled catalogue file before it is used |
 | `qr` | 4.0.1 | QR code matrix for the artifact's permanent address (drawn by the app; web-compatible, no platform code) |
+| `dio` | 5.11.1 | HTTP client for the real external API (The Met Collection API) used by Explore; never used for the original catalogue |
+| `firebase_core`, `firebase_auth`, `cloud_firestore` | 5.3.0 / 7.2.0 / 7.3.0 | Administrator sign-in and the Firestore-backed artifact-management dashboard (`/admin`). Started lazily on first use, never for a visitor who only browses |
+| `audioplayers` | 6.8.1 | Audio guide playback on Android (web still uses the browser's own audio element) |
+| `record` | 7.2.0 | Microphone recording, used by the admin artifact editor |
+| `file_picker`, `cross_file` | 13.6.3 / 0.3.5+5 | File selection for admin content uploads |
 | dev: `flutter_lints` | 6.0.0 | Lints |
 | dev: `shared_preferences_platform_interface` | 2.4.2 | In-memory storage for tests |
+| dev: `firebase_auth_mocks` | 0.16.0 | Fake `FirebaseAuth` for admin-guard and sign-in widget tests (no real Firebase project involved) |
+| dev: `audioplayers_platform_interface` | 7.2.0 | Fake audio platform for tests |
 
-Phase 2 added **no packages**: the 3D viewer, motion and glass are built with Flutter itself. Phase 3 added `qr` and made `crypto` a direct dependency. Audio plays through the browser's own audio element, so no audio package is needed. `dio`, the Firebase packages and the file picker are added in the phases that use them.
+The 3D viewer, motion and glass are built with Flutter itself, with no extra package. Audio on web plays through the browser's own audio element. Every package above that talks to a network or a platform API (`dio`, the Firebase packages, `audioplayers`, `record`, `file_picker`) is called only from a service or repository, never directly from a widget — see [State management](#state-management).
 
 ## State management
 
@@ -127,7 +142,7 @@ Riverpod 3:
 | `settingsProvider` | `NotifierProvider<SettingsNotifier, AppSettings>` | Language, theme, reduce motion, reduce transparency, persisted on change |
 | `onboardingProvider` | `NotifierProvider<OnboardingNotifier, bool>` | Whether the introduction was completed (persisted) |
 | `modelProvider` | `FutureProvider.family<LoadedModel, ModelSource>` | Loads and caches a 3D model |
-| `artifactRepositoryProvider` | `Provider` | The catalogue repository (seed file now, Firestore from Phase 5) |
+| `artifactRepositoryProvider` | `Provider` | The public catalogue repository (the bundled, SHA-256-verified seed file — deliberately kept separate from the admin's Firestore data) |
 | `collectionProvider` | `FutureProvider<MuseumCollection>` | The 21 artifacts, categories, museums and cities |
 | `artifactProvider` | `FutureProvider.family<Artifact?, String>` | One artifact by permanent ID |
 | `collectionQueryProvider`, `collectionLayoutProvider` | `NotifierProvider` | Remembered sort and grid/list layout (persisted) |
@@ -137,8 +152,15 @@ Riverpod 3:
 | `artifactImageResolverProvider` | `Provider` | Resolves the image(s) shown for an artifact under the active image presentation |
 | `initialLocationProvider` | `Provider<String>` | Where the app starts at `/` (the splash); overridden in tests |
 | `appRouterProvider` | `Provider<GoRouter>` | The router |
+| `firebaseInitProvider` | `FutureProvider<void>` | Initialises Firebase exactly once, only when an admin screen is first opened |
+| `authStateProvider` | `StreamProvider<User?>` | The signed-in administrator, or null; drives the router's admin redirect |
+| `adminArtifactsProvider` | `StreamProvider<List<AdminArtifact>>` | Live Firestore artifact list for the dashboard and editor |
+| `adminDashboardStatsProvider` | `Provider<AsyncValue<AdminDashboardStats>>` | Dashboard counters derived from `adminArtifactsProvider` |
+| `metCollectionRepositoryProvider` | `Provider` | Wraps `MetMuseumApiService` with paging and per-object caching |
+| `exploreProvider` | `NotifierProvider<ExploreNotifier, ExploreState>` | Explore's search text, loaded pages, loading/empty/error state, retry and load-more |
+| `metArtworkProvider` | `FutureProvider.family<MetArtwork, int>` | One Met object by ID, used when an Explore detail page is opened directly (no `extra`) |
 
-Screens are `ConsumerWidget`s. They use `ref.watch` to render and `ref.read(...notifier)` for actions.
+Screens are `ConsumerWidget`s (or a thin `StatefulWidget` only where local, UI-only state — such as an animation controller or a search field's own `TextEditingController` — is involved). They use `ref.watch` to render and `ref.read(...notifier)` for actions; no widget calls `dio`, `SharedPreferences` or Firebase directly — that always goes through a provider → repository → service chain.
 
 ## Routing
 
@@ -161,14 +183,19 @@ Screens are `ConsumerWidget`s. They use `ref.watch` to render and `ref.read(...n
 | compare | `/compare` | Compare up to four selected artifacts side by side |
 | artifactGallery | `/artifacts/:artifactId/gallery?image=N` | Fullscreen gallery for one artifact's images: zoom/pan, prev/next, keyboard and touch |
 | artifactReading | `/artifacts/:artifactId/read` | Reading mode: adjustable text size, line spacing and interface language |
-| explore | `/explore` | Placeholder (Phase 6) |
+| explore | `/explore` | The Met Collection search grid (Egyptian art), with infinite scroll |
+| exploreArtwork | `/explore/:objectId` | One Met object's detail page. Opened from a card it receives the artwork via `extra` (no extra network request); opened directly (a shared link, or a reload) it is fetched by ID |
+| adminSignIn | `/admin/sign-in?from=` | Administrator email/password sign-in. `from` is validated (`/admin` or `/admin/...` only) before being used as the post-sign-in redirect |
+| adminDashboard | `/admin` | Dashboard: catalogue stats, recent changes, shortcuts. Behind the admin guard |
+| adminArtifacts | `/admin/artifacts` | Artifact management list. Behind the admin guard |
+| adminArtifactNew / adminArtifactEdit | `/admin/artifacts/new`, `/admin/artifacts/:artifactId/edit` | Create / edit an artifact through a validated `Form`. Behind the admin guard |
 
-Primary navigation shows **exactly three** destinations (Home, Collection, Favorites) at every window size; every other route above is reachable through the "More" menu, and Search also has its own dedicated button in the top bar. No route has been removed.
+Primary navigation shows **exactly three** destinations (Home, Collection, Favorites) at every window size; every other public route above is reachable through the "More" menu, and Search also has its own dedicated button in the top bar. No route has been removed.
 
 - Unknown paths show a localised not-found page.
-- Guards and redirects arrive with authentication in Phase 4.
-- Deep links (for example a QR code to `/artifacts/ART-0005`) open directly, without the splash or onboarding.
-- Dashboard routes arrive in Phase 5.
+- Every `/admin/*` route except the sign-in page has a `redirect`: it waits while the admin session is loading, lets a signed-in administrator through, and otherwise sends the visitor to `/admin/sign-in?from=<the page they asked for>` so sign-in returns them there. The redirect listens to `authStateProvider` through the router's `refreshListenable`, so signing out while on an admin page redirects immediately.
+- Deep links (for example a QR code to `/artifacts/ART-0005`, or a shared Explore object link) open directly, without the splash or onboarding.
+- Opening any public page never starts Firebase; only the admin routes and the sign-in screen do.
 
 ## Localisation
 
@@ -200,12 +227,24 @@ The complete design system (glass levels, motion, components, 3D viewer) is docu
 `PreferencesService` wraps `SharedPreferencesWithCache` with an explicit list of allowed keys: `settings.language`, `settings.themePreference`, `settings.reduceMotion`, `settings.reduceTransparency`, `onboarding.completed`, and since Phase 3 `favorites.artifactIds`, `collection.sort` and `collection.layout`. Since the Phase 3 "Pure Liquid Glass" expansion, the allowlist (`PreferenceKeys.all`) also includes `appearance.*` (style, colour direction, accent, background, surface, glass clarity/intensity), `experience.mode`, `display.imagePresentation`, `display.textSize`, `reading.textScale`, `reading.lineSpacing` and `compare.artifactIds`. Settings load before the first frame, and the web pre-boot loader in `index.html` uses the same keys.
 
 ## Firebase configuration
-*(Phase 4)*
 
-Firebase is **not configured**. There is no `firebase_options.dart` and no Firebase package yet. Settings (Account) and the site footer say that this is a local preview. A Firebase project with Auth, Firestore and Storage, supplied by the owner, is needed before Phase 4. Credentials are never invented.
+A Firebase project (Authentication + Cloud Firestore, **Spark/free plan** — no billing is enabled or required) backs the administrator dashboard only.
+
+- `lib/firebase_options.dart` is the FlutterFire-generated config; `android/app/google-services.json` is the Android client config. Both identify the project, not a secret — there is no API key, password or service-account key anywhere in the repository.
+- Firebase is **never initialised for a visitor who only browses the museum**: `firebaseInitProvider` is a `FutureProvider` that only ever gets read from an admin screen or the router's admin guard, so the public site's network use and bundle behaviour are unaffected.
+- `AuthService` only signs an existing administrator in and out; there is no public sign-up, and the first administrator account is created directly in the Firebase console by the project owner.
+- `FirestoreAdminArtifactRepository` is the only thing that reads or writes Firestore, and it is only reached through the guarded `/admin` routes. It is a separate dataset from the public catalogue (see [Project overview](#project-overview)) — nothing here changes what a visitor sees.
 
 ## API integration
-*(Phase 6, Wikimedia via dio)*
+
+**The Met Collection API** (`collectionapi.metmuseum.org`, a free, public, no-key REST API from The Metropolitan Museum of Art) powers the **Explore** section, letting visitors browse related Egyptian-art objects from a real external source alongside the museum's own catalogue.
+
+- `GET /public/collection/v1.1/search?departmentId=10&hasImages=true&q=...&offset=...&limit=...` — searches Egyptian Art (department 10) objects that have an image; `q` is omitted when the search box is empty. Returns `{total, objectIDs}`.
+- `GET /public/collection/v1/objects/{id}` — one object's full record (title, artist, date, medium, dimensions, credit line, images, …).
+- Everything goes through `MetMuseumApiService` (built on `createDioClient`) → `MetCollectionRepository` (pagination, 12 objects per page, in-flight object requests cached and shared) → the `exploreProvider` `Notifier`. No widget calls `dio` directly.
+- Errors are mapped from `DioException.type` to a small `ApiFailureKind` (no connection, connection/receive timeout, server error with its status code, invalid data, cancelled, unexpected) and shown with a kind-specific message and a **Retry** button (`ExploreFailureView`); a 404 for one object shows "object not found" instead of a generic error.
+- Explore has its own loading, empty and error states, separate from the museum's own collection screens, and a request failing never affects the original artifact catalogue — Explore and the museum catalogue have independent state and independent failure handling.
+- Automated tests (`test/services/met_museum_api_service_test.dart`, `test/providers/explore_providers_test.dart`, `test/screens/explore/`) use a controlled fake `HttpClientAdapter` (`test/helpers/fake_met_api.dart`) so they run offline and deterministically; they do not by themselves prove the real API is reachable. That was checked separately against the live endpoint in a real browser.
 
 ## How to run
 
@@ -229,7 +268,15 @@ Useful addresses: `/` (home; a first visit shows the splash and the
 introduction), `/collection`, `/collection?category=deities`, `/categories`,
 `/search?q=تحتمس`, `/artifacts/ART-0005` (an artifact page, as a QR code opens
 it), `/favorites`, `/about`, `/settings`, `/welcome?replay=1` (the
-introduction again) and `/design-system/components` (review tools).
+introduction again), `/design-system/components` (review tools), `/explore`
+(The Met Collection) and `/admin` (redirects to sign-in until an
+administrator account exists in the Firebase project).
+
+To run on Android instead:
+
+```bash
+flutter run -d <device-or-emulator-id>   # flutter devices lists what's available
+```
 
 ## Quality checks
 
@@ -254,6 +301,32 @@ The output is written to `build/web/`.
 - The site uses path URLs, so the web server must return `index.html` for every unknown path (SPA rewrite). Without it, opening `/artifacts/ART-0001` directly returns a 404.
 - `--no-web-resources-cdn` bundles the CanvasKit renderer instead of loading it from Google's CDN.
 - On a machine where a Windows Application Control / WDAC policy blocks `font-subset.exe` (the icon-font tree-shaking step), add `--no-tree-shake-icons`. This is a local machine security policy, not a project defect; the flag only skips that optimisation, with no functional difference to the app.
+
+## How to build for Android
+
+```bash
+flutter build apk --release      # or: flutter build appbundle --release
+```
+
+With no signing configuration present, the release build type falls back to
+the debug key (same as `flutter build apk --debug`), so the command above
+always produces an installable APK — it just is not suitable for a store
+release.
+
+To produce a **properly signed** release APK:
+
+1. Copy `android/key.properties.example` to `android/key.properties` (that
+   exact filename is already in `.gitignore`, so it is never committed).
+2. Generate a keystore if you don't have one, e.g.:
+   ```bash
+   keytool -genkey -v -keystore upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+   ```
+3. Fill in your copy of `key.properties` with the real `storePassword`,
+   `keyPassword`, `keyAlias` and `storeFile` path. Keep the `.jks` file and
+   its passwords out of the repository and out of chat — nobody but you
+   needs them, and nothing in this project invents or stores them for you.
+4. Run `flutter build apk --release` again; `android/app/build.gradle.kts`
+   picks up `key.properties` automatically once it exists.
 
 ## How to deploy
 *(Phase 8, Firebase Hosting with an SPA rewrite)*
