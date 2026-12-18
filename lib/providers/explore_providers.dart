@@ -93,6 +93,10 @@ class ExploreNotifier extends Notifier<ExploreState> {
   /// Increases with every new search; answers of older searches are dropped.
   int _generation = 0;
 
+  /// IDs already in [ExploreState.artworks], kept incrementally so
+  /// [loadMore] never has to rescan the whole accumulated list.
+  final Set<int> _seenIds = {};
+
   MetCollectionRepository get _repository => ref.read(metCollectionRepositoryProvider);
 
   @override
@@ -128,9 +132,12 @@ class ExploreNotifier extends Notifier<ExploreState> {
         cancelToken: _cancelToken,
       );
       if (!ref.mounted || generation != _generation) return;
-      final Set<int> shown = {for (final MetArtwork artwork in state.artworks) artwork.id};
       state = state.copyWith(
-        artworks: [...state.artworks, ...page.artworks.where((artwork) => !shown.contains(artwork.id))],
+        artworks: [
+          ...state.artworks,
+          for (final MetArtwork artwork in page.artworks)
+            if (_seenIds.add(artwork.id)) artwork,
+        ],
         total: page.total,
         nextOffset: page.nextOffset,
         isLoadingMore: false,
@@ -150,6 +157,9 @@ class ExploreNotifier extends Notifier<ExploreState> {
     try {
       final MetArtworkPage page = await _repository.loadPage(query: query, offset: 0, cancelToken: token);
       if (!ref.mounted || generation != _generation) return;
+      _seenIds
+        ..clear()
+        ..addAll(page.artworks.map((artwork) => artwork.id));
       state = ExploreState(
         query: query,
         artworks: page.artworks,

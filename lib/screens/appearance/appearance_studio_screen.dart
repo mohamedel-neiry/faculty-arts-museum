@@ -98,27 +98,31 @@ class _AppearanceStudioScreenState extends ConsumerState<AppearanceStudioScreen>
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
-    final AppSettings settings = ref.watch(settingsProvider);
-    final AppearanceSettings saved = settings.appearance;
+    final (AppearanceSettings, AppThemePreference, ExperienceMode, bool) settingsSlice =
+        ref.watch(settingsProvider.select((s) => (s.appearance, s.themePreference, s.experienceMode, s.reduceTransparency)));
+    final AppearanceSettings saved = settingsSlice.$1;
+    final AppThemePreference themePreference = settingsSlice.$2;
+    final ExperienceMode experienceMode = settingsSlice.$3;
+    final bool reduceTransparency = settingsSlice.$4;
     final AppearanceSettings draft = _draft ?? saved;
     final bool dirty = draft != saved;
     final Brightness platform = MediaQuery.platformBrightnessOf(context);
 
     final AppThemeVariant appVariant = resolveThemeVariant(
-      preference: settings.themePreference,
+      preference: themePreference,
       platformBrightness: platform,
       style: draft.style,
-      mode: settings.experienceMode,
+      mode: experienceMode,
     );
     AppThemeVariant variant = _previewVariant ?? appVariant;
     if (draft.style.isDarkOnly && variant == AppThemeVariant.light) variant = AppThemeVariant.dark;
     final String? forcedDark = forcedDarkText(
       l10n,
       forcedDarkReason(
-        preference: settings.themePreference,
+        preference: themePreference,
         platformBrightness: platform,
         style: draft.style,
-        mode: settings.experienceMode,
+        mode: experienceMode,
       ),
     );
 
@@ -147,7 +151,7 @@ class _AppearanceStudioScreenState extends ConsumerState<AppearanceStudioScreen>
     final Widget controls = _StudioControls(
       draft: draft,
       variant: variant,
-      reduceTransparency: settings.reduceTransparency,
+      reduceTransparency: reduceTransparency,
       onChanged: _edit,
     );
 

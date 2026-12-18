@@ -547,15 +547,17 @@ class _AddSlotState extends State<_AddSlot> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    AnimatedScale(
-                      scale: _hover ? 1.06 : 1,
-                      duration: AppMotion.reduced(context) ? Duration.zero : AppMotion.fast,
-                      child: GlassContainer(
-                        material: GlassMaterial.liquid,
-                        borderRadius: BorderRadius.circular(AppRadii.pill),
-                        width: 56,
-                        height: 56,
-                        child: Icon(Icons.add, color: theme.colorScheme.primary),
+                    RepaintBoundary(
+                      child: AnimatedScale(
+                        scale: _hover ? 1.06 : 1,
+                        duration: AppMotion.reduced(context) ? Duration.zero : AppMotion.fast,
+                        child: GlassContainer(
+                          material: GlassMaterial.liquid,
+                          borderRadius: BorderRadius.circular(AppRadii.pill),
+                          width: 56,
+                          height: 56,
+                          child: Icon(Icons.add, color: theme.colorScheme.primary),
+                        ),
                       ),
                     ),
                     const SizedBox(height: AppSpacing.md),

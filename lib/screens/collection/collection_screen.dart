@@ -58,6 +58,14 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
   late final TextEditingController _search = TextEditingController(text: widget.query.text);
   Timer? _searchTimer;
 
+  MuseumCollection? _resultsData;
+  CollectionQuery? _resultsQuery;
+  List<Artifact> _resultsCache = const [];
+
+  MuseumCollection? _facetsData;
+  Locale? _facetsLocale;
+  CollectionFacets? _facetsCache;
+
   @override
   void initState() {
     super.initState();
@@ -187,6 +195,27 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
     return _CollectionScrollView(safe: safe, body: body);
   }
 
+  /// Caches the last computed search results, keyed by the collection
+  /// instance and the query, so a rebuild that changes neither (a layout or
+  /// window-size change, for instance) doesn't redo the search/sort pass.
+  List<Artifact> _searchResults(MuseumCollection data, CollectionQuery query) {
+    if (identical(_resultsData, data) && _resultsQuery == query) return _resultsCache;
+    _resultsData = data;
+    _resultsQuery = query;
+    return _resultsCache = CollectionSearch.apply(data, query);
+  }
+
+  /// Caches the last computed facets, keyed by the collection instance and
+  /// the current locale, so a rebuild that changes neither doesn't redo the
+  /// per-facet counting passes.
+  CollectionFacets _facetsOf(MuseumCollection data, AppLocalizations l10n) {
+    final Locale locale = Localizations.localeOf(context);
+    if (identical(_facetsData, data) && _facetsLocale == locale) return _facetsCache!;
+    _facetsData = data;
+    _facetsLocale = locale;
+    return _facetsCache = CollectionFacets.of(data, l10n);
+  }
+
   /// Header, toolbar, category chips or filter sidebar, and the results.
   List<Widget> _dataSlivers(
     MuseumCollection data, {
@@ -196,8 +225,8 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
     required bool sidebar,
     required EdgeInsets horizontal,
   }) {
-    final CollectionFacets facets = CollectionFacets.of(data, l10n);
-    final List<Artifact> results = CollectionSearch.apply(data, query);
+    final CollectionFacets facets = _facetsOf(data, l10n);
+    final List<Artifact> results = _searchResults(data, query);
     final List<Widget> resultSlivers = _resultSlivers(
       data,
       facets: facets,
