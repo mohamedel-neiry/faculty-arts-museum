@@ -114,7 +114,7 @@ docs/qa/phase2/, phase3/     raw QA and hash-check outputs, plus the QA scripts
 tool/                        generate_preview_models.dart, merge_l10n.dart
 data/                        artifacts.draft.json + artifact.schema.json (source data, unchanged)
 test/                        unit, provider, widget and routing tests
-web/                         index.html, manifest, icons (Flutter default icons until the logo arrives)
+web/                         index.html, manifest, icons (the museum's own ankh emblem)
 ```
 
 ## Packages
