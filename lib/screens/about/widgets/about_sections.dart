@@ -493,3 +493,25 @@ class AboutClosing extends StatelessWidget {
     );
   }
 }
+
+/// A quiet link to the administrator sign-in screen, shown only at the very
+/// bottom of the About page (below the site footer, like Settings' own
+/// [PublicPage.footerTrailing]) — never promoted as a primary action, and
+/// never shown on any other public page.
+class AdminLoginLink extends StatelessWidget {
+  const AdminLoginLink({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    return Center(
+      child: GlassButton(
+        key: const ValueKey('about-admin-login'),
+        label: l10n.aboutAdminLoginLabel,
+        icon: Icons.admin_panel_settings_outlined,
+        variant: GlassButtonVariant.quiet,
+        onPressed: () => context.go(AppRoute.adminSignIn.path),
+      ),
+    );
+  }
+}

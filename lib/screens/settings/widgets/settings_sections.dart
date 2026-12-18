@@ -449,32 +449,3 @@ class ReviewToolsSection extends StatelessWidget {
     );
   }
 }
-
-/// The developer credit: two small, centred, muted gold lines, shown
-/// exactly as specified (fixed Arabic in both languages), only here.
-class DeveloperCredit extends StatelessWidget {
-  const DeveloperCredit({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
-    final TextStyle style = Theme.of(context).textTheme.bodySmall!.copyWith(
-      color: MuseumColors.of(context).accentGold,
-      fontFamily: AppFontFamilies.ibmPlexSansArabic,
-      height: 1.6,
-    );
-    return Semantics(
-      container: true,
-      child: Center(
-        child: Column(
-          key: const ValueKey('developer-credit'),
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(l10n.settingsCreditRole, textAlign: TextAlign.center, textDirection: TextDirection.rtl, style: style),
-            Text(l10n.settingsCreditName, textAlign: TextAlign.center, textDirection: TextDirection.rtl, style: style),
-          ],
-        ),
-      ),
-    );
-  }
-}

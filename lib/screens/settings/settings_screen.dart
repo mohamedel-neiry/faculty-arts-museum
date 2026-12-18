@@ -14,8 +14,6 @@ import 'widgets/settings_sections.dart';
 /// setting of this browser through [SettingsNotifier] (one preference per
 /// setter, so no preference overwrites another). "Restore default
 /// preferences" (after a confirmation) keeps the language.
-///
-/// The developer credit closes the page (and appears nowhere else).
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
@@ -80,8 +78,6 @@ class SettingsScreen extends StatelessWidget {
         ),
         PageSection(maxWidth: maxWidth, child: body),
       ],
-      // The credit closes the page: below everything, footer included.
-      footerTrailing: const DeveloperCredit(),
     );
   }
 }

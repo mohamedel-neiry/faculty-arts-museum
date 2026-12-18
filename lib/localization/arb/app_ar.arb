@@ -406,8 +406,6 @@
   "settingsDataSourceLabel": "مصدر البيانات",
   "settingsDataSourceValue": "ملف الكتالوج (مُتحقَّق من سلامته؛ نسخة أولية قيد المراجعة)",
   "settingsCatalogueLabel": "الكتالوج",
-  "settingsCreditRole": "برمجة و تطوير",
-  "settingsCreditName": "م. محمد النعيري",
   "homeHeroEyebrow": "قاعة العرض",
   "homeHeroLead": "مجموعة رقمية للقطع الأثرية الواردة في كتالوج الكلية، تُعرض نصوصها كما وردت تمامًا.",
   "homeSearchArtifacts": "ابحث في القطع",
@@ -911,5 +909,6 @@
   "explorePublicDomain": "صورة في الملك العام",
   "explorePhotographs": "الصور",
   "exploreShowPhotograph": "اعرض الصورة {index} من {count}",
-  "adminSignInPasswordTooShort": "تتكون كلمة المرور من {min} أحرف على الأقل."
+  "adminSignInPasswordTooShort": "تتكون كلمة المرور من {min} أحرف على الأقل.",
+  "aboutAdminLoginLabel": "دخول الإدارة"
 }

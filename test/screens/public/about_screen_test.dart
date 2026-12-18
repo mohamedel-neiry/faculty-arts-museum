@@ -185,4 +185,36 @@ void main() {
       expect(Theme.of(tester.element(find.byType(AboutScreen))).brightness, Brightness.dark);
     });
   }
+
+  testWidgets('the Admin Login link sits at the very bottom and opens admin sign-in', (tester) async {
+    await openAbout(tester, size: tallDesktop);
+    await scrollToEnd(tester);
+    final Finder link = find.byKey(const ValueKey('about-admin-login'));
+    expect(link, findsOneWidget);
+    expect(find.descendant(of: link, matching: find.text(ar.aboutAdminLoginLabel)), findsOneWidget);
+    // Below the footer's own links (it is the footer's trailing widget,
+    // so it sits inside MuseumFooter itself, last).
+    final double linkTop = tester.getTopLeft(link).dy;
+    for (final String footerLink in const ['footer-home', 'footer-search', 'footer-settings']) {
+      expect(
+        linkTop,
+        greaterThan(tester.getBottomLeft(find.byKey(ValueKey(footerLink))).dy),
+        reason: footerLink,
+      );
+    }
+
+    final GoRouter router = GoRouter.of(tester.element(find.byType(AboutScreen)));
+    await tester.tap(link);
+    await settle(tester, frames: 6);
+    expect(router.routerDelegate.currentConfiguration.uri.path, '/admin/sign-in');
+  });
+
+  testWidgets('the Admin Login link is shown, translated, in the English interface too', (tester) async {
+    await openAbout(tester, size: tallDesktop, english: true);
+    await scrollToEnd(tester);
+    expect(
+      find.descendant(of: find.byKey(const ValueKey('about-admin-login')), matching: find.text(en.aboutAdminLoginLabel)),
+      findsOneWidget,
+    );
+  });
 }

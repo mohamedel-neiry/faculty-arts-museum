@@ -21,7 +21,7 @@ const Key creditKey = ValueKey('developer-credit');
 // Phase 3 (expanded): the former "Display" and "Comfort" panels became the
 // unified preference groups below (experience mode, appearance, theme,
 // language, image presentation, text size, reading, accessibility); every
-// group must be present and above the developer credit.
+// group must be present.
 const List<String> sectionKeys = [
   'settings-experience',
   'settings-appearance',
@@ -90,7 +90,7 @@ Future<List<String>> pageErrors(Future<void> Function() body) async {
 GoRouter routerOf(WidgetTester tester) => GoRouter.of(tester.element(find.byType(SettingsScreen)));
 
 void main() {
-  testWidgets('all sections render, with the developer credit last (Arabic, desktop)', (tester) async {
+  testWidgets('all sections render (Arabic, desktop)', (tester) async {
     await openSettings(tester);
     expect(tester.takeException(), isNull);
     expect(Directionality.of(tester.element(find.byType(SettingsScreen))), TextDirection.rtl);
@@ -103,38 +103,19 @@ void main() {
     expect(find.textContaining('1.0.0'), findsOneWidget);
     expect(find.text(ar.artifactCount(21)), findsOneWidget);
 
-    // The page is now longer than the viewport: the credit closes it.
+    // No developer credit and no sign-in button are offered on this page.
     await scrollToEnd(tester);
-
-    // The credit: exactly two lines, as specified, in muted gold.
-    final Finder credit = find.byKey(creditKey);
-    expect(credit, findsOneWidget);
-    final List<Text> lines = tester.widgetList<Text>(find.descendant(of: credit, matching: find.byType(Text))).toList();
-    expect(lines.map((t) => t.data), ['برمجة و تطوير', 'م. محمد النعيري']);
-    final double creditTop = tester.getTopLeft(credit).dy;
-    for (final String key in sectionKeys) {
-      expect(creditTop, greaterThan(tester.getBottomLeft(find.byKey(ValueKey(key))).dy), reason: key);
-    }
-    // The very bottom of the page: below the site footer's links as well.
-    for (final String link in const ['footer-home', 'footer-search', 'footer-settings']) {
-      expect(creditTop, greaterThan(tester.getBottomLeft(find.byKey(ValueKey(link))).dy), reason: link);
-    }
-    // Centred on the page.
-    final double pageCentre = tester.getCenter(find.byType(SettingsScreen)).dx;
-    expect((tester.getCenter(credit).dx - pageCentre).abs(), lessThan(1));
-    // No sign-in button is offered.
+    expect(find.byKey(creditKey), findsNothing);
     expect(find.textContaining('Sign in'), findsNothing);
   });
 
-  testWidgets('the credit is shown unchanged in the English interface', (tester) async {
+  testWidgets('no developer credit is shown in the English interface', (tester) async {
     await openSettings(tester, english: true);
     expect(Directionality.of(tester.element(find.byType(SettingsScreen))), TextDirection.ltr);
     expect(find.text(en.settingsAccountTitle), findsOneWidget);
     expect(find.text(en.settingsAppInfoSection), findsOneWidget);
-    // The page is now longer than the viewport: the credit closes it.
     await scrollToEnd(tester);
-    expect(find.descendant(of: find.byKey(creditKey), matching: find.text('برمجة و تطوير')), findsOneWidget);
-    expect(find.descendant(of: find.byKey(creditKey), matching: find.text('م. محمد النعيري')), findsOneWidget);
+    expect(find.byKey(creditKey), findsNothing);
   });
 
   testWidgets('switching the language changes the direction and persists', (tester) async {
@@ -226,10 +207,9 @@ void main() {
         final List<String> errors = await pageErrors(() async {
           await openSettings(tester, size: size, english: english);
           await scrollToEnd(tester);
-          await tester.scrollUntilVisible(find.byKey(creditKey), -200, scrollable: pageScrollable());
         });
         expect(errors, isEmpty);
-        expect(find.byKey(creditKey), findsOneWidget);
+        expect(find.byKey(creditKey), findsNothing);
       });
     }
   }
@@ -241,7 +221,7 @@ void main() {
         await scrollToEnd(tester);
       });
       expect(errors, isEmpty);
-      expect(find.byKey(creditKey), findsOneWidget);
+      expect(find.byKey(creditKey), findsNothing);
     });
   }
 }

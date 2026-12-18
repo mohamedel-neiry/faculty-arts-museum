@@ -384,14 +384,9 @@
     "ar": "الكتالوج",
     "description": "Settings page: row with the number of artifacts loaded."
   },
-  "settingsCreditRole": {
-    "en": "برمجة و تطوير",
-    "ar": "برمجة و تطوير",
-    "description": "Settings page only: developer credit, first line. Fixed Arabic in both languages; must not be translated or altered."
-  },
-  "settingsCreditName": {
-    "en": "م. محمد النعيري",
-    "ar": "م. محمد النعيري",
-    "description": "Settings page only: developer credit, second line. Fixed Arabic in both languages; must not be translated or altered."
+  "aboutAdminLoginLabel": {
+    "en": "Admin Login",
+    "ar": "دخول الإدارة",
+    "description": "About page only, at the very bottom: a quiet link to the administrator sign-in screen. Not shown anywhere else in the public site."
   }
 }

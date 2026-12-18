@@ -37,6 +37,7 @@ class AboutScreen extends StatelessWidget {
         ),
         const RevealOnScroll(child: AboutClosing()),
       ],
+      footerTrailing: const AdminLoginLink(),
     );
   }
 }

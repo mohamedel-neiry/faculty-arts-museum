@@ -1808,14 +1808,6 @@
   "@settingsCatalogueLabel": {
     "description": "Settings page: row with the number of artifacts loaded."
   },
-  "settingsCreditRole": "برمجة و تطوير",
-  "@settingsCreditRole": {
-    "description": "Settings page only: developer credit, first line. Fixed Arabic in both languages; must not be translated or altered."
-  },
-  "settingsCreditName": "م. محمد النعيري",
-  "@settingsCreditName": {
-    "description": "Settings page only: developer credit, second line. Fixed Arabic in both languages; must not be translated or altered."
-  },
   "homeHeroEyebrow": "The exhibition hall",
   "@homeHeroEyebrow": {
     "description": "Home hero: small gold label above the site name."
@@ -4169,5 +4161,9 @@
         "type": "int"
       }
     }
+  },
+  "aboutAdminLoginLabel": "Admin Login",
+  "@aboutAdminLoginLabel": {
+    "description": "About page only, at the very bottom: a quiet link to the administrator sign-in screen. Not shown anywhere else in the public site."
   }
 }

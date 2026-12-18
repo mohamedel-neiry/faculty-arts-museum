@@ -1359,12 +1359,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsCatalogueLabel => 'الكتالوج';
 
   @override
-  String get settingsCreditRole => 'برمجة و تطوير';
-
-  @override
-  String get settingsCreditName => 'م. محمد النعيري';
-
-  @override
   String get homeHeroEyebrow => 'قاعة العرض';
 
   @override
@@ -3183,4 +3177,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String adminSignInPasswordTooShort(int min) {
     return 'تتكون كلمة المرور من $min أحرف على الأقل.';
   }
+
+  @override
+  String get aboutAdminLoginLabel => 'دخول الإدارة';
 }

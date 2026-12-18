@@ -2531,18 +2531,6 @@ abstract class AppLocalizations {
   /// **'Catalogue'**
   String get settingsCatalogueLabel;
 
-  /// Settings page only: developer credit, first line. Fixed Arabic in both languages; must not be translated or altered.
-  ///
-  /// In en, this message translates to:
-  /// **'برمجة و تطوير'**
-  String get settingsCreditRole;
-
-  /// Settings page only: developer credit, second line. Fixed Arabic in both languages; must not be translated or altered.
-  ///
-  /// In en, this message translates to:
-  /// **'م. محمد النعيري'**
-  String get settingsCreditName;
-
   /// Home hero: small gold label above the site name.
   ///
   /// In en, this message translates to:
@@ -5566,6 +5554,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A password has at least {min} characters.'**
   String adminSignInPasswordTooShort(int min);
+
+  /// About page only, at the very bottom: a quiet link to the administrator sign-in screen. Not shown anywhere else in the public site.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin Login'**
+  String get aboutAdminLoginLabel;
 }
 
 class _AppLocalizationsDelegate
