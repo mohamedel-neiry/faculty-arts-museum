@@ -1,0 +1,20 @@
+# Template for Android release signing.
+#
+# 1. Copy this file to "key.properties" (same folder) — that exact filename
+#    is already excluded from git by .gitignore, so it will never be committed.
+# 2. Generate a keystore if you don't have one yet, e.g.:
+#      keytool -genkey -v -keystore upload-keystore.jks -keyalg RSA -keysize 2048 \
+#        -validity 10000 -alias upload
+# 3. Fill in the real values below in your copy of this file. Keep the
+#    keystore file (.jks) itself outside the repo too — *.jks is also
+#    git-ignored, but store it somewhere safe (not just this folder).
+#
+# storePassword=the keystore's password
+# keyPassword=the key's password (can be the same as storePassword)
+# keyAlias=upload
+# storeFile=/absolute/or/relative/path/to/upload-keystore.jks
+#
+# If this file (as key.properties) is absent, the release build type
+# automatically falls back to the debug signing key, so `flutter build apk
+# --release` keeps working with no setup. Nothing in this repo contains a
+# real password, alias or keystore — you must supply those yourself.

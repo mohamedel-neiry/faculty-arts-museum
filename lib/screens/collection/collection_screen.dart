@@ -157,41 +157,68 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
     final double maxWidth = sidebar ? _sidebarMaxContentWidth : AppBreakpoints.maxContentWidth;
     final double side = math.max(pagePadding, (width - maxWidth) / 2);
     final EdgeInsets horizontal = EdgeInsets.symmetric(horizontal: side);
-
-    Widget box(Widget child, {double bottom = 0}) => SliverPadding(
-      padding: horizontal.copyWith(bottom: bottom),
-      sliver: SliverToBoxAdapter(child: child),
-    );
-
-    // Boxes inside the results column of the sidebar layout (no page padding).
-    Widget inner(Widget child, {double bottom = 0}) => SliverPadding(
-      padding: EdgeInsets.only(bottom: bottom),
-      sliver: SliverToBoxAdapter(child: child),
+    final Widget placeholderHeader = _BoxSliver(
+      padding: horizontal.copyWith(bottom: AppSpacing.xl),
+      child: const Entrance(child: _Header(count: null, total: null)),
     );
 
     final List<Widget> body = collection.when(
       loading: () => [
-        box(const Entrance(child: _Header(count: null, total: null)), bottom: AppSpacing.xl),
+        placeholderHeader,
         SliverPadding(padding: horizontal, sliver: const ArtifactGridSkeletonSliver()),
       ],
       error: (error, _) => [
-        box(const Entrance(child: _Header(count: null, total: null)), bottom: AppSpacing.xl),
-        box(CollectionError(error: error, onRetry: () => ref.invalidate(collectionProvider))),
+        placeholderHeader,
+        _BoxSliver(
+          padding: horizontal,
+          child: CollectionError(error: error, onRetry: () => ref.invalidate(collectionProvider)),
+        ),
       ],
-      data: (data) {
-        final CollectionFacets facets = CollectionFacets.of(data, l10n);
-        final List<Artifact> results = CollectionSearch.apply(data, query);
-        final List<ActiveFilter> active = activeFiltersOf(
-          l10n: l10n,
-          facets: facets,
-          query: query,
-          onChanged: _onQueryChanged,
-        );
-        final bool english = Localizations.localeOf(context).languageCode == 'en';
-        final bool undatedLast =
-            (query.sort == CollectionSort.oldest || query.sort == CollectionSort.newest) &&
-            results.any((a) => a.derived.sortYear == null);
-        final Widget toolbar = Entrance(
+      data: (data) => _dataSlivers(
+        data,
+        l10n: l10n,
+        query: query,
+        layout: layout,
+        sidebar: sidebar,
+        horizontal: horizontal,
+      ),
+    );
+
+    return _CollectionScrollView(safe: safe, body: body);
+  }
+
+  /// Header, toolbar, category chips or filter sidebar, and the results.
+  List<Widget> _dataSlivers(
+    MuseumCollection data, {
+    required AppLocalizations l10n,
+    required CollectionQuery query,
+    required CollectionLayout layout,
+    required bool sidebar,
+    required EdgeInsets horizontal,
+  }) {
+    final CollectionFacets facets = CollectionFacets.of(data, l10n);
+    final List<Artifact> results = CollectionSearch.apply(data, query);
+    final List<Widget> resultSlivers = _resultSlivers(
+      data,
+      facets: facets,
+      results: results,
+      l10n: l10n,
+      query: query,
+      layout: layout,
+      sidebar: sidebar,
+      horizontal: horizontal,
+    );
+
+    return [
+      _BoxSliver(
+        padding: horizontal.copyWith(bottom: AppSpacing.xl),
+        child: Entrance(
+          child: _Header(count: results.length, total: query.hasFilters ? facets.total : null),
+        ),
+      ),
+      _BoxSliver(
+        padding: horizontal.copyWith(bottom: AppSpacing.lg),
+        child: Entrance(
           index: 1,
           child: CollectionToolbar(
             collection: data,
@@ -202,86 +229,121 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
             onQueryChanged: _onQueryChanged,
             showFilters: !sidebar,
           ),
-        );
-
-        final Widget Function(Widget child, {double bottom}) place = sidebar ? inner : box;
-        final List<Widget> resultSlivers = [
-          if (active.isNotEmpty)
-            place(
-              ActiveFiltersBar(filters: active, onClearAll: _clearAll),
-              bottom: AppSpacing.lg,
+        ),
+      ),
+      if (!sidebar)
+        _BoxSliver(
+          padding: horizontal.copyWith(bottom: AppSpacing.lg),
+          child: Entrance(
+            index: 2,
+            child: CategoryChipsRow(
+              facets: facets,
+              selected: query.categoryKey,
+              onSelected: (key) => _onQueryChanged(query.copyWith(categoryKey: () => key)),
             ),
-          if (english && results.isNotEmpty) place(const EnglishNotice(), bottom: AppSpacing.lg),
-          if (undatedLast) place(_Note(text: l10n.collectionUndatedLast), bottom: AppSpacing.md),
-          place(Semantics(header: true, label: l10n.collectionResultsHeading, child: const SizedBox.shrink())),
-          if (results.isEmpty)
-            place(
-              _EmptyResults(
-                query: query,
-                onClearAll: _clearAll,
-                onKeepText: _keepTextOnly,
-                onSearchAllFields: _searchAllFields,
-              ),
-            )
-          else
-            sidebar
-                ? _resultsSliver(layout, results, data)
-                : SliverPadding(padding: horizontal, sliver: _resultsSliver(layout, results, data)),
-        ];
-
-        return [
-          box(
-            Entrance(
-              child: _Header(count: results.length, total: query.hasFilters ? facets.total : null),
-            ),
-            bottom: AppSpacing.xl,
           ),
-          box(toolbar, bottom: AppSpacing.lg),
-          if (!sidebar)
-            box(
-              Entrance(
-                index: 2,
-                child: CategoryChipsRow(
-                  facets: facets,
-                  selected: query.categoryKey,
-                  onSelected: (key) => _onQueryChanged(query.copyWith(categoryKey: () => key)),
-                ),
-              ),
-              bottom: AppSpacing.lg,
-            ),
-          if (sidebar)
-            SliverPadding(
-              padding: horizontal,
-              sliver: SliverCrossAxisGroup(
-                slivers: [
-                  SliverConstrainedCrossAxis(
-                    maxExtent: _sidebarWidth,
-                    sliver: SliverToBoxAdapter(
-                      child: Entrance(
-                        index: 2,
-                        child: _FilterSidebar(
-                          facets: facets,
-                          query: query,
-                          onChanged: _onQueryChanged,
-                          onClearAll: _clearAll,
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SliverConstrainedCrossAxis(
-                    maxExtent: AppSpacing.xl,
-                    sliver: SliverToBoxAdapter(child: SizedBox.shrink()),
-                  ),
-                  SliverCrossAxisExpanded(flex: 1, sliver: SliverMainAxisGroup(slivers: resultSlivers)),
-                ],
-              ),
-            )
-          else
-            ...resultSlivers,
-        ];
-      },
+        ),
+      if (sidebar)
+        _SidebarLayout(
+          padding: horizontal,
+          sidebar: Entrance(
+            index: 2,
+            child: _FilterSidebar(facets: facets, query: query, onChanged: _onQueryChanged, onClearAll: _clearAll),
+          ),
+          results: resultSlivers,
+        )
+      else
+        ...resultSlivers,
+    ];
+  }
+
+  /// Notices, the results heading, and the results or the empty state.
+  List<Widget> _resultSlivers(
+    MuseumCollection data, {
+    required CollectionFacets facets,
+    required List<Artifact> results,
+    required AppLocalizations l10n,
+    required CollectionQuery query,
+    required CollectionLayout layout,
+    required bool sidebar,
+    required EdgeInsets horizontal,
+  }) {
+    final List<ActiveFilter> active = activeFiltersOf(
+      l10n: l10n,
+      facets: facets,
+      query: query,
+      onChanged: _onQueryChanged,
+    );
+    final bool english = Localizations.localeOf(context).languageCode == 'en';
+    final bool undatedLast =
+        (query.sort == CollectionSort.oldest || query.sort == CollectionSort.newest) &&
+        results.any((a) => a.derived.sortYear == null);
+
+    // Boxes inside the results column of the sidebar layout get no page padding.
+    Widget place(Widget child, {double bottom = 0}) => _BoxSliver(
+      padding: sidebar ? EdgeInsets.only(bottom: bottom) : horizontal.copyWith(bottom: bottom),
+      child: child,
     );
 
+    return [
+      if (active.isNotEmpty)
+        place(
+          ActiveFiltersBar(filters: active, onClearAll: _clearAll),
+          bottom: AppSpacing.lg,
+        ),
+      if (english && results.isNotEmpty) place(const EnglishNotice(), bottom: AppSpacing.lg),
+      if (undatedLast) place(_Note(text: l10n.collectionUndatedLast), bottom: AppSpacing.md),
+      place(Semantics(header: true, label: l10n.collectionResultsHeading, child: const SizedBox.shrink())),
+      if (results.isEmpty)
+        place(
+          _EmptyResults(
+            query: query,
+            onClearAll: _clearAll,
+            onKeepText: _keepTextOnly,
+            onSearchAllFields: _searchAllFields,
+          ),
+        )
+      else
+        sidebar
+            ? _resultsSliver(layout, results, data)
+            : SliverPadding(padding: horizontal, sliver: _resultsSliver(layout, results, data)),
+    ];
+  }
+
+  static const double _sidebarWidth = 300;
+  static const double _sidebarMaxContentWidth = 1360;
+
+  Widget _resultsSliver(CollectionLayout layout, List<Artifact> results, MuseumCollection data) =>
+      layout == CollectionLayout.grid
+      ? ArtifactGridSliver(artifacts: results, collection: data)
+      : ArtifactListSliver(artifacts: results, collection: data);
+}
+
+/// A box widget placed in the scroll view as a padded sliver.
+class _BoxSliver extends StatelessWidget {
+  const _BoxSliver({required this.padding, required this.child});
+
+  final EdgeInsets padding;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return SliverPadding(
+      padding: padding,
+      sliver: SliverToBoxAdapter(child: child),
+    );
+  }
+}
+
+/// The scrolling page: top inset, the page's slivers, then the footer.
+class _CollectionScrollView extends StatelessWidget {
+  const _CollectionScrollView({required this.safe, required this.body});
+
+  final EdgeInsets safe;
+  final List<Widget> body;
+
+  @override
+  Widget build(BuildContext context) {
     return BackdropGroup(
       child: CustomScrollView(
         slivers: [
@@ -293,14 +355,35 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
       ),
     );
   }
+}
 
-  static const double _sidebarWidth = 300;
-  static const double _sidebarMaxContentWidth = 1360;
+/// The wide Explore layout: the filter sidebar beside the results column.
+class _SidebarLayout extends StatelessWidget {
+  const _SidebarLayout({required this.padding, required this.sidebar, required this.results});
 
-  Widget _resultsSliver(CollectionLayout layout, List<Artifact> results, MuseumCollection data) =>
-      layout == CollectionLayout.grid
-      ? ArtifactGridSliver(artifacts: results, collection: data)
-      : ArtifactListSliver(artifacts: results, collection: data);
+  final EdgeInsets padding;
+  final Widget sidebar;
+  final List<Widget> results;
+
+  @override
+  Widget build(BuildContext context) {
+    return SliverPadding(
+      padding: padding,
+      sliver: SliverCrossAxisGroup(
+        slivers: [
+          SliverConstrainedCrossAxis(
+            maxExtent: _CollectionScreenState._sidebarWidth,
+            sliver: SliverToBoxAdapter(child: sidebar),
+          ),
+          const SliverConstrainedCrossAxis(
+            maxExtent: AppSpacing.xl,
+            sliver: SliverToBoxAdapter(child: SizedBox.shrink()),
+          ),
+          SliverCrossAxisExpanded(flex: 1, sliver: SliverMainAxisGroup(slivers: results)),
+        ],
+      ),
+    );
+  }
 }
 
 /// The persistent filter panel of wide Explore layouts: every filter and the

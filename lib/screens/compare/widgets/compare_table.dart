@@ -61,160 +61,255 @@ class _CompareTableState extends State<CompareTable> {
     super.dispose();
   }
 
+  TableRow _previewRow(_CompareLayout layout) => TableRow(
+    key: const ValueKey('compare-row-preview'),
+    children: [
+      if (layout.labelled)
+        const TableCell(verticalAlignment: TableCellVerticalAlignment.bottom, child: _PreviewLabel()),
+      for (final Artifact artifact in widget.artifacts)
+        Padding(
+          key: ValueKey('compare-column-${artifact.id}'),
+          padding: const EdgeInsets.fromLTRB(
+            _gap / 2 + AppSpacing.md,
+            AppSpacing.smd,
+            _gap / 2 + AppSpacing.md,
+            AppSpacing.md,
+          ),
+          child: _PreviewCell(artifact: artifact, wide: layout.labelled, onRemove: () => widget.onRemove(artifact)),
+        ),
+      if (layout.addSlot) const SizedBox.shrink(),
+    ],
+  );
+
+  TableRow _dataRow(_CompareLayout layout, CompareRow row, Color tint, BorderSide hairline) {
+    final bool highlighted = widget.highlightDifferences && row.differs;
+    return TableRow(
+      key: ValueKey('compare-row-${row.id}'),
+      decoration: BoxDecoration(
+        color: highlighted ? tint : null,
+        border: Border(top: hairline),
+      ),
+      children: [
+        if (layout.labelled) _LabelCell(row: row, highlighted: highlighted),
+        for (final Artifact artifact in widget.artifacts)
+          Padding(
+            key: ValueKey('compare-cell-${row.id}-${artifact.id}'),
+            padding: const EdgeInsets.symmetric(horizontal: _gap / 2 + AppSpacing.md, vertical: AppSpacing.md),
+            child: _ValueCell(
+              row: row,
+              artifact: artifact,
+              collection: widget.collection,
+              showLabel: !layout.labelled,
+              highlighted: highlighted,
+            ),
+          ),
+        if (layout.addSlot) const SizedBox.shrink(),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
     final ThemeData theme = Theme.of(context);
     final MuseumColors colors = MuseumColors.of(context);
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final double width = constraints.maxWidth;
-        final bool labelled = width >= CompareTable.labelledMinWidth;
-        final bool addSlot = labelled && widget.onAdd != null;
-        final int columns = widget.artifacts.length + (addSlot ? 1 : 0);
-        const double gap = AppSpacing.md;
-        final double labelWidth = labelled ? (width >= 1100 ? 176 : 144) : 0;
-        final double minColumn = labelled ? 220 : 164;
-        final double fit = (width - labelWidth) / columns - gap;
-        final double column = fit.clamp(minColumn, 380);
-        final double slot = column + gap;
-        final double total = labelWidth + slot * columns;
-        final bool scrolls = total > width + 0.5;
-
+        final _CompareLayout layout = _CompareLayout(
+          width: constraints.maxWidth,
+          artifactCount: widget.artifacts.length,
+          canAdd: widget.onAdd != null,
+        );
         final Color tint = theme.colorScheme.primary.withValues(alpha: 0.08);
         final BorderSide hairline = BorderSide(color: colors.hairline);
-
-        TableRow previewRow() => TableRow(
-          key: const ValueKey('compare-row-preview'),
-          children: [
-            if (labelled)
-              TableCell(
-                verticalAlignment: TableCellVerticalAlignment.bottom,
-                child: Padding(
-                  padding: const EdgeInsetsDirectional.only(end: AppSpacing.md, bottom: AppSpacing.md),
-                  child: Text(l10n.cmpPreviewRow, style: theme.textTheme.labelLarge?.copyWith(color: colors.mutedText)),
-                ),
-              ),
-            for (final Artifact artifact in widget.artifacts)
-              Padding(
-                key: ValueKey('compare-column-${artifact.id}'),
-                padding: const EdgeInsets.fromLTRB(
-                  gap / 2 + AppSpacing.md,
-                  AppSpacing.smd,
-                  gap / 2 + AppSpacing.md,
-                  AppSpacing.md,
-                ),
-                child: _PreviewCell(artifact: artifact, wide: labelled, onRemove: () => widget.onRemove(artifact)),
-              ),
-            if (addSlot) const SizedBox.shrink(),
-          ],
-        );
-
-        TableRow dataRow(CompareRow row) {
-          final bool highlighted = widget.highlightDifferences && row.differs;
-          return TableRow(
-            key: ValueKey('compare-row-${row.id}'),
-            decoration: BoxDecoration(
-              color: highlighted ? tint : null,
-              border: Border(top: hairline),
-            ),
-            children: [
-              if (labelled) _LabelCell(row: row, highlighted: highlighted),
-              for (final Artifact artifact in widget.artifacts)
-                Padding(
-                  key: ValueKey('compare-cell-${row.id}-${artifact.id}'),
-                  padding: const EdgeInsets.symmetric(horizontal: gap / 2 + AppSpacing.md, vertical: AppSpacing.md),
-                  child: _ValueCell(
-                    row: row,
-                    artifact: artifact,
-                    collection: widget.collection,
-                    showLabel: !labelled,
-                    highlighted: highlighted,
-                  ),
-                ),
-              if (addSlot) const SizedBox.shrink(),
-            ],
-          );
-        }
 
         final Widget table = Table(
           key: const ValueKey('compare-table'),
           columnWidths: {
-            if (labelled) 0: FixedColumnWidth(labelWidth),
-            for (int i = 0; i < columns; i++) (labelled ? i + 1 : i): FixedColumnWidth(slot),
+            if (layout.labelled) 0: FixedColumnWidth(layout.labelWidth),
+            for (int i = 0; i < layout.columns; i++) (layout.labelled ? i + 1 : i): FixedColumnWidth(layout.slot),
           },
           defaultVerticalAlignment: TableCellVerticalAlignment.top,
-          children: [previewRow(), for (final CompareRow row in widget.rows) dataRow(row)],
+          children: [
+            _previewRow(layout),
+            for (final CompareRow row in widget.rows) _dataRow(layout, row, tint, hairline),
+          ],
         );
 
-        final Widget stack = SizedBox(
-          width: total,
-          child: Stack(
-            children: [
-              for (int i = 0; i < widget.artifacts.length; i++)
-                PositionedDirectional(
-                  start: labelWidth + i * slot + gap / 2,
-                  width: column,
-                  top: 0,
-                  bottom: 0,
-                  child: IgnorePointer(
-                    child: RepaintBoundary(
-                      child: GlassContainer(
-                        material: GlassMaterial.liquid,
-                        borderRadius: BorderRadius.circular(AppRadii.lg),
-                      ),
-                    ),
-                  ),
-                ),
-              table,
-              if (addSlot)
-                PositionedDirectional(
-                  start: labelWidth + widget.artifacts.length * slot + gap / 2,
-                  width: column,
-                  top: 0,
-                  bottom: 0,
-                  child: _AddSlot(onAdd: widget.onAdd!),
-                ),
-            ],
-          ),
+        final Widget stack = _ColumnStack(
+          layout: layout,
+          artifactCount: widget.artifacts.length,
+          onAdd: widget.onAdd,
+          child: table,
         );
 
-        if (!scrolls) {
+        if (!layout.scrolls) {
           return Align(alignment: AlignmentDirectional.topStart, child: stack);
         }
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Row(
-              children: [
-                Icon(Icons.swipe_outlined, size: 18, color: colors.mutedText),
-                const SizedBox(width: AppSpacing.sm),
-                Expanded(
-                  child: Text(
-                    l10n.cmpScrollHint,
-                    key: const ValueKey('compare-scroll-hint'),
-                    style: theme.textTheme.bodySmall?.copyWith(color: colors.mutedText),
-                  ),
-                ),
-              ],
+        return _HorizontalScroller(controller: _horizontal, child: stack);
+      },
+    );
+  }
+}
+
+const double _gap = AppSpacing.md;
+
+/// Column geometry of the table at one available width.
+class _CompareLayout {
+  const _CompareLayout._({
+    required this.labelled,
+    required this.addSlot,
+    required this.columns,
+    required this.labelWidth,
+    required this.column,
+    required this.slot,
+    required this.total,
+    required this.scrolls,
+  });
+
+  factory _CompareLayout({required double width, required int artifactCount, required bool canAdd}) {
+    final bool labelled = width >= CompareTable.labelledMinWidth;
+    final bool addSlot = labelled && canAdd;
+    final int columns = artifactCount + (addSlot ? 1 : 0);
+    final double labelWidth = labelled ? (width >= 1100 ? 176 : 144) : 0;
+    final double minColumn = labelled ? 220 : 164;
+    final double fit = (width - labelWidth) / columns - _gap;
+    final double column = fit.clamp(minColumn, 380);
+    final double slot = column + _gap;
+    final double total = labelWidth + slot * columns;
+    return _CompareLayout._(
+      labelled: labelled,
+      addSlot: addSlot,
+      columns: columns,
+      labelWidth: labelWidth,
+      column: column,
+      slot: slot,
+      total: total,
+      scrolls: total > width + 0.5,
+    );
+  }
+
+  final bool labelled;
+  final bool addSlot;
+  final int columns;
+  final double labelWidth;
+  final double column;
+  final double slot;
+  final double total;
+  final bool scrolls;
+}
+
+class _PreviewLabel extends StatelessWidget {
+  const _PreviewLabel();
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final ThemeData theme = Theme.of(context);
+    final MuseumColors colors = MuseumColors.of(context);
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(end: AppSpacing.md, bottom: AppSpacing.md),
+      child: Text(l10n.cmpPreviewRow, style: theme.textTheme.labelLarge?.copyWith(color: colors.mutedText)),
+    );
+  }
+}
+
+/// The glass column backdrops behind the table, plus the add slot when there is room.
+class _ColumnStack extends StatelessWidget {
+  const _ColumnStack({required this.layout, required this.artifactCount, required this.onAdd, required this.child});
+
+  final _CompareLayout layout;
+  final int artifactCount;
+  final VoidCallback? onAdd;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: layout.total,
+      child: Stack(
+        children: [
+          for (int i = 0; i < artifactCount; i++)
+            PositionedDirectional(
+              start: layout.labelWidth + i * layout.slot + _gap / 2,
+              width: layout.column,
+              top: 0,
+              bottom: 0,
+              child: const _ColumnGlass(),
             ),
-            const SizedBox(height: AppSpacing.smd),
-            Scrollbar(
-              controller: _horizontal,
-              thumbVisibility: true,
-              child: SingleChildScrollView(
-                key: const ValueKey('compare-horizontal-scroll'),
-                controller: _horizontal,
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.only(bottom: AppSpacing.md),
-                child: stack,
+          child,
+          if (layout.addSlot)
+            PositionedDirectional(
+              start: layout.labelWidth + artifactCount * layout.slot + _gap / 2,
+              width: layout.column,
+              top: 0,
+              bottom: 0,
+              child: _AddSlot(onAdd: onAdd!),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ColumnGlass extends StatelessWidget {
+  const _ColumnGlass();
+
+  @override
+  Widget build(BuildContext context) {
+    return IgnorePointer(
+      child: RepaintBoundary(
+        child: GlassContainer(
+          material: GlassMaterial.liquid,
+          borderRadius: BorderRadius.circular(AppRadii.lg),
+        ),
+      ),
+    );
+  }
+}
+
+/// The swipe hint above a table that scrolls sideways.
+class _HorizontalScroller extends StatelessWidget {
+  const _HorizontalScroller({required this.controller, required this.child});
+
+  final ScrollController controller;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final ThemeData theme = Theme.of(context);
+    final MuseumColors colors = MuseumColors.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          children: [
+            Icon(Icons.swipe_outlined, size: 18, color: colors.mutedText),
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: Text(
+                l10n.cmpScrollHint,
+                key: const ValueKey('compare-scroll-hint'),
+                style: theme.textTheme.bodySmall?.copyWith(color: colors.mutedText),
               ),
             ),
           ],
-        );
-      },
+        ),
+        const SizedBox(height: AppSpacing.smd),
+        Scrollbar(
+          controller: controller,
+          thumbVisibility: true,
+          child: SingleChildScrollView(
+            key: const ValueKey('compare-horizontal-scroll'),
+            controller: controller,
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.only(bottom: AppSpacing.md),
+            child: child,
+          ),
+        ),
+      ],
     );
   }
 }

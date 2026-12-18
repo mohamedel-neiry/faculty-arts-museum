@@ -399,177 +399,8 @@ class _GalleryViewerState extends State<_GalleryViewer> with SingleTickerProvide
 
   @override
   Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
-    final ThemeData theme = Theme.of(context);
-    final MuseumColors colors = MuseumColors.of(context);
     final bool rtl = Directionality.of(context) == TextDirection.rtl;
-    final bool mobile = WindowClass.of(context).isMobile;
     final int total = _images.length;
-    final String source = _images[_index];
-
-    final Widget stage = LayoutBuilder(
-      builder: (context, constraints) {
-        _viewport = constraints.biggest;
-        return GestureDetector(
-          onDoubleTapDown: (details) => _doubleTapPosition = details.localPosition,
-          onDoubleTap: _onDoubleTap,
-          child: InteractiveViewer(
-            key: ValueKey('gallery-viewer-$_index'),
-            transformationController: _transform,
-            minScale: minScale,
-            maxScale: maxScale,
-            panEnabled: _zoomed,
-            onInteractionStart: _onInteractionStart,
-            onInteractionUpdate: _onInteractionUpdate,
-            onInteractionEnd: _onInteractionEnd,
-            child: SizedBox.fromSize(
-              size: constraints.biggest,
-              child: Padding(
-                padding: EdgeInsets.fromLTRB(
-                  mobile ? AppSpacing.sm : AppSpacing.xxl,
-                  mobile ? 76 : 88,
-                  mobile ? AppSpacing.sm : AppSpacing.xxl,
-                  AppSpacing.md,
-                ),
-                child: RepaintBoundary(
-                  child: _GalleryPhoto(
-                    key: ValueKey('gallery-image-$_index'),
-                    source: source,
-                    semanticLabel: l10n.artifactPhotoSemantics('${_index + 1}', '$total', widget.artifact.nameAr),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        );
-      },
-    );
-
-    final Widget counter = Semantics(
-      liveRegion: true,
-      child: Text(
-        l10n.galleryCounter(_index + 1, total),
-        key: const ValueKey('gallery-counter'),
-        style: theme.textTheme.labelLarge,
-      ),
-    );
-
-    final Widget controls = GlassContainer(
-      key: const ValueKey('gallery-controls'),
-      material: GlassMaterial.floating,
-      borderRadius: BorderRadius.circular(AppRadii.pill),
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xxs),
-      child: Wrap(
-        crossAxisAlignment: WrapCrossAlignment.center,
-        alignment: WrapAlignment.center,
-        spacing: AppSpacing.xxs,
-        children: [
-          GlassIconButton(
-            key: const ValueKey('gallery-previous'),
-            icon: rtl ? Icons.chevron_right : Icons.chevron_left,
-            tooltip: l10n.galleryPrevious,
-            glass: false,
-            onPressed: _index > 0 ? _previous : null,
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
-            child: counter,
-          ),
-          GlassIconButton(
-            key: const ValueKey('gallery-next'),
-            icon: rtl ? Icons.chevron_left : Icons.chevron_right,
-            tooltip: l10n.galleryNext,
-            glass: false,
-            onPressed: _index < total - 1 ? _next : null,
-          ),
-          Container(width: 1, height: 24, color: colors.hairline),
-          GlassIconButton(
-            key: const ValueKey('gallery-zoom-out'),
-            icon: Icons.zoom_out,
-            tooltip: l10n.galleryZoomOut,
-            glass: false,
-            onPressed: _zoomed ? _zoomOut : null,
-          ),
-          // Phones keep one row of controls; the zoom level is announced by
-          // the buttons' state there.
-          if (!mobile)
-            ConstrainedBox(
-              constraints: const BoxConstraints(minWidth: 48),
-              child: Text(
-                l10n.galleryZoomLevel((_scale * 100).round()),
-                key: const ValueKey('gallery-zoom-level'),
-                textAlign: TextAlign.center,
-                style: theme.textTheme.labelMedium?.copyWith(color: colors.mutedText),
-              ),
-            ),
-          GlassIconButton(
-            key: const ValueKey('gallery-zoom-in'),
-            icon: Icons.zoom_in,
-            tooltip: l10n.galleryZoomIn,
-            glass: false,
-            onPressed: _scale < maxScale - 0.01 ? _zoomIn : null,
-          ),
-          GlassIconButton(
-            key: const ValueKey('gallery-zoom-reset'),
-            icon: Icons.fit_screen_outlined,
-            tooltip: l10n.galleryZoomReset,
-            glass: false,
-            onPressed: _zoomed ? _resetZoom : null,
-          ),
-        ],
-      ),
-    );
-
-    final Widget? thumbnails = total > 1
-        ? Semantics(
-            container: true,
-            label: l10n.galleryThumbnails,
-            child: SizedBox(
-              height: 64,
-              child: ListView.separated(
-                key: const ValueKey('gallery-thumbnails'),
-                scrollDirection: Axis.horizontal,
-                shrinkWrap: true,
-                itemCount: total,
-                separatorBuilder: (context, index) => const SizedBox(width: AppSpacing.sm),
-                itemBuilder: (context, index) => StageThumbnail(
-                  key: ValueKey('gallery-thumb-$index'),
-                  source: _images[index],
-                  selected: index == _index,
-                  tooltip: l10n.artifactPhotoShow('${index + 1}'),
-                  size: 56,
-                  onTap: () => _go(index),
-                ),
-              ),
-            ),
-          )
-        : null;
-
-    final Widget title = Row(
-      children: [
-        Expanded(
-          child: SourceText(
-            widget.artifact.nameAr,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: theme.textTheme.titleMedium,
-          ),
-        ),
-        if (!mobile) ...[
-          const SizedBox(width: AppSpacing.md),
-          Flexible(
-            child: Text(
-              l10n.galleryKeyboardHint,
-              key: const ValueKey('gallery-keyboard-hint'),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.end,
-              style: theme.textTheme.labelSmall?.copyWith(color: colors.mutedText),
-            ),
-          ),
-        ],
-      ],
-    );
 
     return CallbackShortcuts(
       bindings: {
@@ -590,29 +421,333 @@ class _GalleryViewerState extends State<_GalleryViewer> with SingleTickerProvide
         focusNode: _keys,
         child: _Frame(
           onClose: widget.onClose,
-          title: title,
+          title: _GalleryTitle(name: widget.artifact.nameAr),
           child: Column(
             children: [
-              Expanded(child: ClipRect(child: stage)),
-              Padding(
-                padding: EdgeInsets.fromLTRB(
-                  AppSpacing.md,
-                  AppSpacing.sm,
-                  AppSpacing.md,
-                  math.max(AppSpacing.md, MediaQuery.paddingOf(context).bottom),
+              Expanded(
+                child: ClipRect(
+                  child: _ViewerStage(
+                    index: _index,
+                    total: total,
+                    source: _images[_index],
+                    artifactName: widget.artifact.nameAr,
+                    transform: _transform,
+                    minScale: minScale,
+                    maxScale: maxScale,
+                    panEnabled: _zoomed,
+                    onViewport: (size) => _viewport = size,
+                    onDoubleTapDown: (details) => _doubleTapPosition = details.localPosition,
+                    onDoubleTap: _onDoubleTap,
+                    onInteractionStart: _onInteractionStart,
+                    onInteractionUpdate: _onInteractionUpdate,
+                    onInteractionEnd: _onInteractionEnd,
+                  ),
                 ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    controls,
-                    if (thumbnails != null) ...[const SizedBox(height: AppSpacing.smd), Center(child: thumbnails)],
-                  ],
+              ),
+              _BottomBar(
+                controls: _GalleryControls(
+                  index: _index,
+                  total: total,
+                  scale: _scale,
+                  onPrevious: _index > 0 ? _previous : null,
+                  onNext: _index < total - 1 ? _next : null,
+                  onZoomOut: _zoomed ? _zoomOut : null,
+                  onZoomIn: _scale < maxScale - 0.01 ? _zoomIn : null,
+                  onZoomReset: _zoomed ? _resetZoom : null,
                 ),
+                thumbnails: total > 1 ? _GalleryThumbnails(images: _images, selected: _index, onSelected: _go) : null,
               ),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The zoomable, swipeable area showing the current photograph.
+class _ViewerStage extends StatelessWidget {
+  const _ViewerStage({
+    required this.index,
+    required this.total,
+    required this.source,
+    required this.artifactName,
+    required this.transform,
+    required this.minScale,
+    required this.maxScale,
+    required this.panEnabled,
+    required this.onViewport,
+    required this.onDoubleTapDown,
+    required this.onDoubleTap,
+    required this.onInteractionStart,
+    required this.onInteractionUpdate,
+    required this.onInteractionEnd,
+  });
+
+  final int index;
+  final int total;
+  final String source;
+  final String artifactName;
+  final TransformationController transform;
+  final double minScale;
+  final double maxScale;
+  final bool panEnabled;
+
+  /// Receives the viewport size on every layout.
+  final ValueChanged<Size> onViewport;
+  final GestureTapDownCallback onDoubleTapDown;
+  final VoidCallback onDoubleTap;
+  final GestureScaleStartCallback onInteractionStart;
+  final GestureScaleUpdateCallback onInteractionUpdate;
+  final GestureScaleEndCallback onInteractionEnd;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final bool mobile = WindowClass.of(context).isMobile;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        onViewport(constraints.biggest);
+        return GestureDetector(
+          onDoubleTapDown: onDoubleTapDown,
+          onDoubleTap: onDoubleTap,
+          child: InteractiveViewer(
+            key: ValueKey('gallery-viewer-$index'),
+            transformationController: transform,
+            minScale: minScale,
+            maxScale: maxScale,
+            panEnabled: panEnabled,
+            onInteractionStart: onInteractionStart,
+            onInteractionUpdate: onInteractionUpdate,
+            onInteractionEnd: onInteractionEnd,
+            child: SizedBox.fromSize(
+              size: constraints.biggest,
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(
+                  mobile ? AppSpacing.sm : AppSpacing.xxl,
+                  mobile ? 76 : 88,
+                  mobile ? AppSpacing.sm : AppSpacing.xxl,
+                  AppSpacing.md,
+                ),
+                child: RepaintBoundary(
+                  child: _GalleryPhoto(
+                    key: ValueKey('gallery-image-$index'),
+                    source: source,
+                    semanticLabel: l10n.artifactPhotoSemantics('${index + 1}', '$total', artifactName),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// The controls and, when given, the thumbnail strip under the photograph.
+class _BottomBar extends StatelessWidget {
+  const _BottomBar({required this.controls, this.thumbnails});
+
+  final Widget controls;
+  final Widget? thumbnails;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        AppSpacing.md,
+        AppSpacing.sm,
+        AppSpacing.md,
+        math.max(AppSpacing.md, MediaQuery.paddingOf(context).bottom),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          controls,
+          if (thumbnails != null) ...[const SizedBox(height: AppSpacing.smd), Center(child: thumbnails)],
+        ],
+      ),
+    );
+  }
+}
+
+/// Previous / next, the counter and the zoom controls; a null callback disables its button.
+class _GalleryControls extends StatelessWidget {
+  const _GalleryControls({
+    required this.index,
+    required this.total,
+    required this.scale,
+    required this.onPrevious,
+    required this.onNext,
+    required this.onZoomOut,
+    required this.onZoomIn,
+    required this.onZoomReset,
+  });
+
+  final int index;
+  final int total;
+  final double scale;
+  final VoidCallback? onPrevious;
+  final VoidCallback? onNext;
+  final VoidCallback? onZoomOut;
+  final VoidCallback? onZoomIn;
+  final VoidCallback? onZoomReset;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final ThemeData theme = Theme.of(context);
+    final MuseumColors colors = MuseumColors.of(context);
+    final bool rtl = Directionality.of(context) == TextDirection.rtl;
+    final bool mobile = WindowClass.of(context).isMobile;
+    return GlassContainer(
+      key: const ValueKey('gallery-controls'),
+      material: GlassMaterial.floating,
+      borderRadius: BorderRadius.circular(AppRadii.pill),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xxs),
+      child: Wrap(
+        crossAxisAlignment: WrapCrossAlignment.center,
+        alignment: WrapAlignment.center,
+        spacing: AppSpacing.xxs,
+        children: [
+          GlassIconButton(
+            key: const ValueKey('gallery-previous'),
+            icon: rtl ? Icons.chevron_right : Icons.chevron_left,
+            tooltip: l10n.galleryPrevious,
+            glass: false,
+            onPressed: onPrevious,
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+            child: Semantics(
+              liveRegion: true,
+              child: Text(
+                l10n.galleryCounter(index + 1, total),
+                key: const ValueKey('gallery-counter'),
+                style: theme.textTheme.labelLarge,
+              ),
+            ),
+          ),
+          GlassIconButton(
+            key: const ValueKey('gallery-next'),
+            icon: rtl ? Icons.chevron_left : Icons.chevron_right,
+            tooltip: l10n.galleryNext,
+            glass: false,
+            onPressed: onNext,
+          ),
+          Container(width: 1, height: 24, color: colors.hairline),
+          GlassIconButton(
+            key: const ValueKey('gallery-zoom-out'),
+            icon: Icons.zoom_out,
+            tooltip: l10n.galleryZoomOut,
+            glass: false,
+            onPressed: onZoomOut,
+          ),
+          // Phones keep one row of controls; the zoom level is announced by
+          // the buttons' state there.
+          if (!mobile)
+            ConstrainedBox(
+              constraints: const BoxConstraints(minWidth: 48),
+              child: Text(
+                l10n.galleryZoomLevel((scale * 100).round()),
+                key: const ValueKey('gallery-zoom-level'),
+                textAlign: TextAlign.center,
+                style: theme.textTheme.labelMedium?.copyWith(color: colors.mutedText),
+              ),
+            ),
+          GlassIconButton(
+            key: const ValueKey('gallery-zoom-in'),
+            icon: Icons.zoom_in,
+            tooltip: l10n.galleryZoomIn,
+            glass: false,
+            onPressed: onZoomIn,
+          ),
+          GlassIconButton(
+            key: const ValueKey('gallery-zoom-reset'),
+            icon: Icons.fit_screen_outlined,
+            tooltip: l10n.galleryZoomReset,
+            glass: false,
+            onPressed: onZoomReset,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The thumbnail strip; tapping one shows that photograph.
+class _GalleryThumbnails extends StatelessWidget {
+  const _GalleryThumbnails({required this.images, required this.selected, required this.onSelected});
+
+  final List<String> images;
+  final int selected;
+  final ValueChanged<int> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    return Semantics(
+      container: true,
+      label: l10n.galleryThumbnails,
+      child: SizedBox(
+        height: 64,
+        child: ListView.separated(
+          key: const ValueKey('gallery-thumbnails'),
+          scrollDirection: Axis.horizontal,
+          shrinkWrap: true,
+          itemCount: images.length,
+          separatorBuilder: (context, index) => const SizedBox(width: AppSpacing.sm),
+          itemBuilder: (context, index) => StageThumbnail(
+            key: ValueKey('gallery-thumb-$index'),
+            source: images[index],
+            selected: index == selected,
+            tooltip: l10n.artifactPhotoShow('${index + 1}'),
+            size: 56,
+            onTap: () => onSelected(index),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The artifact's name and, on larger screens, the keyboard hint.
+class _GalleryTitle extends StatelessWidget {
+  const _GalleryTitle({required this.name});
+
+  final String name;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final ThemeData theme = Theme.of(context);
+    final MuseumColors colors = MuseumColors.of(context);
+    final bool mobile = WindowClass.of(context).isMobile;
+    return Row(
+      children: [
+        Expanded(
+          child: SourceText(
+            name,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.titleMedium,
+          ),
+        ),
+        if (!mobile) ...[
+          const SizedBox(width: AppSpacing.md),
+          Flexible(
+            child: Text(
+              l10n.galleryKeyboardHint,
+              key: const ValueKey('gallery-keyboard-hint'),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.end,
+              style: theme.textTheme.labelSmall?.copyWith(color: colors.mutedText),
+            ),
+          ),
+        ],
+      ],
     );
   }
 }

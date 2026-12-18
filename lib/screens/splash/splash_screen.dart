@@ -96,8 +96,6 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with TickerProvider
 
   @override
   Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
-    final ThemeData theme = Theme.of(context);
     final bool reduced = AppMotion.reduced(context);
     final Size size = MediaQuery.sizeOf(context);
     // Landscape windows (desktop, laptop, landscape tablets and phones) get
@@ -109,7 +107,6 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with TickerProvider
     // Small portrait phones (e.g. 320x640) need the tightest card, so the
     // photograph keeps most of the screen.
     final bool tight = !wide && size.height < 700;
-    final double emblemSize = wide && !short ? 64 : (tight ? 40 : 48);
 
     Animation<double> interval(double begin, double end, [Curve curve = Curves.easeOutCubic]) =>
         _entrance.drive(CurveTween(curve: Interval(begin, end, curve: curve)));
@@ -117,24 +114,136 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with TickerProvider
     // The photograph arrives first (a slow cinematic reveal), the glass
     // caption and its text settle in afterwards.
     final Animation<double> hero = interval(0, 0.62, AppMotion.emphasizedDecelerate);
-    final Animation<double> emblem = interval(0.2, 0.74, Curves.easeInOutCubic);
-    final Animation<double> title = interval(0.42, 0.86);
-    final Animation<double> details = interval(0.55, 1);
 
-    Widget fadeRise(Animation<double> animation, Widget child) => AnimatedBuilder(
-      animation: animation,
-      builder: (context, child) => Opacity(
-        opacity: animation.value,
-        child: Transform.translate(
-          offset: Offset(0, reduced ? 0 : (1 - animation.value) * AppMotion.entranceRise * 0.6),
-          child: child,
-        ),
-      ),
-      child: child,
+    final Widget card = _SplashCard(
+      emblem: interval(0.2, 0.74, Curves.easeInOutCubic),
+      title: interval(0.42, 0.86),
+      details: interval(0.55, 1),
+      reduced: reduced,
+      roomy: wide && !short,
+      tight: tight,
+      onEnter: _leave,
     );
 
-    final bool roomy = wide && !short;
-    final Widget card = GlassContainer(
+    final double gutter = AppSpacing.pagePadding(WindowClass.fromWidth(size.width));
+    final Widget layout = wide
+        ? _WideLayout(gutter: gutter, card: card)
+        : _StackedLayout(gutter: gutter, hero: hero, ambient: _ambient, reduced: reduced, card: card);
+
+    // The splash never dismisses itself: it stays indefinitely until the
+    // visitor presses the Enter Museum button (no timer, no tap-anywhere,
+    // no keyboard shortcut navigates on its own).
+    return Scaffold(
+      backgroundColor: Colors.black,
+      body: AnimatedOpacity(
+        opacity: _leaving ? 0 : 1,
+        duration: reduced ? Duration.zero : SplashScreen.exit,
+        curve: AppMotion.emphasizedAccelerate,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            if (wide) _HeroPhotograph(reveal: hero, ambient: _ambient, reduced: reduced, wide: true),
+            const _Scrim(),
+            if (!reduced) _LightSweep(ambient: _ambient),
+            SafeArea(child: layout),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Two columns: the left one is the photograph's own mask (shown through,
+/// never covered); the card sits centred in the right one. The row is laid
+/// out left-to-right in both languages so the card stays on the right in
+/// Arabic too; the card's own text still follows the page direction.
+class _WideLayout extends StatelessWidget {
+  const _WideLayout({required this.gutter, required this.card});
+
+  final double gutter;
+  final Widget card;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      textDirection: TextDirection.ltr,
+      children: [
+        const Spacer(flex: 11),
+        Expanded(
+          flex: 9,
+          child: Center(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.symmetric(horizontal: gutter, vertical: AppSpacing.md),
+              child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 400), child: card),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Stacked: the whole photograph above, a compact card below it, so the card
+/// never covers the mask's face.
+class _StackedLayout extends StatelessWidget {
+  const _StackedLayout({
+    required this.gutter,
+    required this.hero,
+    required this.ambient,
+    required this.reduced,
+    required this.card,
+  });
+
+  final double gutter;
+  final Animation<double> hero;
+  final Animation<double> ambient;
+  final bool reduced;
+  final Widget card;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Expanded(
+          child: ClipRect(
+            child: _HeroPhotograph(reveal: hero, ambient: ambient, reduced: reduced, wide: false),
+          ),
+        ),
+        Padding(
+          padding: EdgeInsets.fromLTRB(gutter, AppSpacing.sm, gutter, gutter),
+          child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 440), child: card),
+        ),
+      ],
+    );
+  }
+}
+
+/// The glass caption: emblem, title, institution lines and the Enter Museum button.
+class _SplashCard extends StatelessWidget {
+  const _SplashCard({
+    required this.emblem,
+    required this.title,
+    required this.details,
+    required this.reduced,
+    required this.roomy,
+    required this.tight,
+    required this.onEnter,
+  });
+
+  final Animation<double> emblem;
+  final Animation<double> title;
+  final Animation<double> details;
+  final bool reduced;
+  final bool roomy;
+  final bool tight;
+  final VoidCallback onEnter;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final ThemeData theme = Theme.of(context);
+    final double emblemSize = roomy ? 64 : (tight ? 40 : 48);
+    return GlassContainer(
       material: GlassMaterial.liquid,
       padding: roomy
           ? const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.lg)
@@ -150,9 +259,10 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with TickerProvider
             ),
           ),
           SizedBox(height: roomy ? AppSpacing.md : (tight ? AppSpacing.xs : AppSpacing.sm)),
-          fadeRise(
-            title,
-            Semantics(
+          _FadeRise(
+            animation: title,
+            reduced: reduced,
+            child: Semantics(
               header: true,
               child: Text(
                 l10n.appTitle,
@@ -168,9 +278,10 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with TickerProvider
             ),
           ),
           const SizedBox(height: AppSpacing.xs),
-          fadeRise(
-            details,
-            Column(
+          _FadeRise(
+            animation: details,
+            reduced: reduced,
+            child: Column(
               children: [
                 Text(
                   l10n.institutionName,
@@ -196,7 +307,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with TickerProvider
                   large: roomy,
                   expand: true,
                   magnetic: true,
-                  onPressed: _leave,
+                  onPressed: onEnter,
                 ),
               ],
             ),
@@ -204,67 +315,29 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with TickerProvider
         ],
       ),
     );
+  }
+}
 
-    final double gutter = AppSpacing.pagePadding(WindowClass.fromWidth(size.width));
-    final Widget layout;
-    if (wide) {
-      // Two columns: the left one is the photograph's own mask (shown
-      // through, never covered); the card sits centred in the right one.
-      // The row is laid out left-to-right in both languages so the card
-      // stays on the right in Arabic too; the card's own text still follows
-      // the page direction.
-      layout = Row(
-        textDirection: TextDirection.ltr,
-        children: [
-          const Spacer(flex: 11),
-          Expanded(
-            flex: 9,
-            child: Center(
-              child: SingleChildScrollView(
-                padding: EdgeInsets.symmetric(horizontal: gutter, vertical: AppSpacing.md),
-                child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 400), child: card),
-              ),
-            ),
-          ),
-        ],
-      );
-    } else {
-      // Stacked: the whole photograph above, a compact card below it, so
-      // the card never covers the mask's face.
-      layout = Column(
-        children: [
-          Expanded(
-            child: ClipRect(
-              child: _HeroPhotograph(reveal: hero, ambient: _ambient, reduced: reduced, wide: false),
-            ),
-          ),
-          Padding(
-            padding: EdgeInsets.fromLTRB(gutter, AppSpacing.sm, gutter, gutter),
-            child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 440), child: card),
-          ),
-        ],
-      );
-    }
+/// Fades [child] in while it rises into place (no rise when motion is reduced).
+class _FadeRise extends StatelessWidget {
+  const _FadeRise({required this.animation, required this.reduced, required this.child});
 
-    // The splash never dismisses itself: it stays indefinitely until the
-    // visitor presses the Enter Museum button (no timer, no tap-anywhere,
-    // no keyboard shortcut navigates on its own).
-    return Scaffold(
-      backgroundColor: Colors.black,
-      body: AnimatedOpacity(
-        opacity: _leaving ? 0 : 1,
-        duration: reduced ? Duration.zero : SplashScreen.exit,
-        curve: AppMotion.emphasizedAccelerate,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            if (wide) _HeroPhotograph(reveal: hero, ambient: _ambient, reduced: reduced, wide: true),
-            const _Scrim(),
-            if (!reduced) _LightSweep(ambient: _ambient),
-            SafeArea(child: layout),
-          ],
+  final Animation<double> animation;
+  final bool reduced;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: animation,
+      builder: (context, child) => Opacity(
+        opacity: animation.value,
+        child: Transform.translate(
+          offset: Offset(0, reduced ? 0 : (1 - animation.value) * AppMotion.entranceRise * 0.6),
+          child: child,
         ),
       ),
+      child: child,
     );
   }
 }

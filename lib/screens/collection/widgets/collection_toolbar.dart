@@ -56,12 +56,6 @@ class CollectionToolbar extends StatelessWidget {
       onSubmitted: onSearchChanged,
     );
 
-    List<FilterMenuEntry> entries(List<FacetOption> options) => [
-      FilterMenuEntry(value: null, label: l10n.collectionFilterAll),
-      for (final FacetOption o in options)
-        FilterMenuEntry(value: o.value, label: o.label, count: o.count, source: o.source),
-    ];
-
     final Widget content;
     if (window.isWide && !showFilters) {
       content = Row(
@@ -72,129 +66,20 @@ class CollectionToolbar extends StatelessWidget {
         ],
       );
     } else if (window.isWide) {
-      final Widget scope = FilterMenu(
-        id: 'scope',
-        label: l10n.srchScopeLabel,
-        value: query.scope.name,
-        entries: [
-          for (final SearchScope s in SearchScope.values)
-            FilterMenuEntry(value: s.name, label: CollectionFacets.scopeLabel(l10n, s)),
-        ],
-        onChanged: (value) => onQueryChanged(query.copyWith(scope: SearchScope.fromName(value))),
-      );
-      final Widget sort = FilterMenu(
-        id: 'sort',
-        label: l10n.collectionFilterSort,
-        value: query.sort.name,
-        entries: [
-          for (final CollectionSort s in CollectionSort.values)
-            FilterMenuEntry(value: s.name, label: CollectionFacets.sortLabel(l10n, s)),
-        ],
-        onChanged: (value) => onQueryChanged(query.copyWith(sort: CollectionSort.fromName(value))),
-      );
       content = Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Row(
-            children: [
-              Expanded(child: search),
-              const SizedBox(width: AppSpacing.md),
-              SizedBox(width: 180, child: scope),
-              const SizedBox(width: AppSpacing.md),
-              SizedBox(width: 200, child: sort),
-              const SizedBox(width: AppSpacing.md),
-              const CollectionLayoutToggle(),
-            ],
-          ),
+          _WideSearchRow(search: search, query: query, onQueryChanged: onQueryChanged),
           const SizedBox(height: AppSpacing.smd),
-          Row(
-            children: [
-              Expanded(
-                child: FilterMenu(
-                  id: 'category',
-                  label: l10n.collectionFilterCategory,
-                  value: query.categoryKey,
-                  entries: entries(facets.categories),
-                  onChanged: (v) => onQueryChanged(query.copyWith(categoryKey: () => v)),
-                ),
-              ),
-              const SizedBox(width: AppSpacing.md),
-              Expanded(
-                child: FilterMenu(
-                  id: 'museum',
-                  label: l10n.collectionFilterMuseum,
-                  value: query.museumId,
-                  entries: entries(facets.museums),
-                  onChanged: (v) => onQueryChanged(query.copyWith(museumId: () => v)),
-                ),
-              ),
-              const SizedBox(width: AppSpacing.md),
-              Expanded(
-                child: FilterMenu(
-                  id: 'city',
-                  label: l10n.collectionFilterCity,
-                  value: query.cityId,
-                  entries: entries(facets.cities),
-                  onChanged: (v) => onQueryChanged(query.copyWith(cityId: () => v)),
-                ),
-              ),
-              const SizedBox(width: AppSpacing.md),
-              Expanded(
-                child: FilterMenu(
-                  id: 'period',
-                  label: l10n.collectionFilterPeriod,
-                  value: query.periodKey,
-                  entries: entries(facets.periods),
-                  onChanged: (v) => onQueryChanged(query.copyWith(periodKey: () => v)),
-                ),
-              ),
-              if (facets.dynasties.isNotEmpty) ...[
-                const SizedBox(width: AppSpacing.md),
-                Expanded(
-                  child: FilterMenu(
-                    id: 'dynasty',
-                    label: l10n.srchFilterDynasty,
-                    value: query.dynasty?.toString(),
-                    entries: entries(facets.dynasties),
-                    onChanged: (v) => onQueryChanged(query.copyWith(dynasty: () => int.tryParse(v ?? ''))),
-                  ),
-                ),
-              ],
-            ],
-          ),
+          _WideFacetRow(facets: facets, query: query, onQueryChanged: onQueryChanged),
         ],
       );
     } else {
-      final int active = CollectionFacets.activeCount(query) - (query.hasText ? 1 : 0);
-      content = Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          search,
-          const SizedBox(height: AppSpacing.smd),
-          Row(
-            children: [
-              Expanded(
-                child: GlassButton(
-                  key: const ValueKey('open-filters'),
-                  label: l10n.collectionFiltersButton(active),
-                  icon: Icons.tune,
-                  variant: GlassButtonVariant.secondary,
-                  expand: true,
-                  onPressed: () async {
-                    final CollectionQuery? result = await showCollectionFilterSheet(
-                      context,
-                      collection: collection,
-                      query: query,
-                    );
-                    if (result != null) onQueryChanged(result.copyWith(text: query.text));
-                  },
-                ),
-              ),
-              const SizedBox(width: AppSpacing.sm),
-              const CollectionLayoutToggle(),
-            ],
-          ),
-        ],
+      content = _CompactToolbar(
+        search: search,
+        collection: collection,
+        query: query,
+        onQueryChanged: onQueryChanged,
       );
     }
 
@@ -203,6 +88,178 @@ class CollectionToolbar extends StatelessWidget {
       borderRadius: BorderRadius.circular(AppRadii.lg),
       padding: EdgeInsets.all(window.isMobile ? AppSpacing.smd : AppSpacing.md),
       child: content,
+    );
+  }
+}
+
+/// Wide layout, first row: search field, search scope, sort and layout toggle.
+class _WideSearchRow extends StatelessWidget {
+  const _WideSearchRow({required this.search, required this.query, required this.onQueryChanged});
+
+  final Widget search;
+  final CollectionQuery query;
+  final ValueChanged<CollectionQuery> onQueryChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final Widget scope = FilterMenu(
+      id: 'scope',
+      label: l10n.srchScopeLabel,
+      value: query.scope.name,
+      entries: [
+        for (final SearchScope s in SearchScope.values)
+          FilterMenuEntry(value: s.name, label: CollectionFacets.scopeLabel(l10n, s)),
+      ],
+      onChanged: (value) => onQueryChanged(query.copyWith(scope: SearchScope.fromName(value))),
+    );
+    final Widget sort = FilterMenu(
+      id: 'sort',
+      label: l10n.collectionFilterSort,
+      value: query.sort.name,
+      entries: [
+        for (final CollectionSort s in CollectionSort.values)
+          FilterMenuEntry(value: s.name, label: CollectionFacets.sortLabel(l10n, s)),
+      ],
+      onChanged: (value) => onQueryChanged(query.copyWith(sort: CollectionSort.fromName(value))),
+    );
+    return Row(
+      children: [
+        Expanded(child: search),
+        const SizedBox(width: AppSpacing.md),
+        SizedBox(width: 180, child: scope),
+        const SizedBox(width: AppSpacing.md),
+        SizedBox(width: 200, child: sort),
+        const SizedBox(width: AppSpacing.md),
+        const CollectionLayoutToggle(),
+      ],
+    );
+  }
+}
+
+/// Wide layout, second row: one menu per facet (category, museum, city, period, dynasty).
+class _WideFacetRow extends StatelessWidget {
+  const _WideFacetRow({required this.facets, required this.query, required this.onQueryChanged});
+
+  final CollectionFacets facets;
+  final CollectionQuery query;
+  final ValueChanged<CollectionQuery> onQueryChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+
+    List<FilterMenuEntry> entries(List<FacetOption> options) => [
+      FilterMenuEntry(value: null, label: l10n.collectionFilterAll),
+      for (final FacetOption o in options)
+        FilterMenuEntry(value: o.value, label: o.label, count: o.count, source: o.source),
+    ];
+
+    return Row(
+      children: [
+        Expanded(
+          child: FilterMenu(
+            id: 'category',
+            label: l10n.collectionFilterCategory,
+            value: query.categoryKey,
+            entries: entries(facets.categories),
+            onChanged: (v) => onQueryChanged(query.copyWith(categoryKey: () => v)),
+          ),
+        ),
+        const SizedBox(width: AppSpacing.md),
+        Expanded(
+          child: FilterMenu(
+            id: 'museum',
+            label: l10n.collectionFilterMuseum,
+            value: query.museumId,
+            entries: entries(facets.museums),
+            onChanged: (v) => onQueryChanged(query.copyWith(museumId: () => v)),
+          ),
+        ),
+        const SizedBox(width: AppSpacing.md),
+        Expanded(
+          child: FilterMenu(
+            id: 'city',
+            label: l10n.collectionFilterCity,
+            value: query.cityId,
+            entries: entries(facets.cities),
+            onChanged: (v) => onQueryChanged(query.copyWith(cityId: () => v)),
+          ),
+        ),
+        const SizedBox(width: AppSpacing.md),
+        Expanded(
+          child: FilterMenu(
+            id: 'period',
+            label: l10n.collectionFilterPeriod,
+            value: query.periodKey,
+            entries: entries(facets.periods),
+            onChanged: (v) => onQueryChanged(query.copyWith(periodKey: () => v)),
+          ),
+        ),
+        if (facets.dynasties.isNotEmpty) ...[
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            child: FilterMenu(
+              id: 'dynasty',
+              label: l10n.srchFilterDynasty,
+              value: query.dynasty?.toString(),
+              entries: entries(facets.dynasties),
+              onChanged: (v) => onQueryChanged(query.copyWith(dynasty: () => int.tryParse(v ?? ''))),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+/// Mobile and tablet layout: search field, then the "Filter and sort" button and layout toggle.
+class _CompactToolbar extends StatelessWidget {
+  const _CompactToolbar({
+    required this.search,
+    required this.collection,
+    required this.query,
+    required this.onQueryChanged,
+  });
+
+  final Widget search;
+  final MuseumCollection collection;
+  final CollectionQuery query;
+  final ValueChanged<CollectionQuery> onQueryChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final int active = CollectionFacets.activeCount(query) - (query.hasText ? 1 : 0);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        search,
+        const SizedBox(height: AppSpacing.smd),
+        Row(
+          children: [
+            Expanded(
+              child: GlassButton(
+                key: const ValueKey('open-filters'),
+                label: l10n.collectionFiltersButton(active),
+                icon: Icons.tune,
+                variant: GlassButtonVariant.secondary,
+                expand: true,
+                onPressed: () async {
+                  final CollectionQuery? result = await showCollectionFilterSheet(
+                    context,
+                    collection: collection,
+                    query: query,
+                  );
+                  if (result != null) onQueryChanged(result.copyWith(text: query.text));
+                },
+              ),
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            const CollectionLayoutToggle(),
+          ],
+        ),
+      ],
     );
   }
 }

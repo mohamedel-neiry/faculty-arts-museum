@@ -50,11 +50,113 @@ class ArtifactListRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        GlassCard(
+          key: ValueKey('artifact-row-${artifact.id}'),
+          padding: EdgeInsetsDirectional.fromSTEB(
+            AppSpacing.smd,
+            AppSpacing.smd,
+            showFavorite || showCompare ? AppTargets.minTouch + AppSpacing.md : AppSpacing.md,
+            AppSpacing.smd,
+          ),
+          semanticLabel: artifactSpokenLabel(
+            context,
+            artifact,
+            collection,
+            extra: [artifact.source[ArtifactField.periodDynasty], note],
+          ),
+          excludeChildSemantics: true,
+          onTap: () => openArtifact(context, artifact),
+          child: Row(
+            children: [
+              _RowThumbnail(
+                artifact: artifact,
+                width: large ? _largeThumbWidth : _thumbWidth,
+                height: large ? _largeThumbHeight : _thumbHeight,
+              ),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: _RowInfo(
+                  artifact: artifact,
+                  category: collection.categoryById(artifact.categoryId),
+                  note: note,
+                ),
+              ),
+            ],
+          ),
+        ),
+        if (showFavorite || showCompare)
+          PositionedDirectional(
+            top: 0,
+            bottom: 0,
+            end: AppSpacing.sm,
+            child: Center(
+              child: _RowActions(artifact: artifact, showFavorite: showFavorite, showCompare: showCompare),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// The rounded thumbnail niche: the photograph, or a placeholder with a "photo pending" mark.
+class _RowThumbnail extends StatelessWidget {
+  const _RowThumbnail({required this.artifact, required this.width, required this.height});
+
+  final Artifact artifact;
+  final double width;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(AppRadii.smd),
+      child: SizedBox(
+        width: width,
+        height: height,
+        child: artifact.media.hasImages
+            ? ArtifactThumbnail(artifact: artifact)
+            : Tooltip(
+                message: AppLocalizations.of(context).photoPending,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    ArtifactImagePlaceholder(
+                      objectType: artifact.objectType,
+                      showCaption: false,
+                      compact: true,
+                    ),
+                    // Too small for the caption: a visible "no
+                    // photograph yet" mark instead.
+                    PositionedDirectional(
+                      bottom: AppSpacing.xs,
+                      end: AppSpacing.xs,
+                      child: _PhotoPendingBadge(key: ValueKey('photo-pending-badge-${artifact.id}')),
+                    ),
+                  ],
+                ),
+              ),
+      ),
+    );
+  }
+}
+
+/// The text side of the row: one column on mobile, heading plus museum and period columns wider.
+class _RowInfo extends StatelessWidget {
+  const _RowInfo({required this.artifact, required this.category, required this.note});
+
+  final Artifact artifact;
+  final MuseumCategory? category;
+  final String? note;
+
+  @override
+  Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
     final MuseumColors colors = MuseumColors.of(context);
     final AppLocalizations l10n = AppLocalizations.of(context);
     final bool columns = !WindowClass.of(context).isMobile;
-    final MuseumCategory? category = collection.categoryById(artifact.categoryId);
+    final MuseumCategory? category = this.category;
     final String? museum = artifact.source[ArtifactField.museum];
     final TextStyle labelStyle = theme.textTheme.labelSmall!.copyWith(color: colors.mutedText);
     final TextStyle valueStyle = theme.textTheme.bodySmall!.copyWith(color: theme.colorScheme.onSurface);
@@ -79,126 +181,114 @@ class ArtifactListRow extends StatelessWidget {
             child: Text(note!, maxLines: 1, overflow: TextOverflow.ellipsis, style: labelStyle),
           );
 
-    Widget field(ArtifactField f) => Column(
+    if (columns) {
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Expanded(
+            flex: 5,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                eyebrow,
+                const SizedBox(height: AppSpacing.xxs),
+                name,
+                ?noteLine,
+              ],
+            ),
+          ),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            flex: 3,
+            child: _FieldColumn(
+              artifact: artifact,
+              field: ArtifactField.museum,
+              labelStyle: labelStyle,
+              valueStyle: valueStyle,
+            ),
+          ),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            flex: 3,
+            child: _FieldColumn(
+              artifact: artifact,
+              field: ArtifactField.periodDynasty,
+              labelStyle: labelStyle,
+              valueStyle: valueStyle,
+            ),
+          ),
+        ],
+      );
+    }
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(l10n.fieldLabel(f), maxLines: 1, overflow: TextOverflow.ellipsis, style: labelStyle),
-        FieldValueText(artifact.source[f], maxLines: 2, overflow: TextOverflow.ellipsis, style: valueStyle),
+        eyebrow,
+        const SizedBox(height: AppSpacing.xxs),
+        name,
+        if (museum != null)
+          SourceText(
+            museum,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: valueStyle.copyWith(color: colors.mutedText),
+          ),
+        ?noteLine,
       ],
     );
+  }
+}
 
-    final Widget info = columns
-        ? Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Expanded(
-                flex: 5,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    eyebrow,
-                    const SizedBox(height: AppSpacing.xxs),
-                    name,
-                    ?noteLine,
-                  ],
-                ),
-              ),
-              const SizedBox(width: AppSpacing.md),
-              Expanded(flex: 3, child: field(ArtifactField.museum)),
-              const SizedBox(width: AppSpacing.md),
-              Expanded(flex: 3, child: field(ArtifactField.periodDynasty)),
-            ],
-          )
-        : Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              eyebrow,
-              const SizedBox(height: AppSpacing.xxs),
-              name,
-              if (museum != null)
-                SourceText(
-                  museum,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: valueStyle.copyWith(color: colors.mutedText),
-                ),
-              ?noteLine,
-            ],
-          );
+/// A field label over its value, as written in the source.
+class _FieldColumn extends StatelessWidget {
+  const _FieldColumn({
+    required this.artifact,
+    required this.field,
+    required this.labelStyle,
+    required this.valueStyle,
+  });
 
-    return Stack(
+  final Artifact artifact;
+  final ArtifactField field;
+  final TextStyle labelStyle;
+  final TextStyle valueStyle;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
       children: [
-        GlassCard(
-          key: ValueKey('artifact-row-${artifact.id}'),
-          padding: EdgeInsetsDirectional.fromSTEB(
-            AppSpacing.smd,
-            AppSpacing.smd,
-            showFavorite || showCompare ? AppTargets.minTouch + AppSpacing.md : AppSpacing.md,
-            AppSpacing.smd,
-          ),
-          semanticLabel: artifactSpokenLabel(
-            context,
-            artifact,
-            collection,
-            extra: [artifact.source[ArtifactField.periodDynasty], note],
-          ),
-          excludeChildSemantics: true,
-          onTap: () => openArtifact(context, artifact),
-          child: Row(
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(AppRadii.smd),
-                child: SizedBox(
-                  width: large ? _largeThumbWidth : _thumbWidth,
-                  height: large ? _largeThumbHeight : _thumbHeight,
-                  child: artifact.media.hasImages
-                      ? ArtifactThumbnail(artifact: artifact)
-                      : Tooltip(
-                          message: l10n.photoPending,
-                          child: Stack(
-                            fit: StackFit.expand,
-                            children: [
-                              ArtifactImagePlaceholder(
-                                objectType: artifact.objectType,
-                                showCaption: false,
-                                compact: true,
-                              ),
-                              // Too small for the caption: a visible "no
-                              // photograph yet" mark instead.
-                              PositionedDirectional(
-                                bottom: AppSpacing.xs,
-                                end: AppSpacing.xs,
-                                child: _PhotoPendingBadge(key: ValueKey('photo-pending-badge-${artifact.id}')),
-                              ),
-                            ],
-                          ),
-                        ),
-                ),
-              ),
-              const SizedBox(width: AppSpacing.md),
-              Expanded(child: info),
-            ],
-          ),
+        Text(
+          AppLocalizations.of(context).fieldLabel(field),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: labelStyle,
         ),
-        if (showFavorite || showCompare)
-          PositionedDirectional(
-            top: 0,
-            bottom: 0,
-            end: AppSpacing.sm,
-            child: Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (showFavorite) FavoriteButton(artifactId: artifact.id, glass: false),
-                  if (showFavorite && showCompare) const SizedBox(height: AppSpacing.xs),
-                  if (showCompare) CompareToggleButton(artifact: artifact, glass: false),
-                ],
-              ),
-            ),
-          ),
+        FieldValueText(artifact.source[field], maxLines: 2, overflow: TextOverflow.ellipsis, style: valueStyle),
+      ],
+    );
+  }
+}
+
+/// The favorite and compare toggles stacked at the row's end.
+class _RowActions extends StatelessWidget {
+  const _RowActions({required this.artifact, required this.showFavorite, required this.showCompare});
+
+  final Artifact artifact;
+  final bool showFavorite;
+  final bool showCompare;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (showFavorite) FavoriteButton(artifactId: artifact.id, glass: false),
+        if (showFavorite && showCompare) const SizedBox(height: AppSpacing.xs),
+        if (showCompare) CompareToggleButton(artifact: artifact, glass: false),
       ],
     );
   }

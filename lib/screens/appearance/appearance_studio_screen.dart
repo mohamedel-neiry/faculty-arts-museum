@@ -413,191 +413,250 @@ class _StudioControls extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
     const double gap = AppSpacing.lg;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SettingsSection(
-          key: const ValueKey('appearance-style-panel'),
-          icon: Icons.style_outlined,
-          title: l10n.appearanceStyleLabel,
-          child: LayoutBuilder(
+        _StyleSection(draft: draft, variant: variant, onChanged: onChanged),
+        const SizedBox(height: gap),
+        _DirectionSection(draft: draft, variant: variant, onChanged: onChanged),
+        const SizedBox(height: gap),
+        _ColoursSection(draft: draft, variant: variant, onChanged: onChanged),
+        const SizedBox(height: gap),
+        _GlassSection(draft: draft, reduceTransparency: reduceTransparency, onChanged: onChanged),
+      ],
+    );
+  }
+}
+
+/// The style swatch grid.
+class _StyleSection extends StatelessWidget {
+  const _StyleSection({required this.draft, required this.variant, required this.onChanged});
+
+  final AppearanceSettings draft;
+  final AppThemeVariant variant;
+  final ValueChanged<AppearanceSettings> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    return SettingsSection(
+      key: const ValueKey('appearance-style-panel'),
+      icon: Icons.style_outlined,
+      title: l10n.appearanceStyleLabel,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          const double spacing = AppSpacing.smd;
+          final int columns = ((constraints.maxWidth + spacing) / (170 + spacing)).floor().clamp(2, 5);
+          final double width = (constraints.maxWidth - spacing * (columns - 1)) / columns;
+          return Semantics(
+            container: true,
+            label: l10n.appearanceStyleLabel,
+            child: Wrap(
+              spacing: spacing,
+              runSpacing: spacing,
+              children: [
+                for (final AppearanceStyle style in AppearanceStyle.values)
+                  SizedBox(
+                    width: width,
+                    child: StyleSwatchCard(
+                      style: style,
+                      tokens: swatchTokens(variant, draft.copyWith(style: style)),
+                      selected: draft.style == style,
+                      onTap: () => onChanged(draft.copyWith(style: style)),
+                    ),
+                  ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// The two colour-direction cards, side by side when there is room.
+class _DirectionSection extends StatelessWidget {
+  const _DirectionSection({required this.draft, required this.variant, required this.onChanged});
+
+  final AppearanceSettings draft;
+  final AppThemeVariant variant;
+  final ValueChanged<AppearanceSettings> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    return SettingsSection(
+      key: const ValueKey('appearance-direction-panel'),
+      icon: Icons.palette_outlined,
+      title: l10n.appearanceDirectionLabel,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          LayoutBuilder(
             builder: (context, constraints) {
-              const double spacing = AppSpacing.smd;
-              final int columns = ((constraints.maxWidth + spacing) / (170 + spacing)).floor().clamp(2, 5);
-              final double width = (constraints.maxWidth - spacing * (columns - 1)) / columns;
-              return Semantics(
-                container: true,
-                label: l10n.appearanceStyleLabel,
-                child: Wrap(
-                  spacing: spacing,
-                  runSpacing: spacing,
-                  children: [
-                    for (final AppearanceStyle style in AppearanceStyle.values)
-                      SizedBox(
-                        width: width,
-                        child: StyleSwatchCard(
-                          style: style,
-                          tokens: swatchTokens(variant, draft.copyWith(style: style)),
-                          selected: draft.style == style,
-                          onTap: () => onChanged(draft.copyWith(style: style)),
-                        ),
-                      ),
-                  ],
-                ),
-              );
+              final List<Widget> cards = [
+                for (final ColorDirection direction in ColorDirection.values)
+                  DirectionSwatchCard(
+                    direction: direction,
+                    tokens: swatchTokens(variant, draft.copyWith(direction: direction)),
+                    selected: draft.direction == direction,
+                    onTap: () => onChanged(draft.copyWith(direction: direction)),
+                  ),
+              ];
+              final Widget group = constraints.maxWidth >= 480
+                  ? Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(child: cards[0]),
+                        const SizedBox(width: AppSpacing.smd),
+                        Expanded(child: cards[1]),
+                      ],
+                    )
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        cards[0],
+                        const SizedBox(height: AppSpacing.smd),
+                        cards[1],
+                      ],
+                    );
+              return Semantics(container: true, label: l10n.appearanceDirectionLabel, child: group);
             },
           ),
-        ),
-        const SizedBox(height: gap),
-        SettingsSection(
-          key: const ValueKey('appearance-direction-panel'),
-          icon: Icons.palette_outlined,
-          title: l10n.appearanceDirectionLabel,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              LayoutBuilder(
-                builder: (context, constraints) {
-                  final List<Widget> cards = [
-                    for (final ColorDirection direction in ColorDirection.values)
-                      DirectionSwatchCard(
-                        direction: direction,
-                        tokens: swatchTokens(variant, draft.copyWith(direction: direction)),
-                        selected: draft.direction == direction,
-                        onTap: () => onChanged(draft.copyWith(direction: direction)),
-                      ),
-                  ];
-                  final Widget group = constraints.maxWidth >= 480
-                      ? Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(child: cards[0]),
-                            const SizedBox(width: AppSpacing.smd),
-                            Expanded(child: cards[1]),
-                          ],
-                        )
-                      : Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            cards[0],
-                            const SizedBox(height: AppSpacing.smd),
-                            cards[1],
-                          ],
-                        );
-                  return Semantics(container: true, label: l10n.appearanceDirectionLabel, child: group);
-                },
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              PreferenceHint(l10n.apStudioDirectionHint),
+          const SizedBox(height: AppSpacing.sm),
+          PreferenceHint(l10n.apStudioDirectionHint),
+        ],
+      ),
+    );
+  }
+}
+
+/// Accent, background and surface tones, and high-contrast text.
+class _ColoursSection extends StatelessWidget {
+  const _ColoursSection({required this.draft, required this.variant, required this.onChanged});
+
+  final AppearanceSettings draft;
+  final AppThemeVariant variant;
+  final ValueChanged<AppearanceSettings> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    return SettingsSection(
+      key: const ValueKey('appearance-colours-panel'),
+      icon: Icons.format_color_fill_outlined,
+      title: l10n.apStudioCustomiseTitle,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          PreferenceHint(l10n.apStudioCustomiseHint),
+          const SizedBox(height: AppSpacing.md),
+          PreferenceLabel(l10n.accentLabel),
+          AccentSwatchPicker(
+            selected: draft.accent,
+            colorOf: (preset) => swatchTokens(variant, draft.copyWith(accent: preset)).accentPrimary,
+            onChanged: (preset) => onChanged(draft.copyWith(accent: preset)),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          PreferenceHint(l10n.accentPresetName(draft.accent)),
+          const SizedBox(height: AppSpacing.lg),
+          PreferenceLabel(l10n.backgroundToneLabel),
+          GlassSegmentedControl<BackgroundTone>(
+            key: const ValueKey('appearance-background'),
+            semanticLabel: l10n.backgroundToneLabel,
+            selected: draft.background,
+            onChanged: (value) => onChanged(draft.copyWith(background: value)),
+            segments: [
+              for (final BackgroundTone value in BackgroundTone.values)
+                GlassSegment(value: value, label: l10n.backgroundToneName(value)),
             ],
           ),
-        ),
-        const SizedBox(height: gap),
-        SettingsSection(
-          key: const ValueKey('appearance-colours-panel'),
-          icon: Icons.format_color_fill_outlined,
-          title: l10n.apStudioCustomiseTitle,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              PreferenceHint(l10n.apStudioCustomiseHint),
-              const SizedBox(height: AppSpacing.md),
-              PreferenceLabel(l10n.accentLabel),
-              AccentSwatchPicker(
-                selected: draft.accent,
-                colorOf: (preset) => swatchTokens(variant, draft.copyWith(accent: preset)).accentPrimary,
-                onChanged: (preset) => onChanged(draft.copyWith(accent: preset)),
-              ),
-              const SizedBox(height: AppSpacing.xs),
-              PreferenceHint(l10n.accentPresetName(draft.accent)),
-              const SizedBox(height: AppSpacing.lg),
-              PreferenceLabel(l10n.backgroundToneLabel),
-              GlassSegmentedControl<BackgroundTone>(
-                key: const ValueKey('appearance-background'),
-                semanticLabel: l10n.backgroundToneLabel,
-                selected: draft.background,
-                onChanged: (value) => onChanged(draft.copyWith(background: value)),
-                segments: [
-                  for (final BackgroundTone value in BackgroundTone.values)
-                    GlassSegment(value: value, label: l10n.backgroundToneName(value)),
-                ],
-              ),
-              const SizedBox(height: AppSpacing.lg),
-              PreferenceLabel(l10n.surfaceToneLabel),
-              GlassSegmentedControl<SurfaceTone>(
-                key: const ValueKey('appearance-surface'),
-                semanticLabel: l10n.surfaceToneLabel,
-                selected: draft.surface,
-                onChanged: (value) => onChanged(draft.copyWith(surface: value)),
-                segments: [
-                  for (final SurfaceTone value in SurfaceTone.values)
-                    GlassSegment(value: value, label: l10n.surfaceToneName(value)),
-                ],
-              ),
-              const SizedBox(height: AppSpacing.lg),
-              GlassSettingsTile.toggle(
-                key: const ValueKey('appearance-high-contrast'),
-                icon: Icons.contrast,
-                title: l10n.highContrastTextLabel,
-                subtitle: l10n.highContrastTextHint,
-                value: draft.highContrastText,
-                onChanged: (value) => onChanged(draft.copyWith(highContrastText: value)),
-              ),
+          const SizedBox(height: AppSpacing.lg),
+          PreferenceLabel(l10n.surfaceToneLabel),
+          GlassSegmentedControl<SurfaceTone>(
+            key: const ValueKey('appearance-surface'),
+            semanticLabel: l10n.surfaceToneLabel,
+            selected: draft.surface,
+            onChanged: (value) => onChanged(draft.copyWith(surface: value)),
+            segments: [
+              for (final SurfaceTone value in SurfaceTone.values)
+                GlassSegment(value: value, label: l10n.surfaceToneName(value)),
             ],
           ),
-        ),
-        const SizedBox(height: gap),
-        SettingsSection(
-          key: const ValueKey('appearance-glass-panel'),
-          icon: Icons.water_drop_outlined,
-          title: l10n.apStudioGlassTitle,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (reduceTransparency) ...[
-                PreferenceNote(
-                  key: const ValueKey('appearance-reduce-transparency-note'),
-                  text: l10n.apStudioReduceTransparencyNote,
-                  icon: Icons.blur_off_outlined,
-                ),
-                const SizedBox(height: AppSpacing.md),
-              ],
-              PreferenceLabel(l10n.glassClarityLabel),
-              GlassSegmentedControl<GlassClarity>(
-                key: const ValueKey('appearance-clarity'),
-                semanticLabel: l10n.glassClarityLabel,
-                selected: draft.clarity,
-                onChanged: (value) => onChanged(draft.copyWith(clarity: value)),
-                segments: [
-                  for (final GlassClarity value in GlassClarity.values)
-                    GlassSegment(value: value, label: l10n.glassClarityName(value)),
-                ],
-              ),
-              const SizedBox(height: AppSpacing.xs),
-              PreferenceHint(l10n.apStudioClarityHint),
-              const SizedBox(height: AppSpacing.lg),
-              PreferenceLabel(l10n.glassIntensityLabel),
-              GlassSegmentedControl<GlassIntensity>(
-                key: const ValueKey('appearance-intensity'),
-                semanticLabel: l10n.glassIntensityLabel,
-                selected: draft.intensity,
-                onChanged: (value) => onChanged(draft.copyWith(intensity: value)),
-                segments: [
-                  for (final GlassIntensity value in GlassIntensity.values)
-                    GlassSegment(value: value, label: l10n.glassIntensityName(value)),
-                ],
-              ),
-              const SizedBox(height: AppSpacing.xs),
-              PreferenceHint(l10n.apStudioIntensityHint),
+          const SizedBox(height: AppSpacing.lg),
+          GlassSettingsTile.toggle(
+            key: const ValueKey('appearance-high-contrast'),
+            icon: Icons.contrast,
+            title: l10n.highContrastTextLabel,
+            subtitle: l10n.highContrastTextHint,
+            value: draft.highContrastText,
+            onChanged: (value) => onChanged(draft.copyWith(highContrastText: value)),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Glass clarity and intensity, with the reduce-transparency note.
+class _GlassSection extends StatelessWidget {
+  const _GlassSection({required this.draft, required this.reduceTransparency, required this.onChanged});
+
+  final AppearanceSettings draft;
+  final bool reduceTransparency;
+  final ValueChanged<AppearanceSettings> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    return SettingsSection(
+      key: const ValueKey('appearance-glass-panel'),
+      icon: Icons.water_drop_outlined,
+      title: l10n.apStudioGlassTitle,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (reduceTransparency) ...[
+            PreferenceNote(
+              key: const ValueKey('appearance-reduce-transparency-note'),
+              text: l10n.apStudioReduceTransparencyNote,
+              icon: Icons.blur_off_outlined,
+            ),
+            const SizedBox(height: AppSpacing.md),
+          ],
+          PreferenceLabel(l10n.glassClarityLabel),
+          GlassSegmentedControl<GlassClarity>(
+            key: const ValueKey('appearance-clarity'),
+            semanticLabel: l10n.glassClarityLabel,
+            selected: draft.clarity,
+            onChanged: (value) => onChanged(draft.copyWith(clarity: value)),
+            segments: [
+              for (final GlassClarity value in GlassClarity.values)
+                GlassSegment(value: value, label: l10n.glassClarityName(value)),
             ],
           ),
-        ),
-      ],
+          const SizedBox(height: AppSpacing.xs),
+          PreferenceHint(l10n.apStudioClarityHint),
+          const SizedBox(height: AppSpacing.lg),
+          PreferenceLabel(l10n.glassIntensityLabel),
+          GlassSegmentedControl<GlassIntensity>(
+            key: const ValueKey('appearance-intensity'),
+            semanticLabel: l10n.glassIntensityLabel,
+            selected: draft.intensity,
+            onChanged: (value) => onChanged(draft.copyWith(intensity: value)),
+            segments: [
+              for (final GlassIntensity value in GlassIntensity.values)
+                GlassSegment(value: value, label: l10n.glassIntensityName(value)),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          PreferenceHint(l10n.apStudioIntensityHint),
+        ],
+      ),
     );
   }
 }
