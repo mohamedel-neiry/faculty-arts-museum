@@ -12,6 +12,18 @@ The site presents the faculty museum's artifacts.
 
 The initial collection is the 21 artifacts extracted verbatim from `داتة متحف الكليه.pdf`. The Explore section's objects come from a different, external source (The Met Museum) and are never merged into this catalogue — see [API integration](#api-integration).
 
+## Screenshots
+
+| Welcome, mobile | Welcome, desktop |
+|---|---|
+| ![Welcome screen, mobile](docs/screenshots/phase4/welcome-mobile-en-390x844.png) | ![Welcome screen, desktop](docs/screenshots/phase4/welcome-desktop-1280x800.png) |
+
+| Home, desktop | Collection, mobile |
+|---|---|
+| ![Home, desktop](docs/screenshots/phase2/05-home-desktop-ar-light.png) | ![Collection, mobile](docs/screenshots/phase3/m-collection-mobile-ar-light.png) |
+
+More screenshots, across both languages, every theme and both platforms, are in [docs/screenshots/](docs/screenshots/) and in [PHASE_2_REPORT.md](PHASE_2_REPORT.md) / [PHASE_3_REPORT.md](PHASE_3_REPORT.md).
+
 ## Documentation
 
 | Document | Purpose |
