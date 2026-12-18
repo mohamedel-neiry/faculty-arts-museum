@@ -1,0 +1,217 @@
+{
+  "homeHeroEyebrow": {
+    "en": "The exhibition hall",
+    "ar": "قاعة العرض",
+    "description": "Home hero: small gold label above the site name."
+  },
+  "homeHeroLead": {
+    "en": "A digital collection of the artifacts in the faculty's catalogue, with every text shown exactly as written.",
+    "ar": "مجموعة رقمية للقطع الأثرية الواردة في كتالوج الكلية، تُعرض نصوصها كما وردت تمامًا.",
+    "description": "Home hero: one-sentence introduction of the website. Describes the software only; no historical claims."
+  },
+  "homeSearchArtifacts": {
+    "en": "Search the artifacts",
+    "ar": "ابحث في القطع",
+    "description": "Home hero: secondary call to action that opens the search page."
+  },
+  "homeHeroArtLabel": {
+    "en": "Photograph of the Faculty of Arts building",
+    "ar": "صورة فوتوغرافية لمبنى كلية الآداب",
+    "description": "Screen-reader label of the home hero's photograph of the faculty's own building."
+  },
+  "homeStatsTitle": {
+    "en": "The collection in numbers",
+    "ar": "المجموعة بالأرقام",
+    "description": "Home statistics band: accessible title."
+  },
+  "homeStatArtifacts": {
+    "en": "{count, plural, =1{artifact} other{artifacts}}",
+    "ar": "{count, plural, =0{قطعة أثرية} =1{قطعة أثرية} =2{قطعتان أثريتان} few{قطع أثرية} many{قطعة أثرية} other{قطعة أثرية}}",
+    "description": "Home statistics: label shown under the number of artifacts (the number itself is shown separately, larger).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeStatMuseums": {
+    "en": "{count, plural, =1{holding museum} other{holding museums}}",
+    "ar": "{count, plural, =0{متحف حافظ} =1{متحف حافظ} =2{متحفان حافظان} few{متاحف حافظة} many{متحفًا حافظًا} other{متحف حافظ}}",
+    "description": "Home statistics: label under the number of museums that hold the artifacts (number shown separately).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeStatCities": {
+    "en": "{count, plural, =1{city} other{cities}}",
+    "ar": "{count, plural, =0{مدينة} =1{مدينة} =2{مدينتان} few{مدن} many{مدينة} other{مدينة}}",
+    "description": "Home statistics: label under the number of current cities (number shown separately).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeStatCategories": {
+    "en": "{count, plural, =1{proposed category} other{proposed categories}}",
+    "ar": "{count, plural, =0{تصنيف مقترح} =1{تصنيف مقترح} =2{تصنيفان مقترحان} few{تصنيفات مقترحة} many{تصنيفًا مقترحًا} other{تصنيف مقترح}}",
+    "description": "Home statistics: label under the number of proposed (not yet approved) categories.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeStatsNote": {
+    "en": "Counted from the catalogue data shown on this website.",
+    "ar": "أرقام محسوبة من بيانات الكتالوج المعروضة في هذا الموقع.",
+    "description": "Home statistics: note that the numbers are computed from the data."
+  },
+  "homeFeaturedEyebrow": {
+    "en": "From the catalogue",
+    "ar": "من الكتالوج",
+    "description": "Home featured section eyebrow."
+  },
+  "homeFeaturedTitle": {
+    "en": "Selected from the collection",
+    "ar": "مختارات من المجموعة",
+    "description": "Home featured section title. Neutral wording (not 'masterpieces')."
+  },
+  "homeFeaturedLead": {
+    "en": "An initial editorial selection, until the museum chooses its own.",
+    "ar": "اختيار تحريري أوّلي، إلى أن يحدد المتحف مختاراته.",
+    "description": "Home featured section: explains the selection is provisional."
+  },
+  "homeCategoriesEyebrow": {
+    "en": "Browse by theme",
+    "ar": "تصفّح حسب الموضوع",
+    "description": "Home categories section eyebrow."
+  },
+  "homeCategoriesTitle": {
+    "en": "Proposed categories",
+    "ar": "التصنيفات المقترحة",
+    "description": "Home categories section title."
+  },
+  "homeCategoryOpenHint": {
+    "en": "Open in the collection",
+    "ar": "افتح في المجموعة",
+    "description": "Home category tile: accessible hint / small action label."
+  },
+  "homeStoryEyebrow": {
+    "en": "How the museum is presented",
+    "ar": "كيف يُعرض المتحف",
+    "description": "Home editorial section eyebrow."
+  },
+  "homeStoryTitle": {
+    "en": "From catalogue pages to a digital gallery",
+    "ar": "من صفحات الكتالوج إلى قاعة عرض رقمية",
+    "description": "Home editorial section title."
+  },
+  "homeStoryLead": {
+    "en": "This website presents the catalogue as it was written, and adds only what helps you find each artifact and return to it.",
+    "ar": "يعرض هذا الموقع الكتالوج كما كُتب، ولا يضيف إلا ما يساعدك على الوصول إلى كل قطعة والعودة إليها.",
+    "description": "Home editorial section lead. Describes the software only."
+  },
+  "homeStoryVerbatimTitle": {
+    "en": "Texts as written",
+    "ar": "النصوص كما وردت",
+    "description": "Home editorial point 1 title."
+  },
+  "homeStoryVerbatimBody": {
+    "en": "Every name, date and description appears exactly as in the Arabic catalogue, without editing.",
+    "ar": "يظهر كل اسم وتاريخ ووصف كما ورد في الكتالوج العربي تمامًا، دون أي تعديل.",
+    "description": "Home editorial point 1 body."
+  },
+  "homeStoryIdsTitle": {
+    "en": "A permanent address for each artifact",
+    "ar": "عنوان دائم لكل قطعة",
+    "description": "Home editorial point 2 title."
+  },
+  "homeStoryIdsBody": {
+    "en": "Each artifact has a permanent ID, such as {id}, and its own page, ready to be linked from a QR code.",
+    "ar": "لكل قطعة رقم تعريف دائم، مثل {id}، وصفحة خاصة بها جاهزة للربط برمز QR.",
+    "description": "Home editorial point 2 body. {id} is a real permanent artifact ID from the data.",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "homeStoryCategoriesTitle": {
+    "en": "An initial classification",
+    "ar": "تصنيف أوّلي",
+    "description": "Home editorial point 3 title."
+  },
+  "homeStoryCategoriesBody": {
+    "en": "Artifacts are grouped into proposed categories to make browsing easier, pending the museum's review.",
+    "ar": "جُمعت القطع في تصنيفات مقترحة لتيسير التصفح، إلى أن يراجعها المتحف.",
+    "description": "Home editorial point 3 body."
+  },
+  "homeStoryLanguagesTitle": {
+    "en": "An Arabic and English interface",
+    "ar": "واجهة عربية وإنجليزية",
+    "description": "Home editorial point 4 title."
+  },
+  "homeStoryLanguagesBody": {
+    "en": "The interface is available in both languages. Artifact texts stay in their original Arabic until a reviewed translation is supplied; nothing is machine-translated.",
+    "ar": "الواجهة متاحة باللغتين، وتبقى نصوص القطع بالعربية الأصلية إلى أن تتوفر ترجمة مراجَعة، ولا تُستخدم الترجمة الآلية.",
+    "description": "Home editorial point 4 body."
+  },
+  "homeStoryMediaTitle": {
+    "en": "Photographs and audio, gradually",
+    "ar": "الصور والتسجيلات الصوتية تباعًا",
+    "description": "Home editorial point 5 title."
+  },
+  "homeStoryMediaBody": {
+    "en": "Photographs and audio guides will be added as the museum supplies them. Until then, each artifact shows a clearly marked placeholder.",
+    "ar": "ستُضاف الصور والأدلة الصوتية تباعًا كلما وفّرها المتحف، وحتى ذلك الحين تظهر لكل قطعة علامة واضحة تدل على أنها قيد الإعداد.",
+    "description": "Home editorial point 5 body."
+  },
+  "homeIntroPlaceholderTag": {
+    "en": "Placeholder",
+    "ar": "محتوى مؤقت",
+    "description": "Tag marking the box as a placeholder, not real content."
+  },
+  "homeIntroPlaceholderTitle": {
+    "en": "The museum's introduction",
+    "ar": "تعريف المتحف",
+    "description": "Title of the placeholder box for the faculty's own introduction."
+  },
+  "homeIntroPlaceholderBody": {
+    "en": "The museum's own introduction will appear here once supplied by the faculty.",
+    "ar": "سيظهر هنا التعريف الرسمي للمتحف حين توفّره الكلية.",
+    "description": "Body of the placeholder box. Nothing is invented in its place."
+  },
+  "homeMuseumsEyebrow": {
+    "en": "Where the artifacts are held",
+    "ar": "أماكن حفظ القطع",
+    "description": "Home museums strip eyebrow."
+  },
+  "homeMuseumsTitle": {
+    "en": "Browse by museum",
+    "ar": "تصفّح حسب المتحف",
+    "description": "Home museums strip title."
+  },
+  "homeMuseumsLead": {
+    "en": "The holding museums as named in the Arabic catalogue, with the number of artifacts in each.",
+    "ar": "المتاحف الحافظة للقطع كما وردت أسماؤها في الكتالوج، مع عدد القطع في كل منها.",
+    "description": "Home museums strip lead. Museum names stay in the original Arabic."
+  },
+  "homeClosingEyebrow": {
+    "en": "The full collection",
+    "ar": "المجموعة كاملة",
+    "description": "Home closing band eyebrow."
+  },
+  "homeClosingTitle": {
+    "en": "Begin your visit",
+    "ar": "ابدأ زيارتك",
+    "description": "Home closing band title."
+  },
+  "homeClosingBody": {
+    "en": "Browse every artifact in the catalogue, filter by category, museum or period, and save the ones you want to return to.",
+    "ar": "تصفّح جميع قطع الكتالوج، ورشّحها حسب التصنيف أو المتحف أو الفترة، واحفظ ما تودّ العودة إليه.",
+    "description": "Home closing band body. Describes existing website features only."
+  }
+}

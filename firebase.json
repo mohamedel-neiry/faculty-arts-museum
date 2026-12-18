@@ -1,0 +1,26 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "faculty-arts-museum-7dab8",
+          "appId": "1:932801837793:android:a7fba741cdae28ee5b15a0",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "faculty-arts-museum-7dab8",
+          "configurations": {
+            "android": "1:932801837793:android:a7fba741cdae28ee5b15a0",
+            "web": "1:932801837793:web:ba567294a3b1bd125b15a0"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  }
+}

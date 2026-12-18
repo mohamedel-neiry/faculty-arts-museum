@@ -1,0 +1,82 @@
+{
+  "generated_from": "museum_media/audio (original files unmodified, copied and renamed here for stable asset paths)",
+  "mapping_basis": "Arabic piece name parsed from each source filename, matched to artifacts.draft.json ar.name by domain review; 4 of 19 pairs were ambiguous and confirmed by the project owner before this script ran (see conversation report).",
+  "audio": {
+    "ART-0001": {
+      "ar": "assets/audio/artifacts/ART-0001-ar.mp3",
+      "en": "assets/audio/artifacts/ART-0001-en.mp3"
+    },
+    "ART-0002": {
+      "ar": "assets/audio/artifacts/ART-0002-ar.mp3",
+      "en": "assets/audio/artifacts/ART-0002-en.mp3"
+    },
+    "ART-0003": {
+      "ar": "assets/audio/artifacts/ART-0003-ar.mp3",
+      "en": "assets/audio/artifacts/ART-0003-en.mp3"
+    },
+    "ART-0004": {
+      "ar": "assets/audio/artifacts/ART-0004-ar.mp3",
+      "en": "assets/audio/artifacts/ART-0004-en.mp3"
+    },
+    "ART-0005": {
+      "ar": "assets/audio/artifacts/ART-0005-ar.mp3",
+      "en": "assets/audio/artifacts/ART-0005-en.mp3"
+    },
+    "ART-0006": {
+      "ar": "assets/audio/artifacts/ART-0006-ar.mp3",
+      "en": "assets/audio/artifacts/ART-0006-en.mp3"
+    },
+    "ART-0007": {
+      "ar": "assets/audio/artifacts/ART-0007-ar.mp3",
+      "en": "assets/audio/artifacts/ART-0007-en.mp3"
+    },
+    "ART-0008": {
+      "ar": "assets/audio/artifacts/ART-0008-ar.mp3",
+      "en": "assets/audio/artifacts/ART-0008-en.mp3"
+    },
+    "ART-0009": {
+      "ar": "assets/audio/artifacts/ART-0009-ar.mp3",
+      "en": "assets/audio/artifacts/ART-0009-en.mp3"
+    },
+    "ART-0010": {
+      "ar": "assets/audio/artifacts/ART-0010-ar.mp3",
+      "en": "assets/audio/artifacts/ART-0010-en.mp3"
+    },
+    "ART-0011": {
+      "ar": "assets/audio/artifacts/ART-0011-ar.mp3",
+      "en": "assets/audio/artifacts/ART-0011-en.mp3"
+    },
+    "ART-0012": {
+      "ar": "assets/audio/artifacts/ART-0012-ar.mp3",
+      "en": "assets/audio/artifacts/ART-0012-en.mp3"
+    },
+    "ART-0014": {
+      "ar": "assets/audio/artifacts/ART-0014-ar.mp3",
+      "en": "assets/audio/artifacts/ART-0014-en.mp3"
+    },
+    "ART-0015": {
+      "ar": "assets/audio/artifacts/ART-0015-ar.mp3",
+      "en": "assets/audio/artifacts/ART-0015-en.mp3"
+    },
+    "ART-0016": {
+      "ar": "assets/audio/artifacts/ART-0016-ar.mp3",
+      "en": "assets/audio/artifacts/ART-0016-en.mp3"
+    },
+    "ART-0017": {
+      "ar": "assets/audio/artifacts/ART-0017-ar.mp3",
+      "en": "assets/audio/artifacts/ART-0017-en.mp3"
+    },
+    "ART-0018": {
+      "ar": "assets/audio/artifacts/ART-0018-ar.mp3",
+      "en": "assets/audio/artifacts/ART-0018-en.mp3"
+    },
+    "ART-0019": {
+      "ar": "assets/audio/artifacts/ART-0019-ar.mp3",
+      "en": "assets/audio/artifacts/ART-0019-en.mp3"
+    },
+    "ART-0021": {
+      "ar": "assets/audio/artifacts/ART-0021-ar.mp3",
+      "en": "assets/audio/artifacts/ART-0021-en.mp3"
+    }
+  }
+}

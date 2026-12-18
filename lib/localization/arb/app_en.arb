@@ -1,0 +1,3957 @@
+{
+  "@@locale": "en",
+  "appTitle": "Archaeology Educational Museum",
+  "@appTitle": {
+    "description": "Application name shown in the browser tab and headers."
+  },
+  "institutionName": "Faculty of Arts — Kafr El-Sheikh University",
+  "@institutionName": {
+    "description": "Owning institution."
+  },
+  "foundationHeadline": "Development preview — Phases 1 and 2",
+  "@foundationHeadline": {
+    "description": "Title of the temporary development start screen."
+  },
+  "foundationIntro": "A temporary start screen for reviewing the application foundation and the design system. The public pages are built from Phase 3.",
+  "@foundationIntro": {
+    "description": "Explains the purpose of the temporary start screen."
+  },
+  "previewModeTitle": "Local preview mode",
+  "@previewModeTitle": {
+    "description": "Banner title when Firebase is not configured."
+  },
+  "previewModeBody": "Firebase is not configured yet. Sign-in and the dashboard are built in later phases (4 and 5); they do not exist in this preview.",
+  "@previewModeBody": {
+    "description": "Banner body when Firebase is not configured."
+  },
+  "languageLabel": "Language",
+  "@languageLabel": {
+    "description": "Label for the language selector."
+  },
+  "languageArabic": "العربية",
+  "@languageArabic": {
+    "description": "Name of the Arabic language, always written in Arabic."
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "Name of the English language, always written in English."
+  },
+  "themeLabel": "Theme",
+  "@themeLabel": {
+    "description": "Label for the theme selector."
+  },
+  "themeSystem": "System",
+  "@themeSystem": {
+    "description": "Theme option that follows the device setting."
+  },
+  "themeLight": "Light Museum Glass",
+  "@themeLight": {
+    "description": "Light theme name."
+  },
+  "themeDark": "Dark Museum Glass",
+  "@themeDark": {
+    "description": "Dark theme name."
+  },
+  "themeMidnight": "Midnight Glass",
+  "@themeMidnight": {
+    "description": "Midnight theme name."
+  },
+  "renderingSamplesTitle": "Arabic rendering check",
+  "@renderingSamplesTitle": {
+    "description": "Title of the Arabic rendering test card."
+  },
+  "renderingSamplesNote": "Exact strings from the artifact data: diacritics, shadda, tanween and a mixed-direction date.",
+  "@renderingSamplesNote": {
+    "description": "Explains the Arabic rendering samples."
+  },
+  "sampleSource": "Source: {workingId}",
+  "@sampleSource": {
+    "description": "Which artifact record a rendering sample comes from.",
+    "placeholders": {
+      "workingId": {
+        "type": "String",
+        "example": "a01"
+      }
+    }
+  },
+  "plannedPagesTitle": "Planned pages (route skeleton)",
+  "@plannedPagesTitle": {
+    "description": "Title of the list of planned routes."
+  },
+  "pageCollection": "Collection",
+  "@pageCollection": {
+    "description": "Collection page name."
+  },
+  "pageArtifact": "Artifact details",
+  "@pageArtifact": {
+    "description": "Artifact details page name."
+  },
+  "pageCategories": "Categories",
+  "@pageCategories": {
+    "description": "Categories page name."
+  },
+  "pageSearch": "Search",
+  "@pageSearch": {
+    "description": "Search page name."
+  },
+  "pageFavorites": "Favorites",
+  "@pageFavorites": {
+    "description": "Favorites page name."
+  },
+  "pageAbout": "About the museum",
+  "@pageAbout": {
+    "description": "About page name."
+  },
+  "pageExplore": "Explore more",
+  "@pageExplore": {
+    "description": "External (Wikimedia) exploration page name."
+  },
+  "pageSettings": "Settings",
+  "@pageSettings": {
+    "description": "Settings page name."
+  },
+  "plannedInPhase": "Planned for Phase {phase}",
+  "@plannedInPhase": {
+    "description": "Subtitle saying in which development phase a page is built.",
+    "placeholders": {
+      "phase": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "placeholderBody": "This page is not built yet. It is scheduled for Phase {phase} of the development plan.",
+  "@placeholderBody": {
+    "description": "Body text of a placeholder page.",
+    "placeholders": {
+      "phase": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "artifactIdValue": "Permanent ID: {artifactId}",
+  "@artifactIdValue": {
+    "description": "Shows the permanent artifact ID received as a route parameter.",
+    "placeholders": {
+      "artifactId": {
+        "type": "String",
+        "example": "ART-0001"
+      }
+    }
+  },
+  "backToStart": "Back to start",
+  "@backToStart": {
+    "description": "Button that returns to the start screen."
+  },
+  "notFoundTitle": "Page not found",
+  "@notFoundTitle": {
+    "description": "Title of the not-found page."
+  },
+  "notFoundBody": "No page exists at {path}.",
+  "@notFoundBody": {
+    "description": "Body of the not-found page.",
+    "placeholders": {
+      "path": {
+        "type": "String",
+        "example": "/unknown"
+      }
+    }
+  },
+  "loadingLabel": "Loading",
+  "@loadingLabel": {
+    "description": "Accessible label of loading indicators."
+  },
+  "retry": "Try again",
+  "@retry": {
+    "description": "Retry action of error states."
+  },
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Cancel action of dialogs."
+  },
+  "close": "Close",
+  "@close": {
+    "description": "Close action."
+  },
+  "done": "Done",
+  "@done": {
+    "description": "Confirms and closes a sheet."
+  },
+  "clearSearch": "Clear search",
+  "@clearSearch": {
+    "description": "Tooltip of the clear button in search fields."
+  },
+  "changeLanguage": "Change language",
+  "@changeLanguage": {
+    "description": "Tooltip of the language switch."
+  },
+  "languageShortArabic": "ع",
+  "@languageShortArabic": {
+    "description": "Very short name of Arabic for compact switches."
+  },
+  "languageShortEnglish": "EN",
+  "@languageShortEnglish": {
+    "description": "Very short name of English for compact switches."
+  },
+  "displayOptions": "Display options",
+  "@displayOptions": {
+    "description": "Title of the sheet with theme, language and motion settings."
+  },
+  "copiedValue": "Copied {value}",
+  "@copiedValue": {
+    "description": "Confirmation after copying a value.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "#0B302B"
+      }
+    }
+  },
+  "stateOn": "On",
+  "@stateOn": {
+    "description": "A setting is on."
+  },
+  "stateOff": "Off",
+  "@stateOff": {
+    "description": "A setting is off."
+  },
+  "reduceMotionLabel": "Reduce motion",
+  "@reduceMotionLabel": {
+    "description": "Setting that replaces movement with fades."
+  },
+  "reduceMotionHint": "Replace movement with short fades",
+  "@reduceMotionHint": {
+    "description": "Explains the reduce motion setting."
+  },
+  "reduceTransparencyLabel": "Reduce transparency",
+  "@reduceTransparencyLabel": {
+    "description": "Setting that draws glass without blur."
+  },
+  "reduceTransparencyHint": "Solid glass without blur — lighter on older devices",
+  "@reduceTransparencyHint": {
+    "description": "Explains the reduce transparency setting."
+  },
+  "systemReducedMotion": "Your device asks for reduced motion, so movement stays reduced.",
+  "@systemReducedMotion": {
+    "description": "Shown when the operating system requests reduced motion."
+  },
+  "themeShortSystem": "System",
+  "@themeShortSystem": {
+    "description": "Short theme name for segmented controls."
+  },
+  "themeShortLight": "Light",
+  "@themeShortLight": {
+    "description": "Short theme name for segmented controls."
+  },
+  "themeShortDark": "Dark",
+  "@themeShortDark": {
+    "description": "Short theme name for segmented controls."
+  },
+  "themeShortMidnight": "Midnight",
+  "@themeShortMidnight": {
+    "description": "Short theme name for segmented controls."
+  },
+  "splashSecondaryLine": "المتحف التعليمي لقسم الآثار · جامعة كفر الشيخ",
+  "@splashSecondaryLine": {
+    "description": "The museum identity in the OTHER language, shown small on the splash screen (the English file holds the Arabic line and vice versa)."
+  },
+  "skipIntro": "Skip",
+  "@skipIntro": {
+    "description": "Skips the splash animation."
+  },
+  "onboardingSkip": "Skip",
+  "@onboardingSkip": {
+    "description": "Skips the introduction."
+  },
+  "onboardingContinue": "Continue",
+  "@onboardingContinue": {
+    "description": "Next introduction page."
+  },
+  "onboardingBack": "Back",
+  "@onboardingBack": {
+    "description": "Previous introduction page."
+  },
+  "onboardingStart": "Begin the tour",
+  "@onboardingStart": {
+    "description": "Finishes the introduction."
+  },
+  "onboardingStepLabel": "Step {current} of {total}",
+  "@onboardingStepLabel": {
+    "description": "Accessible description of the page indicator.",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "example": "1"
+      },
+      "total": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "onboarding1Title": "Discover Egyptian heritage",
+  "@onboarding1Title": {
+    "description": "Introduction page 1 title."
+  },
+  "onboarding1Body": "A curated selection of Egyptian artifacts, documented exactly as their sources record them and presented with academic care.",
+  "@onboarding1Body": {
+    "description": "Introduction page 1 text."
+  },
+  "onboarding2Title": "Explore archaeological artifacts",
+  "@onboarding2Title": {
+    "description": "Introduction page 2 title."
+  },
+  "onboarding2Body": "Browse the collection by category, museum and period, and read each object's details as its source documents them.",
+  "@onboarding2Body": {
+    "description": "Introduction page 2 text."
+  },
+  "onboardingPreviewModel": "Preview model",
+  "@onboardingPreviewModel": {
+    "description": "Badge on the illustrative 3D object."
+  },
+  "reviewToolsTitle": "Phase 2 review",
+  "@reviewToolsTitle": {
+    "description": "Title of the card linking to the review tools."
+  },
+  "reviewToolsBody": "The design system preview and the introduction screens, for the Phase 2 design review.",
+  "@reviewToolsBody": {
+    "description": "Explains the review tools card."
+  },
+  "openDesignSystem": "Open the design system",
+  "@openDesignSystem": {
+    "description": "Opens the design system preview."
+  },
+  "replayIntroduction": "Replay the introduction",
+  "@replayIntroduction": {
+    "description": "Opens the onboarding introduction again."
+  },
+  "dsTitle": "Design system",
+  "@dsTitle": {
+    "description": "Title of the design system preview."
+  },
+  "dsVersion": "The Vitrine · Phase 2",
+  "@dsVersion": {
+    "description": "Design system name and version in the side rail."
+  },
+  "dsSectionFoundations": "Foundations",
+  "@dsSectionFoundations": {
+    "description": "Design system section."
+  },
+  "dsSectionComponents": "Components",
+  "@dsSectionComponents": {
+    "description": "Design system section."
+  },
+  "dsSectionMotion": "Motion",
+  "@dsSectionMotion": {
+    "description": "Design system section."
+  },
+  "dsFoundationsEyebrow": "Visual foundations",
+  "@dsFoundationsEyebrow": {
+    "description": "Eyebrow of the foundations section."
+  },
+  "dsFoundationsTitle": "The architecture of the vitrine",
+  "@dsFoundationsTitle": {
+    "description": "Title of the foundations section."
+  },
+  "dsFoundationsIntro": "Colour, type, natural architectural glass and spacing: the visual identity of the Archaeology Educational Museum.",
+  "@dsFoundationsIntro": {
+    "description": "Intro of the foundations section."
+  },
+  "dsPaletteEyebrow": "Colour identity",
+  "@dsPaletteEyebrow": {
+    "description": "Eyebrow."
+  },
+  "dsPaletteTitle": "Colour palette",
+  "@dsPaletteTitle": {
+    "description": "Title."
+  },
+  "dsPaletteHint": "Select a colour to copy its code. The badge shows the contrast of the best text colour on it.",
+  "@dsPaletteHint": {
+    "description": "Explains the palette swatches."
+  },
+  "colorDeepGreen": "Deep museum green",
+  "@colorDeepGreen": {
+    "description": "Palette colour name."
+  },
+  "colorDarkGreen": "Dark green",
+  "@colorDarkGreen": {
+    "description": "Palette colour name."
+  },
+  "colorGold": "Muted antique gold",
+  "@colorGold": {
+    "description": "Palette colour name."
+  },
+  "colorSand": "Warm sand",
+  "@colorSand": {
+    "description": "Palette colour name."
+  },
+  "colorIvory": "Museum ivory",
+  "@colorIvory": {
+    "description": "Palette colour name."
+  },
+  "colorBrown": "Ancient brown",
+  "@colorBrown": {
+    "description": "Palette colour name."
+  },
+  "colorDeepGreenRole": "Brand and primary actions",
+  "@colorDeepGreenRole": {
+    "description": "Palette colour role."
+  },
+  "colorDarkGreenRole": "Text and the evening gallery",
+  "@colorDarkGreenRole": {
+    "description": "Palette colour role."
+  },
+  "colorGoldRole": "Accents, under 5 % of a screen",
+  "@colorGoldRole": {
+    "description": "Palette colour role."
+  },
+  "colorSandRole": "Light pools and warm surfaces",
+  "@colorSandRole": {
+    "description": "Palette colour role."
+  },
+  "colorIvoryRole": "Daylight gallery, text on dark",
+  "@colorIvoryRole": {
+    "description": "Palette colour role."
+  },
+  "colorBrownRole": "Secondary text and warm shadows",
+  "@colorBrownRole": {
+    "description": "Palette colour role."
+  },
+  "contrastFail": "Below AA",
+  "@contrastFail": {
+    "description": "Contrast rating below WCAG AA."
+  },
+  "contrastLargeOnly": "AA large",
+  "@contrastLargeOnly": {
+    "description": "Contrast passes only for large text."
+  },
+  "dsContrastEyebrow": "Accessibility",
+  "@dsContrastEyebrow": {
+    "description": "Eyebrow."
+  },
+  "dsContrastTitle": "Live contrast checks",
+  "@dsContrastTitle": {
+    "description": "Title."
+  },
+  "dsContrastIntro": "Computed from the active theme. WCAG 2.2 asks for 4.5:1 for text and 3:1 for large text and icons.",
+  "@dsContrastIntro": {
+    "description": "Explains the contrast table."
+  },
+  "contrastBodyText": "Body text on the page",
+  "@contrastBodyText": {
+    "description": "Contrast pair."
+  },
+  "contrastMutedText": "Secondary text on the page",
+  "@contrastMutedText": {
+    "description": "Contrast pair."
+  },
+  "contrastAccent": "Gold eyebrow on the page",
+  "@contrastAccent": {
+    "description": "Contrast pair."
+  },
+  "contrastPrimaryButton": "Primary button label",
+  "@contrastPrimaryButton": {
+    "description": "Contrast pair."
+  },
+  "contrastGlassText": "Body text on regular glass",
+  "@contrastGlassText": {
+    "description": "Contrast pair."
+  },
+  "dsTypeEyebrow": "Arabic and Latin type",
+  "@dsTypeEyebrow": {
+    "description": "Eyebrow."
+  },
+  "dsTypeTitle": "Typography",
+  "@dsTypeTitle": {
+    "description": "Title."
+  },
+  "typeSampleHeadline": "Section title",
+  "@typeSampleHeadline": {
+    "description": "Typography specimen."
+  },
+  "typeSampleBody": "A sample paragraph that shows the body size, the line height and the reading measure.",
+  "@typeSampleBody": {
+    "description": "Typography specimen."
+  },
+  "typeSampleCaption": "Caption",
+  "@typeSampleCaption": {
+    "description": "Typography specimen."
+  },
+  "typeDiacriticsTitle": "Diacritics and mixed direction — exact strings from the artifact data",
+  "@typeDiacriticsTitle": {
+    "description": "Title of the Arabic rendering samples in the typography section."
+  },
+  "dsGlassEyebrow": "Depth and translucency",
+  "@dsGlassEyebrow": {
+    "description": "Eyebrow."
+  },
+  "dsGlassTitle": "Glass levels",
+  "@dsGlassTitle": {
+    "description": "Title."
+  },
+  "glassSubtle": "Subtle",
+  "@glassSubtle": {
+    "description": "Glass level."
+  },
+  "glassRegular": "Regular",
+  "@glassRegular": {
+    "description": "Glass level."
+  },
+  "glassElevated": "Elevated",
+  "@glassElevated": {
+    "description": "Glass level."
+  },
+  "glassSubtleUse": "Inline panels and grouped controls",
+  "@glassSubtleUse": {
+    "description": "Glass level use."
+  },
+  "glassRegularUse": "Cards",
+  "@glassRegularUse": {
+    "description": "Glass level use."
+  },
+  "glassElevatedUse": "Navigation, dialogs and sheets",
+  "@glassElevatedUse": {
+    "description": "Glass level use."
+  },
+  "glassSpec": "Fill {fill} % · blur {blur}",
+  "@glassSpec": {
+    "description": "Glass level parameters.",
+    "placeholders": {
+      "fill": {
+        "type": "int",
+        "example": "56"
+      },
+      "blur": {
+        "type": "int",
+        "example": "20"
+      }
+    }
+  },
+  "glassReducedNote": "Transparency is reduced: glass is drawn solid, without blur.",
+  "@glassReducedNote": {
+    "description": "Shown when reduce transparency is on."
+  },
+  "dsSpaceEyebrow": "Geometric rhythm",
+  "@dsSpaceEyebrow": {
+    "description": "Eyebrow."
+  },
+  "dsSpaceTitle": "Spacing, radii and breakpoints",
+  "@dsSpaceTitle": {
+    "description": "Title."
+  },
+  "spacingScale": "Spacing scale (px)",
+  "@spacingScale": {
+    "description": "Subtitle."
+  },
+  "radiusScale": "Corner radii",
+  "@radiusScale": {
+    "description": "Subtitle."
+  },
+  "radiusUse8": "Chips, small controls",
+  "@radiusUse8": {
+    "description": "Radius use."
+  },
+  "radiusUse12": "Icon tiles",
+  "@radiusUse12": {
+    "description": "Radius use."
+  },
+  "radiusUse16": "Buttons, fields",
+  "@radiusUse16": {
+    "description": "Radius use."
+  },
+  "radiusUse24": "Cards",
+  "@radiusUse24": {
+    "description": "Radius use."
+  },
+  "radiusUse32": "Panels, sheets, 3D stage",
+  "@radiusUse32": {
+    "description": "Radius use."
+  },
+  "radiusUseFull": "Pills, icon buttons",
+  "@radiusUseFull": {
+    "description": "Radius use."
+  },
+  "breakpointsTitle": "Breakpoints",
+  "@breakpointsTitle": {
+    "description": "Subtitle."
+  },
+  "windowMobile": "Mobile",
+  "@windowMobile": {
+    "description": "Window class."
+  },
+  "windowTablet": "Tablet",
+  "@windowTablet": {
+    "description": "Window class."
+  },
+  "windowLaptop": "Laptop",
+  "@windowLaptop": {
+    "description": "Window class."
+  },
+  "windowDesktop": "Desktop",
+  "@windowDesktop": {
+    "description": "Window class."
+  },
+  "currentWindow": "Current window: {name} · {width} px",
+  "@currentWindow": {
+    "description": "Live window class.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Desktop"
+      },
+      "width": {
+        "type": "int",
+        "example": "1440"
+      }
+    }
+  },
+  "dsComponentsEyebrow": "Interface components",
+  "@dsComponentsEyebrow": {
+    "description": "Eyebrow."
+  },
+  "dsComponentsTitle": "Components",
+  "@dsComponentsTitle": {
+    "description": "Title."
+  },
+  "dsComponentsIntro": "Every component below is live: try it with the mouse, touch and keyboard.",
+  "@dsComponentsIntro": {
+    "description": "Intro."
+  },
+  "compButtons": "Buttons",
+  "@compButtons": {
+    "description": "Component group."
+  },
+  "btnPrimary": "Primary action",
+  "@btnPrimary": {
+    "description": "Sample primary button."
+  },
+  "btnSecondary": "Secondary action",
+  "@btnSecondary": {
+    "description": "Sample secondary button."
+  },
+  "btnQuiet": "Quiet action",
+  "@btnQuiet": {
+    "description": "Sample quiet button."
+  },
+  "btnDisabled": "Unavailable",
+  "@btnDisabled": {
+    "description": "Sample disabled button."
+  },
+  "btnLoading": "Run a demo task",
+  "@btnLoading": {
+    "description": "Sample button that shows a loading state."
+  },
+  "btnDestructive": "Reset",
+  "@btnDestructive": {
+    "description": "Sample destructive button."
+  },
+  "iconButtonsLabel": "Icon buttons",
+  "@iconButtonsLabel": {
+    "description": "Subtitle."
+  },
+  "actionTriggered": "Demo: “{label}” pressed. This specimen performs no action.",
+  "@actionTriggered": {
+    "description": "Feedback after pressing a sample button.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Explore"
+      }
+    }
+  },
+  "savedMessage": "Demo task finished: nothing was saved.",
+  "@savedMessage": {
+    "description": "Feedback after the loading button finishes."
+  },
+  "tipZoomIn": "Zoom in",
+  "@tipZoomIn": {
+    "description": "Tooltip."
+  },
+  "tipZoomOut": "Zoom out",
+  "@tipZoomOut": {
+    "description": "Tooltip."
+  },
+  "tipResetView": "Reset view",
+  "@tipResetView": {
+    "description": "Tooltip."
+  },
+  "tipFullscreen": "Full screen",
+  "@tipFullscreen": {
+    "description": "Tooltip."
+  },
+  "tipExitFullscreen": "Exit full screen",
+  "@tipExitFullscreen": {
+    "description": "Tooltip."
+  },
+  "tipAutoRotate": "Auto-rotate",
+  "@tipAutoRotate": {
+    "description": "Tooltip."
+  },
+  "compCards": "Cards",
+  "@compCards": {
+    "description": "Component group."
+  },
+  "cardInteractiveTitle": "Interactive card",
+  "@cardInteractiveTitle": {
+    "description": "Sample card."
+  },
+  "cardInteractiveBody": "Hover, focus or press it: the card lifts gently.",
+  "@cardInteractiveBody": {
+    "description": "Sample card."
+  },
+  "cardStaticTitle": "Static card",
+  "@cardStaticTitle": {
+    "description": "Sample card."
+  },
+  "cardStaticBody": "For grouped content without an action.",
+  "@cardStaticBody": {
+    "description": "Sample card."
+  },
+  "compDashboard": "Dashboard cards",
+  "@compDashboard": {
+    "description": "Component group."
+  },
+  "metricThemes": "Visual themes",
+  "@metricThemes": {
+    "description": "Metric label."
+  },
+  "metricComponents": "Glass components",
+  "@metricComponents": {
+    "description": "Metric label."
+  },
+  "metricBreakpoints": "Layout breakpoints",
+  "@metricBreakpoints": {
+    "description": "Metric label."
+  },
+  "metricCaption": "Counted from this design system",
+  "@metricCaption": {
+    "description": "Explains where the sample metrics come from."
+  },
+  "compNavigation": "Navigation",
+  "@compNavigation": {
+    "description": "Component group."
+  },
+  "navigationNote": "Demo: the bottom bar is used on mobile; tablets and computers use the side rail of this page.",
+  "@navigationNote": {
+    "description": "Explains the navigation demo."
+  },
+  "navHome": "Home",
+  "@navHome": {
+    "description": "Navigation destination."
+  },
+  "compInputs": "Search and selection",
+  "@compInputs": {
+    "description": "Component group."
+  },
+  "searchHint": "Search the examples",
+  "@searchHint": {
+    "description": "Search field placeholder."
+  },
+  "searchEcho": "You typed: {query}",
+  "@searchEcho": {
+    "description": "Live echo of the demo search field.",
+    "placeholders": {
+      "query": {
+        "type": "String",
+        "example": "vessel"
+      }
+    }
+  },
+  "sortLabel": "Sort by",
+  "@sortLabel": {
+    "description": "Dropdown label."
+  },
+  "sortNewest": "Newest first",
+  "@sortNewest": {
+    "description": "Sort option."
+  },
+  "sortOldest": "Oldest first",
+  "@sortOldest": {
+    "description": "Sort option."
+  },
+  "sortAlphabetical": "Alphabetical",
+  "@sortAlphabetical": {
+    "description": "Sort option."
+  },
+  "compForm": "Form elements",
+  "@compForm": {
+    "description": "Component group."
+  },
+  "formDemoNote": "Demonstration form — nothing is sent or stored.",
+  "@formDemoNote": {
+    "description": "Honest note on the demo form."
+  },
+  "formNameLabel": "Full name",
+  "@formNameLabel": {
+    "description": "Form field."
+  },
+  "formNameHint": "Your name",
+  "@formNameHint": {
+    "description": "Form field hint."
+  },
+  "formNameRequired": "Please enter your name.",
+  "@formNameRequired": {
+    "description": "Validation message."
+  },
+  "formNameTooShort": "The name needs at least 2 characters.",
+  "@formNameTooShort": {
+    "description": "Validation message."
+  },
+  "formEmailLabel": "E-mail",
+  "@formEmailLabel": {
+    "description": "Form field."
+  },
+  "formEmailHelper": "Example helper text: this demo form sends nothing.",
+  "@formEmailHelper": {
+    "description": "Form helper."
+  },
+  "formEmailInvalid": "Enter a valid e-mail address.",
+  "@formEmailInvalid": {
+    "description": "Validation message."
+  },
+  "formTopicLabel": "Topic",
+  "@formTopicLabel": {
+    "description": "Form field."
+  },
+  "formTopicHint": "Choose a topic",
+  "@formTopicHint": {
+    "description": "Dropdown hint."
+  },
+  "formTopicResearch": "Example option 1",
+  "@formTopicResearch": {
+    "description": "Topic option."
+  },
+  "formTopicEducation": "Example option 2",
+  "@formTopicEducation": {
+    "description": "Topic option."
+  },
+  "formTopicOther": "Other",
+  "@formTopicOther": {
+    "description": "Topic option."
+  },
+  "formTopicRequired": "Choose a topic.",
+  "@formTopicRequired": {
+    "description": "Validation message."
+  },
+  "formGroupVisit": "Group visit",
+  "@formGroupVisit": {
+    "description": "Switch in the demo form."
+  },
+  "formAgree": "I confirm this example checkbox",
+  "@formAgree": {
+    "description": "Checkbox in the demo form."
+  },
+  "formAgreeRequired": "Please confirm that you have read the guidelines.",
+  "@formAgreeRequired": {
+    "description": "Validation message."
+  },
+  "formSubmit": "Check the form",
+  "@formSubmit": {
+    "description": "Submit button of the demo form."
+  },
+  "formReset": "Clear",
+  "@formReset": {
+    "description": "Clears the demo form."
+  },
+  "formSuccessTitle": "The form is valid",
+  "@formSuccessTitle": {
+    "description": "Shown after successful validation."
+  },
+  "formSuccessBody": "All fields passed validation. Nothing was sent.",
+  "@formSuccessBody": {
+    "description": "Shown after successful validation."
+  },
+  "compSettings": "Settings tiles",
+  "@compSettings": {
+    "description": "Component group."
+  },
+  "settingsTilesNote": "These tiles change the real settings of this browser.",
+  "@settingsTilesNote": {
+    "description": "Explains the settings tiles demo."
+  },
+  "compOverlays": "Dialogs and sheets",
+  "@compOverlays": {
+    "description": "Component group."
+  },
+  "openDialog": "Open dialog",
+  "@openDialog": {
+    "description": "Demo button."
+  },
+  "openConfirm": "Open confirmation",
+  "@openConfirm": {
+    "description": "Demo button."
+  },
+  "openSheet": "Open bottom sheet",
+  "@openSheet": {
+    "description": "Demo button."
+  },
+  "dialogDemoTitle": "About this dialog",
+  "@dialogDemoTitle": {
+    "description": "Demo dialog title."
+  },
+  "dialogDemoBody": "Dialogs blur and dim the page behind them. Press Escape or select outside the dialog to close it.",
+  "@dialogDemoBody": {
+    "description": "Demo dialog text."
+  },
+  "confirmDemoTitle": "Reset display settings?",
+  "@confirmDemoTitle": {
+    "description": "Confirm dialog title."
+  },
+  "confirmDemoBody": "Theme, motion and transparency return to their defaults. The language is kept.",
+  "@confirmDemoBody": {
+    "description": "Confirm dialog text."
+  },
+  "confirmResultYes": "Display settings were reset.",
+  "@confirmResultYes": {
+    "description": "Result of the confirm dialog."
+  },
+  "confirmResultNo": "Nothing was changed.",
+  "@confirmResultNo": {
+    "description": "Result of the confirm dialog."
+  },
+  "compHeaders": "Section header",
+  "@compHeaders": {
+    "description": "Component group."
+  },
+  "headerSampleEyebrow": "Eyebrow",
+  "@headerSampleEyebrow": {
+    "description": "Sample header eyebrow."
+  },
+  "headerSampleSubtitle": "An optional subtitle explains the section in one or two lines.",
+  "@headerSampleSubtitle": {
+    "description": "Sample header subtitle."
+  },
+  "compStates": "Feedback states",
+  "@compStates": {
+    "description": "Component group."
+  },
+  "stateLoading": "Loading",
+  "@stateLoading": {
+    "description": "State demo label."
+  },
+  "stateSkeleton": "Skeleton",
+  "@stateSkeleton": {
+    "description": "State demo label."
+  },
+  "stateEmptyTitle": "No results",
+  "@stateEmptyTitle": {
+    "description": "Empty state."
+  },
+  "stateEmptyBody": "Try a different search or clear the filters.",
+  "@stateEmptyBody": {
+    "description": "Empty state."
+  },
+  "stateErrorTitle": "Connection failed",
+  "@stateErrorTitle": {
+    "description": "Error state."
+  },
+  "stateErrorBody": "A demonstration error. Try again to see the recovery.",
+  "@stateErrorBody": {
+    "description": "Error state."
+  },
+  "stateSuccessTitle": "Completed",
+  "@stateSuccessTitle": {
+    "description": "Success state."
+  },
+  "stateSuccessBody": "The action finished successfully.",
+  "@stateSuccessBody": {
+    "description": "Success state."
+  },
+  "dsMotionEyebrow": "Movement",
+  "@dsMotionEyebrow": {
+    "description": "Eyebrow."
+  },
+  "dsMotionTitle": "Motion",
+  "@dsMotionTitle": {
+    "description": "Title."
+  },
+  "dsMotionIntro": "Calm, purposeful movement. With reduced motion, movement becomes short fades.",
+  "@dsMotionIntro": {
+    "description": "Intro."
+  },
+  "motionStatusTitle": "Reduced motion",
+  "@motionStatusTitle": {
+    "description": "Status card title."
+  },
+  "motionDeviceSetting": "Device setting: {state}",
+  "@motionDeviceSetting": {
+    "description": "Operating system reduced motion.",
+    "placeholders": {
+      "state": {
+        "type": "String",
+        "example": "Off"
+      }
+    }
+  },
+  "motionEffectiveOn": "Movement is reduced now.",
+  "@motionEffectiveOn": {
+    "description": "Effective motion state."
+  },
+  "motionEffectiveOff": "Full motion is active.",
+  "@motionEffectiveOff": {
+    "description": "Effective motion state."
+  },
+  "motionTokensTitle": "Durations and curves",
+  "@motionTokensTitle": {
+    "description": "Subtitle."
+  },
+  "play": "Play",
+  "@play": {
+    "description": "Plays an animation sample."
+  },
+  "replay": "Replay",
+  "@replay": {
+    "description": "Replays an animation sample."
+  },
+  "tokenMicro": "Micro — hover, press",
+  "@tokenMicro": {
+    "description": "Motion token."
+  },
+  "tokenFast": "Fast — toggles, icons",
+  "@tokenFast": {
+    "description": "Motion token."
+  },
+  "tokenMedium": "Standard — components",
+  "@tokenMedium": {
+    "description": "Motion token."
+  },
+  "tokenEmphasis": "Emphasis — pages",
+  "@tokenEmphasis": {
+    "description": "Motion token."
+  },
+  "tokenCinematic": "Cinematic — entrances",
+  "@tokenCinematic": {
+    "description": "Motion token."
+  },
+  "motionEntranceTitle": "Staggered entrance",
+  "@motionEntranceTitle": {
+    "description": "Subtitle."
+  },
+  "motionParallaxTitle": "Parallax",
+  "@motionParallaxTitle": {
+    "description": "Subtitle."
+  },
+  "motionParallaxPointer": "Move the mouse over the scene (computers).",
+  "@motionParallaxPointer": {
+    "description": "Pointer parallax hint."
+  },
+  "motionParallaxScroll": "Scroll the page: the background moves more slowly than the window.",
+  "@motionParallaxScroll": {
+    "description": "Scroll parallax hint."
+  },
+  "motionHoverTitle": "Hover and magnetic interaction",
+  "@motionHoverTitle": {
+    "description": "Subtitle."
+  },
+  "motionHoverNote": "On computers the button leans slightly towards the pointer. Touch is unaffected.",
+  "@motionHoverNote": {
+    "description": "Explains magnetic hover."
+  },
+  "magneticButton": "Magnetic button",
+  "@magneticButton": {
+    "description": "Demo button."
+  },
+  "motionRevealTitle": "Scroll reveal",
+  "@motionRevealTitle": {
+    "description": "Subtitle."
+  },
+  "motionRevealNote": "These cards appear the first time they scroll into view.",
+  "@motionRevealNote": {
+    "description": "Explains scroll reveal."
+  },
+  "revealCard": "Card {number}",
+  "@revealCard": {
+    "description": "Scroll reveal sample.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "motionTransitionTitle": "Page transition",
+  "@motionTransitionTitle": {
+    "description": "Subtitle."
+  },
+  "motionTransitionNote": "A fade-through with a slight rise. Open another section to see it.",
+  "@motionTransitionNote": {
+    "description": "Explains the page transition."
+  },
+  "motionTokensNote": "Press play: a marker crosses the track with this duration and curve. With reduced motion it fades in at the end instead.",
+  "@motionTokensNote": {
+    "description": "Explains the motion token samples."
+  },
+  "motionCurveStandard": "Standard curve",
+  "@motionCurveStandard": {
+    "description": "Name of the standard easing curve."
+  },
+  "motionCurveEmphasized": "Emphasized deceleration curve",
+  "@motionCurveEmphasized": {
+    "description": "Name of the emphasized decelerate easing curve."
+  },
+  "motionDurationSemantics": "{ms} milliseconds",
+  "@motionDurationSemantics": {
+    "description": "Screen reader text for a duration shown as 'NNN ms'.",
+    "placeholders": {
+      "ms": {
+        "type": "int",
+        "example": "320"
+      }
+    }
+  },
+  "motionEntranceNote": "Each tile starts {step} ms after the one before it; the whole sequence never waits longer than {max} ms.",
+  "@motionEntranceNote": {
+    "description": "Explains the staggered entrance sample; values come from the motion tokens.",
+    "placeholders": {
+      "step": {
+        "type": "int",
+        "example": "70"
+      },
+      "max": {
+        "type": "int",
+        "example": "420"
+      }
+    }
+  },
+  "motionStaggerTile": "Tile {number}, starts after {ms} milliseconds",
+  "@motionStaggerTile": {
+    "description": "Screen reader label of a staggered entrance sample tile.",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "2"
+      },
+      "ms": {
+        "type": "int",
+        "example": "70"
+      }
+    }
+  },
+  "motionDemoStill": "Reduced motion is on, so this sample stays still.",
+  "@motionDemoStill": {
+    "description": "Shown under motion samples that do not move while motion is reduced."
+  },
+  "headerSampleTitle": "Section title",
+  "@headerSampleTitle": {
+    "description": "Title of the sample section header in the design system."
+  },
+  "zoomLevel": "Zoom: {percent}%",
+  "@zoomLevel": {
+    "description": "Current zoom of the icon-button demo specimen.",
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "example": "125"
+      }
+    }
+  },
+  "compBtnVariants": "Variants",
+  "@compBtnVariants": {
+    "description": "Caption above the button variants (primary, secondary, quiet, disabled)."
+  },
+  "compBtnStates": "States",
+  "@compBtnStates": {
+    "description": "Caption above the loading and destructive buttons."
+  },
+  "compBtnLarge": "Large size",
+  "@compBtnLarge": {
+    "description": "Caption above the large button."
+  },
+  "paletteCopyFailed": "Could not copy {value} in this browser.",
+  "@paletteCopyFailed": {
+    "description": "Shown when the browser refuses to copy a colour code.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "#0B302B"
+      }
+    }
+  },
+  "contrastRatioSpoken": "Contrast {ratio} to 1, {rating}",
+  "@contrastRatioSpoken": {
+    "description": "Screen reader text of a contrast ratio and its WCAG rating.",
+    "placeholders": {
+      "ratio": {
+        "type": "String",
+        "example": "13.84"
+      },
+      "rating": {
+        "type": "String",
+        "example": "AAA"
+      }
+    }
+  },
+  "contrastSampleGlyph": "Aa",
+  "@contrastSampleGlyph": {
+    "description": "Two letters drawn in the text colour of a contrast pair, as a visual sample."
+  },
+  "contrastSummary": "Pairs that meet AA for body text: {passed} of {total}",
+  "@contrastSummary": {
+    "description": "Summary of the live contrast checks.",
+    "placeholders": {
+      "passed": {
+        "type": "int",
+        "example": "5"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "typeRoleDisplay": "Display",
+  "@typeRoleDisplay": {
+    "description": "Typography role: the largest titles."
+  },
+  "typeRoleHeadline": "Headline",
+  "@typeRoleHeadline": {
+    "description": "Typography role: section headlines."
+  },
+  "typeRoleTitle": "Title",
+  "@typeRoleTitle": {
+    "description": "Typography role: card and list titles."
+  },
+  "typeRoleBody": "Body",
+  "@typeRoleBody": {
+    "description": "Typography role: running text."
+  },
+  "typeRoleLabel": "Label",
+  "@typeRoleLabel": {
+    "description": "Typography role: captions, labels and buttons."
+  },
+  "typeRoleSpec": "{size} px · weight {weight}",
+  "@typeRoleSpec": {
+    "description": "Font size and weight of a typography role.",
+    "placeholders": {
+      "size": {
+        "type": "int",
+        "example": "36"
+      },
+      "weight": {
+        "type": "int",
+        "example": "600"
+      }
+    }
+  },
+  "typeSampleTitle": "Subsection title",
+  "@typeSampleTitle": {
+    "description": "Typography specimen."
+  },
+  "typeFontsHeadings": "Headings",
+  "@typeFontsHeadings": {
+    "description": "Label before the heading font names."
+  },
+  "typeFontsText": "Text",
+  "@typeFontsText": {
+    "description": "Label before the text font names."
+  },
+  "glassLevelsNote": "Each level blurs the pattern behind it. Higher levels are slightly more opaque; their edges never get brighter.",
+  "@glassLevelsNote": {
+    "description": "Explains the glass level specimens."
+  },
+  "breakpointFrom": "From {width} px",
+  "@breakpointFrom": {
+    "description": "Minimum window width of a window class.",
+    "placeholders": {
+      "width": {
+        "type": "int",
+        "example": "600"
+      }
+    }
+  },
+  "windowCurrent": "Current",
+  "@windowCurrent": {
+    "description": "Marks the window class in use (refers to the window)."
+  },
+  "componentsDemoNotice": "These are demonstration specimens. They respond to mouse, touch and keyboard, but buttons, cards, search and forms here only report what was pressed: nothing is saved, opened, searched or sent. Only the display settings are real (theme, language, motion, transparency, and the Reset button, which restores them after confirmation).",
+  "@componentsDemoNotice": {
+    "description": "Notice at the top of the Components page: the specimens are demonstrations"
+  },
+  "demoToggleTip": "Toggle button (demo)",
+  "@demoToggleTip": {
+    "description": "Tooltip of the demo toggle icon button"
+  },
+  "demoIconTip": "Icon button (demo)",
+  "@demoIconTip": {
+    "description": "Tooltip of the demo icon button"
+  },
+  "demoChip": "Demo",
+  "@demoChip": {
+    "description": "Small badge on demonstration blocks of the design-system pages"
+  },
+  "contrastMutedGlass": "Secondary text on regular glass",
+  "@contrastMutedGlass": {
+    "description": "Live contrast pair: muted text colour on a regular glass card."
+  },
+  "contrastAccentGlass": "Gold eyebrow on regular glass",
+  "@contrastAccentGlass": {
+    "description": "Live contrast pair: gold eyebrow text on a regular glass card."
+  },
+  "dsContrastWorstCase": "Each pair is measured on the flat page colour and where the gallery backdrop's pools of light are strongest (and, for glass, on glass over them). The lowest ratio is shown, with the background it was measured on.",
+  "@dsContrastWorstCase": {
+    "description": "Explains that the contrast table reports the worst case over the backdrop."
+  },
+  "navHomePublic": "Home",
+  "@navHomePublic": {
+    "description": "Public navigation: home page."
+  },
+  "navMore": "More",
+  "@navMore": {
+    "description": "Mobile navigation item that opens the remaining pages."
+  },
+  "navMenu": "Menu",
+  "@navMenu": {
+    "description": "Tooltip of the menu button."
+  },
+  "siteName": "Archaeology Educational Museum",
+  "@siteName": {
+    "description": "Short site name in the top bar."
+  },
+  "siteFullName": "Archaeology Department Educational Museum — Faculty of Arts, Kafr El-Sheikh University",
+  "@siteFullName": {
+    "description": "Full site name (hero, footer)."
+  },
+  "facultyName": "Faculty of Arts",
+  "@facultyName": {
+    "description": "Faculty name."
+  },
+  "universityName": "Kafr El-Sheikh University",
+  "@universityName": {
+    "description": "University name."
+  },
+  "skipToContent": "Skip to content",
+  "@skipToContent": {
+    "description": "Keyboard skip link."
+  },
+  "fieldName": "Name",
+  "@fieldName": {
+    "description": "PDF field label 1 (Arabic exactly as printed in the PDF)."
+  },
+  "fieldCurrentCity": "Current city",
+  "@fieldCurrentCity": {
+    "description": "PDF field label 2."
+  },
+  "fieldMuseum": "Museum holding the artifact",
+  "@fieldMuseum": {
+    "description": "PDF field label 3."
+  },
+  "fieldDate": "Date",
+  "@fieldDate": {
+    "description": "PDF field label 4."
+  },
+  "fieldMuseumNumber": "Museum number",
+  "@fieldMuseumNumber": {
+    "description": "PDF field label 5."
+  },
+  "fieldMaterialsTechniques": "Materials and techniques",
+  "@fieldMaterialsTechniques": {
+    "description": "PDF field label 6."
+  },
+  "fieldDimensions": "Dimensions",
+  "@fieldDimensions": {
+    "description": "PDF field label 7."
+  },
+  "fieldPeriodDynasty": "Period, dynasty",
+  "@fieldPeriodDynasty": {
+    "description": "PDF field label 8."
+  },
+  "fieldProvenance": "Place of manufacture or discovery",
+  "@fieldProvenance": {
+    "description": "PDF field label 9."
+  },
+  "fieldDescription": "Description",
+  "@fieldDescription": {
+    "description": "PDF field label 10."
+  },
+  "notProvided": "Not provided",
+  "@notProvided": {
+    "description": "Shown for an empty source field. Nothing is guessed."
+  },
+  "englishNotAvailable": "English translation not yet available",
+  "@englishNotAvailable": {
+    "description": "Notice when an artifact has no approved English text (spec §6)."
+  },
+  "englishNotAvailableBody": "The text below is the original Arabic from the museum catalogue. English is added only when a reviewed translation is supplied; nothing is machine-translated.",
+  "@englishNotAvailableBody": {
+    "description": "Longer explanation of the English notice."
+  },
+  "photoPending": "Photograph in preparation",
+  "@photoPending": {
+    "description": "Caption of the image placeholder. It must be clear this is not a photograph of the artifact."
+  },
+  "photoPendingSemantics": "No photograph of this artifact yet",
+  "@photoPendingSemantics": {
+    "description": "Screen-reader label of the image placeholder."
+  },
+  "proposedCategory": "Proposed category",
+  "@proposedCategory": {
+    "description": "Label marking a category as a proposed, not yet approved classification."
+  },
+  "categoriesProposedNote": "An initial, proposed classification. It will be reviewed by the museum.",
+  "@categoriesProposedNote": {
+    "description": "Note explaining that categories are proposals."
+  },
+  "categoryRoyalSculpture": "Royal statues and heads",
+  "@categoryRoyalSculpture": {
+    "description": "Category label (key royal_sculpture). Arabic exactly as proposed in the data."
+  },
+  "categoryDeities": "Deities",
+  "@categoryDeities": {
+    "description": "Category label (key deities)."
+  },
+  "categoryPrivateIndividuals": "Private individuals (priests, scribes and officials)",
+  "@categoryPrivateIndividuals": {
+    "description": "Category label (key private_individuals)."
+  },
+  "categoryFunerary": "Funerary objects",
+  "@categoryFunerary": {
+    "description": "Category label (key funerary)."
+  },
+  "categoryStelae": "Stelae and inscriptions",
+  "@categoryStelae": {
+    "description": "Category label (key stelae)."
+  },
+  "periodOldKingdom": "Old Kingdom",
+  "@periodOldKingdom": {
+    "description": "Filter label for derived period old_kingdom."
+  },
+  "periodNewKingdom": "New Kingdom",
+  "@periodNewKingdom": {
+    "description": "Filter label for derived period new_kingdom."
+  },
+  "periodLatePeriod": "Late Period",
+  "@periodLatePeriod": {
+    "description": "Filter label for derived period late_period."
+  },
+  "periodPtolemaic": "Ptolemaic Period",
+  "@periodPtolemaic": {
+    "description": "Filter label for derived period ptolemaic."
+  },
+  "periodRoman": "Roman Period",
+  "@periodRoman": {
+    "description": "Filter label for derived period roman."
+  },
+  "artifactCount": "{count, plural, =0{No artifacts} =1{1 artifact} other{{count} artifacts}}",
+  "@artifactCount": {
+    "description": "Number of artifacts.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addToFavorites": "Add to favorites",
+  "@addToFavorites": {
+    "description": "Favorite button (not saved)."
+  },
+  "removeFromFavorites": "Remove from favorites",
+  "@removeFromFavorites": {
+    "description": "Favorite button (saved)."
+  },
+  "addedToFavorites": "Saved to favorites",
+  "@addedToFavorites": {
+    "description": "Confirmation after saving."
+  },
+  "removedFromFavorites": "Removed from favorites",
+  "@removedFromFavorites": {
+    "description": "Confirmation after removing."
+  },
+  "viewArtifact": "View artifact",
+  "@viewArtifact": {
+    "description": "Link to an artifact page."
+  },
+  "viewAll": "View all",
+  "@viewAll": {
+    "description": "Link to a full list."
+  },
+  "exploreCollection": "Explore the collection",
+  "@exploreCollection": {
+    "description": "Main call to action."
+  },
+  "collectionLoadErrorTitle": "The collection could not be loaded",
+  "@collectionLoadErrorTitle": {
+    "description": "Error state title."
+  },
+  "collectionLoadErrorBody": "Please try again. If the problem continues, reload the page.",
+  "@collectionLoadErrorBody": {
+    "description": "Error state body."
+  },
+  "collectionIntegrityError": "The collection data failed its integrity check, so it is not shown.",
+  "@collectionIntegrityError": {
+    "description": "Shown if the bundled seed hash does not match."
+  },
+  "footerNavigationTitle": "Explore",
+  "@footerNavigationTitle": {
+    "description": "Footer column title."
+  },
+  "footerAboutTitle": "The museum",
+  "@footerAboutTitle": {
+    "description": "Footer column title."
+  },
+  "footerSourceNote": "Artifact texts are shown as written in the museum catalogue.",
+  "@footerSourceNote": {
+    "description": "Footer note on content integrity."
+  },
+  "footerPreviewNote": "Local preview: the collection is read from the catalogue file (integrity-checked; preliminary data under review).",
+  "@footerPreviewNote": {
+    "description": "Footer note while Firebase is not configured."
+  },
+  "backToTop": "Back to top",
+  "@backToTop": {
+    "description": "Footer button."
+  },
+  "favoritesEyebrow": "Your personal vitrine",
+  "@favoritesEyebrow": {
+    "description": "Favorites page: eyebrow above the title."
+  },
+  "favoritesLead": "The artifacts you have saved, the most recently saved first.",
+  "@favoritesLead": {
+    "description": "Favorites page: lead paragraph under the title."
+  },
+  "favoritesCount": "{count, plural, =0{No saved artifacts} =1{1 saved artifact} other{{count} saved artifacts}}",
+  "@favoritesCount": {
+    "description": "Favorites page: number of saved artifacts shown.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "favoritesClearAll": "Clear all",
+  "@favoritesClearAll": {
+    "description": "Favorites page: button that removes every saved artifact (after confirmation)."
+  },
+  "favoritesClearTitle": "Clear all favorites?",
+  "@favoritesClearTitle": {
+    "description": "Favorites page: title of the clear-all confirmation dialog."
+  },
+  "favoritesClearMessage": "Every saved artifact will be removed from this browser. This cannot be undone.",
+  "@favoritesClearMessage": {
+    "description": "Favorites page: message of the clear-all confirmation dialog."
+  },
+  "favoritesCleared": "Favorites cleared",
+  "@favoritesCleared": {
+    "description": "Favorites page: confirmation after clearing all favorites."
+  },
+  "favoritesEmptyTitle": "Your vitrine is still empty",
+  "@favoritesEmptyTitle": {
+    "description": "Favorites page: empty state title."
+  },
+  "favoritesEmptyBody": "Tap the heart on any artifact to keep it here for your next visit.",
+  "@favoritesEmptyBody": {
+    "description": "Favorites page: empty state message."
+  },
+  "favoritesLocalNote": "Favorites are stored only in this browser on this device. They are not linked to an account and are not synced.",
+  "@favoritesLocalNote": {
+    "description": "Favorites page: note that favorites are local to the browser."
+  },
+  "favoritesUnavailableNote": "Some saved items are no longer part of the collection, so they are not shown.",
+  "@favoritesUnavailableNote": {
+    "description": "Favorites page: shown when stored IDs do not match any artifact."
+  },
+  "aboutEyebrow": "About the museum",
+  "@aboutEyebrow": {
+    "description": "About page: hero eyebrow."
+  },
+  "aboutHeroLead": "This website presents the artifacts of the Faculty of Arts catalogue file, exactly as they are written in it.",
+  "@aboutHeroLead": {
+    "description": "About page: hero lead. States only a verifiable fact about the website."
+  },
+  "aboutPlaceholderTag": "Placeholder",
+  "@aboutPlaceholderTag": {
+    "description": "About page: tag marking a block whose official text has not been supplied."
+  },
+  "aboutPlaceholderBody": "Text to be supplied by the Faculty of Arts.",
+  "@aboutPlaceholderBody": {
+    "description": "About page: body of a placeholder chapter (spec R11: the text comes from the owner)."
+  },
+  "aboutPlaceholderNote": "This section is waiting for the official text. Nothing has been written in its place.",
+  "@aboutPlaceholderNote": {
+    "description": "About page: explanation under a placeholder chapter."
+  },
+  "aboutQuotePlaceholder": "A quotation chosen by the Faculty of Arts will appear here.",
+  "@aboutQuotePlaceholder": {
+    "description": "About page: placeholder for the large pull quote (no quotation is invented)."
+  },
+  "aboutChaptersEyebrow": "The museum's story",
+  "@aboutChaptersEyebrow": {
+    "description": "About page: eyebrow of the chapters section."
+  },
+  "aboutChaptersTitle": "Four chapters awaiting their text",
+  "@aboutChaptersTitle": {
+    "description": "About page: title of the chapters section."
+  },
+  "aboutChaptersLead": "The Faculty of Arts will supply the official texts. Until then, every chapter is clearly marked as a placeholder.",
+  "@aboutChaptersLead": {
+    "description": "About page: lead of the chapters section."
+  },
+  "aboutChapterNumber": "Chapter {number}",
+  "@aboutChapterNumber": {
+    "description": "About page: chapter eyebrow.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "aboutChapterIntroduction": "Introduction",
+  "@aboutChapterIntroduction": {
+    "description": "About page: chapter title."
+  },
+  "aboutChapterMission": "Mission",
+  "@aboutChapterMission": {
+    "description": "About page: chapter title."
+  },
+  "aboutChapterEducation": "Educational importance",
+  "@aboutChapterEducation": {
+    "description": "About page: chapter title."
+  },
+  "aboutChapterFaculty": "Faculty and university",
+  "@aboutChapterFaculty": {
+    "description": "About page: chapter title."
+  },
+  "aboutFactsEyebrow": "This website in figures",
+  "@aboutFactsEyebrow": {
+    "description": "About page: eyebrow of the computed facts section."
+  },
+  "aboutFactsTitle": "What the catalogue contains",
+  "@aboutFactsTitle": {
+    "description": "About page: title of the computed facts section."
+  },
+  "aboutFactsLead": "Counted from the catalogue file loaded on this page.",
+  "@aboutFactsLead": {
+    "description": "About page: lead of the computed facts section."
+  },
+  "aboutStatArtifacts": "Artifacts",
+  "@aboutStatArtifacts": {
+    "description": "About page: label of the artifact count."
+  },
+  "aboutStatMuseums": "Museums",
+  "@aboutStatMuseums": {
+    "description": "About page: label of the museum count."
+  },
+  "aboutStatCities": "Cities",
+  "@aboutStatCities": {
+    "description": "About page: label of the city count."
+  },
+  "aboutStatCategories": "Proposed categories",
+  "@aboutStatCategories": {
+    "description": "About page: label of the category count."
+  },
+  "aboutPrinciplesEyebrow": "How the content is presented",
+  "@aboutPrinciplesEyebrow": {
+    "description": "About page: eyebrow of the content principles section."
+  },
+  "aboutPrinciplesTitle": "Faithful to the source",
+  "@aboutPrinciplesTitle": {
+    "description": "About page: title of the content principles section."
+  },
+  "aboutFactVerbatimTitle": "Shown exactly as written",
+  "@aboutFactVerbatimTitle": {
+    "description": "About page: principle title."
+  },
+  "aboutFactVerbatimBody": "Every artifact text is shown verbatim from the Faculty of Arts catalogue file, without editing, correction or summarising.",
+  "@aboutFactVerbatimBody": {
+    "description": "About page: principle body."
+  },
+  "aboutFactCategoriesTitle": "Proposed categories",
+  "@aboutFactCategoriesTitle": {
+    "description": "About page: principle title."
+  },
+  "aboutFactCategoriesBody": "The categories used for browsing are an initial proposal to help visitors find their way. They are subject to review.",
+  "@aboutFactCategoriesBody": {
+    "description": "About page: principle body."
+  },
+  "aboutFactMediaTitle": "Photographs and audio",
+  "@aboutFactMediaTitle": {
+    "description": "About page: principle title."
+  },
+  "aboutFactMediaBody": "Photographs and Arabic and English audio guides will be added gradually. Until then, each artifact shows a clearly marked placeholder instead.",
+  "@aboutFactMediaBody": {
+    "description": "About page: principle body."
+  },
+  "aboutFactEnglishTitle": "English text",
+  "@aboutFactEnglishTitle": {
+    "description": "About page: principle title."
+  },
+  "aboutFactEnglishBody": "English text appears only when a reviewed translation exists. Nothing is machine-translated; until then the Arabic original is shown.",
+  "@aboutFactEnglishBody": {
+    "description": "About page: principle body."
+  },
+  "aboutHowEyebrow": "Visiting guide",
+  "@aboutHowEyebrow": {
+    "description": "About page: eyebrow of the how-to section."
+  },
+  "aboutHowTitle": "How to use this museum",
+  "@aboutHowTitle": {
+    "description": "About page: title of the how-to section."
+  },
+  "aboutHowBrowseTitle": "Browse the collection",
+  "@aboutHowBrowseTitle": {
+    "description": "About page: how-to step title."
+  },
+  "aboutHowBrowseBody": "See every artifact in catalogue order, or browse by proposed category.",
+  "@aboutHowBrowseBody": {
+    "description": "About page: how-to step body."
+  },
+  "aboutHowSearchTitle": "Search",
+  "@aboutHowSearchTitle": {
+    "description": "About page: how-to step title."
+  },
+  "aboutHowSearchBody": "Search the Arabic catalogue texts and narrow the results with filters.",
+  "@aboutHowSearchBody": {
+    "description": "About page: how-to step body."
+  },
+  "aboutHowFavoritesTitle": "Save favorites",
+  "@aboutHowFavoritesTitle": {
+    "description": "About page: how-to step title."
+  },
+  "aboutHowFavoritesBody": "Tap the heart to keep artifacts in this browser for a later visit.",
+  "@aboutHowFavoritesBody": {
+    "description": "About page: how-to step body."
+  },
+  "aboutHowLinksTitle": "Permanent links and QR codes",
+  "@aboutHowLinksTitle": {
+    "description": "About page: how-to step title."
+  },
+  "aboutHowLinksBody": "Every artifact has a permanent ID, such as {example}, and its own address that a QR code can open directly.",
+  "@aboutHowLinksBody": {
+    "description": "About page: how-to step body. The example ID is taken from the collection.",
+    "placeholders": {
+      "example": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutBrowseCategories": "Browse by category",
+  "@aboutBrowseCategories": {
+    "description": "About page: link to the categories page."
+  },
+  "aboutOpenSearch": "Open search",
+  "@aboutOpenSearch": {
+    "description": "About page: link to the search page."
+  },
+  "aboutOpenFavorites": "Open favorites",
+  "@aboutOpenFavorites": {
+    "description": "About page: link to the favorites page."
+  },
+  "aboutClosingTitle": "Begin your visit",
+  "@aboutClosingTitle": {
+    "description": "About page: title of the closing call to action."
+  },
+  "settingsEyebrow": "Preferences",
+  "@settingsEyebrow": {
+    "description": "Settings page: eyebrow above the title."
+  },
+  "settingsLead": "Choose how the museum looks and reads in this browser. Changes are saved on this device.",
+  "@settingsLead": {
+    "description": "Settings page: lead paragraph."
+  },
+  "settingsDisplaySection": "Language and appearance",
+  "@settingsDisplaySection": {
+    "description": "Settings page: section title."
+  },
+  "settingsLanguageHint": "Artifact texts stay in their original Arabic in both languages.",
+  "@settingsLanguageHint": {
+    "description": "Settings page: hint under the language selector."
+  },
+  "settingsThemeHint": "System follows the light or dark setting of your device.",
+  "@settingsThemeHint": {
+    "description": "Settings page: hint under the theme selector."
+  },
+  "settingsComfortSection": "Comfort and accessibility",
+  "@settingsComfortSection": {
+    "description": "Settings page: section title."
+  },
+  "settingsAccountSection": "Account",
+  "@settingsAccountSection": {
+    "description": "Settings page: section title."
+  },
+  "settingsAccountTitle": "Sign-in is not available yet",
+  "@settingsAccountTitle": {
+    "description": "Settings page: honest note that sign-in does not exist yet."
+  },
+  "settingsAccountBody": "Sign-in arrives in a later phase. You do not need an account to visit the museum; your preferences and favorites are kept in this browser.",
+  "@settingsAccountBody": {
+    "description": "Settings page: account note body."
+  },
+  "settingsAppInfoSection": "Application information",
+  "@settingsAppInfoSection": {
+    "description": "Settings page: section title."
+  },
+  "settingsAppNameLabel": "Application",
+  "@settingsAppNameLabel": {
+    "description": "Settings page: application name row label."
+  },
+  "settingsVersionLabel": "Version",
+  "@settingsVersionLabel": {
+    "description": "Settings page: version row label."
+  },
+  "settingsModeLabel": "Mode",
+  "@settingsModeLabel": {
+    "description": "Settings page: runtime mode row label."
+  },
+  "settingsModeValue": "Local preview — Firebase is not configured",
+  "@settingsModeValue": {
+    "description": "Settings page: runtime mode value."
+  },
+  "settingsDataSourceLabel": "Data source",
+  "@settingsDataSourceLabel": {
+    "description": "Settings page: data source row label."
+  },
+  "settingsDataSourceValue": "Catalogue file (integrity-checked; preliminary, under review)",
+  "@settingsDataSourceValue": {
+    "description": "Settings page: data source value."
+  },
+  "settingsCatalogueLabel": "Catalogue",
+  "@settingsCatalogueLabel": {
+    "description": "Settings page: row with the number of artifacts loaded."
+  },
+  "settingsCreditRole": "برمجة و تطوير",
+  "@settingsCreditRole": {
+    "description": "Settings page only: developer credit, first line. Fixed Arabic in both languages; must not be translated or altered."
+  },
+  "settingsCreditName": "م. محمد النعيري",
+  "@settingsCreditName": {
+    "description": "Settings page only: developer credit, second line. Fixed Arabic in both languages; must not be translated or altered."
+  },
+  "homeHeroEyebrow": "The exhibition hall",
+  "@homeHeroEyebrow": {
+    "description": "Home hero: small gold label above the site name."
+  },
+  "homeHeroLead": "A digital collection of the artifacts in the faculty's catalogue, with every text shown exactly as written.",
+  "@homeHeroLead": {
+    "description": "Home hero: one-sentence introduction of the website. Describes the software only; no historical claims."
+  },
+  "homeSearchArtifacts": "Search the artifacts",
+  "@homeSearchArtifacts": {
+    "description": "Home hero: secondary call to action that opens the search page."
+  },
+  "homeHeroArtLabel": "Photograph of the Faculty of Arts building",
+  "@homeHeroArtLabel": {
+    "description": "Screen-reader label of the home hero's photograph of the faculty's own building."
+  },
+  "homeStatsTitle": "The collection in numbers",
+  "@homeStatsTitle": {
+    "description": "Home statistics band: accessible title."
+  },
+  "homeStatArtifacts": "{count, plural, =1{artifact} other{artifacts}}",
+  "@homeStatArtifacts": {
+    "description": "Home statistics: label shown under the number of artifacts (the number itself is shown separately, larger).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeStatMuseums": "{count, plural, =1{holding museum} other{holding museums}}",
+  "@homeStatMuseums": {
+    "description": "Home statistics: label under the number of museums that hold the artifacts (number shown separately).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeStatCities": "{count, plural, =1{city} other{cities}}",
+  "@homeStatCities": {
+    "description": "Home statistics: label under the number of current cities (number shown separately).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeStatCategories": "{count, plural, =1{proposed category} other{proposed categories}}",
+  "@homeStatCategories": {
+    "description": "Home statistics: label under the number of proposed (not yet approved) categories.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeStatsNote": "Counted from the catalogue data shown on this website.",
+  "@homeStatsNote": {
+    "description": "Home statistics: note that the numbers are computed from the data."
+  },
+  "homeFeaturedEyebrow": "From the catalogue",
+  "@homeFeaturedEyebrow": {
+    "description": "Home featured section eyebrow."
+  },
+  "homeFeaturedTitle": "Selected from the collection",
+  "@homeFeaturedTitle": {
+    "description": "Home featured section title. Neutral wording (not 'masterpieces')."
+  },
+  "homeFeaturedLead": "An initial editorial selection, until the museum chooses its own.",
+  "@homeFeaturedLead": {
+    "description": "Home featured section: explains the selection is provisional."
+  },
+  "homeCategoriesEyebrow": "Browse by theme",
+  "@homeCategoriesEyebrow": {
+    "description": "Home categories section eyebrow."
+  },
+  "homeCategoriesTitle": "Proposed categories",
+  "@homeCategoriesTitle": {
+    "description": "Home categories section title."
+  },
+  "homeCategoryOpenHint": "Open in the collection",
+  "@homeCategoryOpenHint": {
+    "description": "Home category tile: accessible hint / small action label."
+  },
+  "homeStoryEyebrow": "How the museum is presented",
+  "@homeStoryEyebrow": {
+    "description": "Home editorial section eyebrow."
+  },
+  "homeStoryTitle": "From catalogue pages to a digital gallery",
+  "@homeStoryTitle": {
+    "description": "Home editorial section title."
+  },
+  "homeStoryLead": "This website presents the catalogue as it was written, and adds only what helps you find each artifact and return to it.",
+  "@homeStoryLead": {
+    "description": "Home editorial section lead. Describes the software only."
+  },
+  "homeStoryVerbatimTitle": "Texts as written",
+  "@homeStoryVerbatimTitle": {
+    "description": "Home editorial point 1 title."
+  },
+  "homeStoryVerbatimBody": "Every name, date and description appears exactly as in the Arabic catalogue, without editing.",
+  "@homeStoryVerbatimBody": {
+    "description": "Home editorial point 1 body."
+  },
+  "homeStoryIdsTitle": "A permanent address for each artifact",
+  "@homeStoryIdsTitle": {
+    "description": "Home editorial point 2 title."
+  },
+  "homeStoryIdsBody": "Each artifact has a permanent ID, such as {id}, and its own page, ready to be linked from a QR code.",
+  "@homeStoryIdsBody": {
+    "description": "Home editorial point 2 body. {id} is a real permanent artifact ID from the data.",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "homeStoryCategoriesTitle": "An initial classification",
+  "@homeStoryCategoriesTitle": {
+    "description": "Home editorial point 3 title."
+  },
+  "homeStoryCategoriesBody": "Artifacts are grouped into proposed categories to make browsing easier, pending the museum's review.",
+  "@homeStoryCategoriesBody": {
+    "description": "Home editorial point 3 body."
+  },
+  "homeStoryLanguagesTitle": "An Arabic and English interface",
+  "@homeStoryLanguagesTitle": {
+    "description": "Home editorial point 4 title."
+  },
+  "homeStoryLanguagesBody": "The interface is available in both languages. Artifact texts stay in their original Arabic until a reviewed translation is supplied; nothing is machine-translated.",
+  "@homeStoryLanguagesBody": {
+    "description": "Home editorial point 4 body."
+  },
+  "homeStoryMediaTitle": "Photographs and audio, gradually",
+  "@homeStoryMediaTitle": {
+    "description": "Home editorial point 5 title."
+  },
+  "homeStoryMediaBody": "Photographs and audio guides will be added as the museum supplies them. Until then, each artifact shows a clearly marked placeholder.",
+  "@homeStoryMediaBody": {
+    "description": "Home editorial point 5 body."
+  },
+  "homeIntroPlaceholderTag": "Placeholder",
+  "@homeIntroPlaceholderTag": {
+    "description": "Tag marking the box as a placeholder, not real content."
+  },
+  "homeIntroPlaceholderTitle": "The museum's introduction",
+  "@homeIntroPlaceholderTitle": {
+    "description": "Title of the placeholder box for the faculty's own introduction."
+  },
+  "homeIntroPlaceholderBody": "The museum's own introduction will appear here once supplied by the faculty.",
+  "@homeIntroPlaceholderBody": {
+    "description": "Body of the placeholder box. Nothing is invented in its place."
+  },
+  "homeMuseumsEyebrow": "Where the artifacts are held",
+  "@homeMuseumsEyebrow": {
+    "description": "Home museums strip eyebrow."
+  },
+  "homeMuseumsTitle": "Browse by museum",
+  "@homeMuseumsTitle": {
+    "description": "Home museums strip title."
+  },
+  "homeMuseumsLead": "The holding museums as named in the Arabic catalogue, with the number of artifacts in each.",
+  "@homeMuseumsLead": {
+    "description": "Home museums strip lead. Museum names stay in the original Arabic."
+  },
+  "homeClosingEyebrow": "The full collection",
+  "@homeClosingEyebrow": {
+    "description": "Home closing band eyebrow."
+  },
+  "homeClosingTitle": "Begin your visit",
+  "@homeClosingTitle": {
+    "description": "Home closing band title."
+  },
+  "homeClosingBody": "Browse every artifact in the catalogue, filter by category, museum or period, and save the ones you want to return to.",
+  "@homeClosingBody": {
+    "description": "Home closing band body. Describes existing website features only."
+  },
+  "artifactBack": "Back",
+  "@artifactBack": {
+    "description": "Artifact page: back button tooltip."
+  },
+  "artifactBreadcrumbLabel": "You are here",
+  "@artifactBreadcrumbLabel": {
+    "description": "Artifact page: accessible label of the breadcrumb trail."
+  },
+  "artifactTabPhotos": "Photographs",
+  "@artifactTabPhotos": {
+    "description": "Artifact page: stage tab showing photographs."
+  },
+  "artifactStageTabsLabel": "Artifact media",
+  "@artifactStageTabsLabel": {
+    "description": "Artifact page: accessible label of the stage tabs."
+  },
+  "artifactPhotoSemantics": "Photograph {index} of {count}: {name}",
+  "@artifactPhotoSemantics": {
+    "description": "Artifact page: accessible label of a photograph.",
+    "placeholders": {
+      "index": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "artifactPhotoShow": "Show photograph {index}",
+  "@artifactPhotoShow": {
+    "description": "Artifact page: tooltip of a photograph thumbnail.",
+    "placeholders": {
+      "index": {
+        "type": "String"
+      }
+    }
+  },
+  "artifactPhotoError": "This photograph could not be loaded",
+  "@artifactPhotoError": {
+    "description": "Artifact page: shown when a photograph fails to load."
+  },
+  "artifactShare": "Share link",
+  "@artifactShare": {
+    "description": "Artifact page: share button."
+  },
+  "artifactLinkCopied": "Link copied",
+  "@artifactLinkCopied": {
+    "description": "Artifact page: snack bar after copying the permanent link."
+  },
+  "artifactLinkShared": "Link shared",
+  "@artifactLinkShared": {
+    "description": "Artifact page: snack bar after sharing the permanent link."
+  },
+  "artifactShareFailed": "The link could not be shared",
+  "@artifactShareFailed": {
+    "description": "Artifact page: snack bar when sharing and copying failed."
+  },
+  "artifactDetailsTitle": "Catalogue details",
+  "@artifactDetailsTitle": {
+    "description": "Artifact page: heading of the information table."
+  },
+  "artifactCatalogueReference": "Catalogue reference",
+  "@artifactCatalogueReference": {
+    "description": "Artifact page: heading of the catalogue reference note."
+  },
+  "artifactCatalogueReferenceBody": "Permanent ID {id} · page {page} of the source catalogue",
+  "@artifactCatalogueReferenceBody": {
+    "description": "Artifact page: catalogue reference (permanent ID and PDF page).",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "page": {
+        "type": "String"
+      }
+    }
+  },
+  "artifactAudioTitle": "Audio guide",
+  "@artifactAudioTitle": {
+    "description": "Artifact page: audio guide heading."
+  },
+  "artifactAudioLead": "Recordings in Arabic and English, each playable whatever the interface language.",
+  "@artifactAudioLead": {
+    "description": "Artifact page: audio guide lead, shown only when at least one recording exists."
+  },
+  "artifactAudioArabic": "Arabic",
+  "@artifactAudioArabic": {
+    "description": "Artifact page: Arabic audio row label."
+  },
+  "artifactAudioEnglish": "English",
+  "@artifactAudioEnglish": {
+    "description": "Artifact page: English audio row label."
+  },
+  "artifactAudioArabicRecording": "Arabic recording",
+  "@artifactAudioArabicRecording": {
+    "description": "Artifact page: name of the Arabic recording (used in player labels)."
+  },
+  "artifactAudioEnglishRecording": "English recording",
+  "@artifactAudioEnglishRecording": {
+    "description": "Artifact page: name of the English recording (used in player labels)."
+  },
+  "artifactAudioUnavailable": "Recording not yet available",
+  "@artifactAudioUnavailable": {
+    "description": "Artifact page: audio row when no recording exists."
+  },
+  "artifactAudioPlay": "Play {title}",
+  "@artifactAudioPlay": {
+    "description": "Audio player: play button label.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "artifactAudioPause": "Pause {title}",
+  "@artifactAudioPause": {
+    "description": "Audio player: pause button label.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "artifactAudioSeek": "Position in {title}",
+  "@artifactAudioSeek": {
+    "description": "Audio player: seek slider label.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "artifactAudioTime": "{elapsed} of {total}",
+  "@artifactAudioTime": {
+    "description": "Audio player: elapsed and total time for assistive technology.",
+    "placeholders": {
+      "elapsed": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "artifactAudioLoading": "Loading recording",
+  "@artifactAudioLoading": {
+    "description": "Audio player: loading label."
+  },
+  "artifactAudioError": "The recording could not be played",
+  "@artifactAudioError": {
+    "description": "Audio player: error message."
+  },
+  "artifactRelatedTitle": "Related artifacts",
+  "@artifactRelatedTitle": {
+    "description": "Artifact page: related artifacts heading."
+  },
+  "artifactRelatedLead": "Chosen for a shared proposed category, museum or period.",
+  "@artifactRelatedLead": {
+    "description": "Artifact page: how related artifacts are chosen."
+  },
+  "artifactPrevious": "Previous artifact",
+  "@artifactPrevious": {
+    "description": "Artifact page: previous artifact in catalogue order."
+  },
+  "artifactNext": "Next artifact",
+  "@artifactNext": {
+    "description": "Artifact page: next artifact in catalogue order."
+  },
+  "artifactCataloguePosition": "Artifact {index} of {count} in catalogue order",
+  "@artifactCataloguePosition": {
+    "description": "Artifact page: position of the artifact in the catalogue.",
+    "placeholders": {
+      "index": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "artifactNotFoundTitle": "Artifact not found",
+  "@artifactNotFoundTitle": {
+    "description": "Artifact page: unknown artifact ID."
+  },
+  "artifactNotFoundBody": "No artifact in the collection has the number {id}.",
+  "@artifactNotFoundBody": {
+    "description": "Artifact page: unknown artifact ID explanation.",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "artifactBrowseCollection": "Browse the collection",
+  "@artifactBrowseCollection": {
+    "description": "Artifact page: link back to the collection."
+  },
+  "collectionEyebrow": "The collection",
+  "@collectionEyebrow": {
+    "description": "Collection page: eyebrow above the title."
+  },
+  "collectionTitle": "Artifacts of the collection",
+  "@collectionTitle": {
+    "description": "Collection page: main title."
+  },
+  "collectionLead": "Every object as recorded in the museum catalogue. Search, filter and sort; the address of the page follows your view, so it can be bookmarked or shared.",
+  "@collectionLead": {
+    "description": "Collection page: lead paragraph under the title."
+  },
+  "collectionOutOfTotal": "out of {total}",
+  "@collectionOutOfTotal": {
+    "description": "Collection page: shown after the result count when filters are active (e.g. '8 artifacts out of 21').",
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "collectionSearchHint": "Search by name, museum or museum number",
+  "@collectionSearchHint": {
+    "description": "Collection page: search field placeholder."
+  },
+  "collectionFilterCategory": "Category (proposed)",
+  "@collectionFilterCategory": {
+    "description": "Collection filters: category filter label. Categories are proposals, not approved classifications."
+  },
+  "collectionFilterMuseum": "Museum",
+  "@collectionFilterMuseum": {
+    "description": "Collection filters: museum filter label."
+  },
+  "collectionFilterCity": "City",
+  "@collectionFilterCity": {
+    "description": "Collection filters: city filter label."
+  },
+  "collectionFilterPeriod": "Period",
+  "@collectionFilterPeriod": {
+    "description": "Collection filters: period filter label."
+  },
+  "collectionFilterSort": "Sort",
+  "@collectionFilterSort": {
+    "description": "Collection filters: sort order label."
+  },
+  "collectionFilterAll": "All",
+  "@collectionFilterAll": {
+    "description": "Collection filters: the option that removes a filter."
+  },
+  "collectionSortCatalogue": "Catalogue order",
+  "@collectionSortCatalogue": {
+    "description": "Sort option: the order of the museum catalogue."
+  },
+  "collectionSortName": "Name",
+  "@collectionSortName": {
+    "description": "Sort option: by Arabic name."
+  },
+  "collectionSortOldest": "Oldest first",
+  "@collectionSortOldest": {
+    "description": "Sort option: oldest first."
+  },
+  "collectionSortNewest": "Newest first",
+  "@collectionSortNewest": {
+    "description": "Sort option: newest first."
+  },
+  "collectionUndatedLast": "Artifacts without a date that can be ordered are listed last.",
+  "@collectionUndatedLast": {
+    "description": "Collection page: note shown when sorting by date and some results have no usable date."
+  },
+  "collectionLayoutLabel": "Layout",
+  "@collectionLayoutLabel": {
+    "description": "Collection page: group label of the grid/list toggle."
+  },
+  "collectionLayoutGrid": "Grid view",
+  "@collectionLayoutGrid": {
+    "description": "Collection page: grid layout button."
+  },
+  "collectionLayoutList": "List view",
+  "@collectionLayoutList": {
+    "description": "Collection page: list layout button."
+  },
+  "collectionFiltersButton": "{count, plural, =0{Filter and sort} other{Filter and sort ({count})}}",
+  "@collectionFiltersButton": {
+    "description": "Collection page (mobile): button that opens the filter sheet; count = number of active filters.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "collectionFiltersSheetTitle": "Filter and sort",
+  "@collectionFiltersSheetTitle": {
+    "description": "Title of the filter sheet."
+  },
+  "collectionShowResults": "{count, plural, =0{No results} =1{Show 1 result} other{Show {count} results}}",
+  "@collectionShowResults": {
+    "description": "Filter sheet: button that applies the filters.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "collectionResetFilters": "Reset",
+  "@collectionResetFilters": {
+    "description": "Filter sheet: clears the filters chosen in the sheet."
+  },
+  "collectionActiveFilters": "Active filters",
+  "@collectionActiveFilters": {
+    "description": "Collection page: label of the row of active filter chips."
+  },
+  "collectionSearchChip": "Search: {text}",
+  "@collectionSearchChip": {
+    "description": "Active filter chip for the search text.",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "collectionRemoveFilter": "Remove filter: {label}",
+  "@collectionRemoveFilter": {
+    "description": "Tooltip of the remove button of an active filter chip.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "collectionClearAll": "Clear all",
+  "@collectionClearAll": {
+    "description": "Removes every active filter and the search text."
+  },
+  "collectionEmptyTitle": "No artifacts match this view",
+  "@collectionEmptyTitle": {
+    "description": "Collection page: empty state title."
+  },
+  "collectionEmptyBody": "Try other words or remove some filters.",
+  "@collectionEmptyBody": {
+    "description": "Collection page: empty state message."
+  },
+  "collectionClearFilters": "Clear filters",
+  "@collectionClearFilters": {
+    "description": "Collection page: empty state button."
+  },
+  "collectionCategoriesLabel": "Browse by proposed category",
+  "@collectionCategoriesLabel": {
+    "description": "Collection page: label of the category chips row."
+  },
+  "collectionOptionWithCount": "{label}, {count}",
+  "@collectionOptionWithCount": {
+    "description": "Screen-reader label of a filter option and its number of artifacts.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "collectionResultsHeading": "Results",
+  "@collectionResultsHeading": {
+    "description": "Collection page: screen-reader heading of the result list."
+  },
+  "categoriesEyebrow": "Categories",
+  "@categoriesEyebrow": {
+    "description": "Categories page: eyebrow."
+  },
+  "categoriesTitle": "Browse by category",
+  "@categoriesTitle": {
+    "description": "Categories page: main title."
+  },
+  "categoriesSummary": "{count, plural, =0{No proposed categories} =1{1 proposed category} other{{count} proposed categories}}",
+  "@categoriesSummary": {
+    "description": "Categories page: number of categories.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoriesViewArtifacts": "View the artifacts",
+  "@categoriesViewArtifacts": {
+    "description": "Categories page: link at the bottom of a category panel."
+  },
+  "categoriesPanelSemantics": "{name}, {count}. Opens the collection filtered by this category.",
+  "@categoriesPanelSemantics": {
+    "description": "Screen-reader label of a category panel.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "categoriesSamplesLabel": "In this category",
+  "@categoriesSamplesLabel": {
+    "description": "Categories page: label above the sample artifact names of a panel."
+  },
+  "categoriesArabicName": "Proposed Arabic name",
+  "@categoriesArabicName": {
+    "description": "Categories page (English interface): label of the category's proposed Arabic name."
+  },
+  "categoriesEmptyTitle": "No categories yet",
+  "@categoriesEmptyTitle": {
+    "description": "Categories page: empty state."
+  },
+  "searchEyebrow": "Search",
+  "@searchEyebrow": {
+    "description": "Search page: eyebrow."
+  },
+  "searchTitle": "Search the collection",
+  "@searchTitle": {
+    "description": "Search page: main title."
+  },
+  "searchFieldHint": "Name, museum, museum number, city or period",
+  "@searchFieldHint": {
+    "description": "Search page: placeholder of the large search field."
+  },
+  "searchFieldsLabel": "Searched fields",
+  "@searchFieldsLabel": {
+    "description": "Search page: label of the list of searched fields."
+  },
+  "searchAlsoFields": "Dates, materials and techniques, places of manufacture or discovery and permanent IDs are searched too. Diacritics and the different forms of hamza are ignored.",
+  "@searchAlsoFields": {
+    "description": "Search page: explains the other searched fields and the Arabic-insensitive matching."
+  },
+  "searchPrompt": "Start typing to search the collection, or choose a suggestion.",
+  "@searchPrompt": {
+    "description": "Search page: shown while the search field is empty."
+  },
+  "searchSuggestionsTitle": "Suggestions from the collection",
+  "@searchSuggestionsTitle": {
+    "description": "Search page: title of the suggestion chips."
+  },
+  "searchSuggestMuseums": "Museums",
+  "@searchSuggestMuseums": {
+    "description": "Search page: suggestion group."
+  },
+  "searchSuggestPeriods": "Periods",
+  "@searchSuggestPeriods": {
+    "description": "Search page: suggestion group."
+  },
+  "searchSuggestNames": "Artifacts",
+  "@searchSuggestNames": {
+    "description": "Search page: suggestion group of artifact names."
+  },
+  "searchSuggestionSemantics": "Search for {text}, {count}",
+  "@searchSuggestionSemantics": {
+    "description": "Screen-reader label of a suggestion chip.",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "searchNameMatches": "Matches in the name",
+  "@searchNameMatches": {
+    "description": "Search page: group of results whose name matches."
+  },
+  "searchOtherMatches": "Matches in other fields",
+  "@searchOtherMatches": {
+    "description": "Search page: group of results matching other fields."
+  },
+  "searchMatchedIn": "Found in: {field}",
+  "@searchMatchedIn": {
+    "description": "Search page: which field of a result matched the search.",
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "searchPermanentId": "Permanent ID",
+  "@searchPermanentId": {
+    "description": "Search page: the permanent artifact ID (ART-0001) as a matched field."
+  },
+  "searchNoResultsTitle": "No results for this search",
+  "@searchNoResultsTitle": {
+    "description": "Search page: no-results title."
+  },
+  "searchNoResultsBody": "Check the spelling or try fewer words.",
+  "@searchNoResultsBody": {
+    "description": "Search page: no-results message."
+  },
+  "searchOpenInCollection": "Open in the collection",
+  "@searchOpenInCollection": {
+    "description": "Search page: opens the collection page with the same search."
+  },
+  "artifactQrTitle": "Permanent link and QR code",
+  "@artifactQrTitle": {
+    "description": "Artifact page: heading of the QR code panel."
+  },
+  "artifactQrBody": "Scan the code to open this artifact's page. It encodes the permanent address, which stays the same when the content is updated.",
+  "@artifactQrBody": {
+    "description": "Artifact page: explanation of the QR code."
+  },
+  "artifactQrPreviewNote": "Preview: the code uses this site's current address. The final codes for museum labels are generated after the site is published on its own domain.",
+  "@artifactQrPreviewNote": {
+    "description": "Artifact page: honest note that the QR code uses the current (preview) origin."
+  },
+  "artifactQrSemantics": "QR code for {url}",
+  "@artifactQrSemantics": {
+    "description": "Artifact page: screen-reader label of the QR code.",
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "artifactAudioLeadPending": "No recordings for this artifact yet. Arabic and English audio guides will be added here as they are supplied.",
+  "@artifactAudioLeadPending": {
+    "description": "Artifact page: audio guide lead when the artifact has no recording in either language."
+  },
+  "pageCompare": "Compare",
+  "@pageCompare": {
+    "description": "Page name of the artifact comparison page."
+  },
+  "pageGallery": "Gallery",
+  "@pageGallery": {
+    "description": "Page name of the fullscreen image gallery of an artifact."
+  },
+  "pageReading": "Reading mode",
+  "@pageReading": {
+    "description": "Page name of the reading mode of an artifact."
+  },
+  "pageAppearance": "Appearance",
+  "@pageAppearance": {
+    "description": "Page name of the appearance customisation page."
+  },
+  "compareAdd": "Add to comparison",
+  "@compareAdd": {
+    "description": "Button/tooltip that adds an artifact to the comparison selection."
+  },
+  "compareRemove": "Remove from comparison",
+  "@compareRemove": {
+    "description": "Button/tooltip that removes an artifact from the comparison selection."
+  },
+  "compareAdded": "Added to comparison",
+  "@compareAdded": {
+    "description": "Confirmation after an artifact is added to the comparison."
+  },
+  "compareRemoved": "Removed from comparison",
+  "@compareRemoved": {
+    "description": "Confirmation after an artifact is removed from the comparison."
+  },
+  "compareFull": "You can compare up to {max} artifacts. Remove one to add another.",
+  "@compareFull": {
+    "description": "Shown when the comparison is full.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "compareTrayCount": "{count, plural, =1{1 artifact to compare} other{{count} artifacts to compare}}",
+  "@compareTrayCount": {
+    "description": "Floating comparison tray: number of selected artifacts.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "compareTrayOpen": "Compare",
+  "@compareTrayOpen": {
+    "description": "Floating comparison tray: button that opens the comparison page."
+  },
+  "compareTrayClear": "Clear comparison",
+  "@compareTrayClear": {
+    "description": "Clears every artifact from the comparison selection."
+  },
+  "compareTitle": "Compare artifacts",
+  "@compareTitle": {
+    "description": "Comparison page: title."
+  },
+  "compareLead": "Side by side, exactly as recorded in the catalogue. Fields that were not recorded say so.",
+  "@compareLead": {
+    "description": "Comparison page: lead paragraph."
+  },
+  "compareEmptyTitle": "Nothing to compare yet",
+  "@compareEmptyTitle": {
+    "description": "Comparison page: empty state title."
+  },
+  "compareEmptyBody": "Choose “Add to comparison” on up to four artifacts to see them side by side.",
+  "@compareEmptyBody": {
+    "description": "Comparison page: empty state message."
+  },
+  "compareBrowse": "Browse the collection",
+  "@compareBrowse": {
+    "description": "Comparison page: empty state action."
+  },
+  "compareMissing": "{count, plural, =1{One selected artifact is not in the collection and is not shown.} other{{count} selected artifacts are not in the collection and are not shown.}}",
+  "@compareMissing": {
+    "description": "Comparison page: some IDs in the address are unknown.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "compareCategory": "Category",
+  "@compareCategory": {
+    "description": "Comparison page: row label for the proposed category."
+  },
+  "compareOpenArtifact": "Open artifact",
+  "@compareOpenArtifact": {
+    "description": "Comparison page: link to an artifact's page."
+  },
+  "galleryClose": "Close gallery",
+  "@galleryClose": {
+    "description": "Fullscreen gallery: close button."
+  },
+  "galleryPrevious": "Previous image",
+  "@galleryPrevious": {
+    "description": "Fullscreen gallery: previous image button."
+  },
+  "galleryNext": "Next image",
+  "@galleryNext": {
+    "description": "Fullscreen gallery: next image button."
+  },
+  "galleryCounter": "Image {current} of {total}",
+  "@galleryCounter": {
+    "description": "Fullscreen gallery: position of the current image.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "galleryNoImagesTitle": "No photographs yet",
+  "@galleryNoImagesTitle": {
+    "description": "Fullscreen gallery: no photographs have been supplied."
+  },
+  "galleryNoImagesBody": "Photographs of this artifact are being prepared. No other picture is shown in their place.",
+  "@galleryNoImagesBody": {
+    "description": "Fullscreen gallery: explanation when no photographs exist."
+  },
+  "readingClose": "Close reading mode",
+  "@readingClose": {
+    "description": "Reading mode: close button."
+  },
+  "readingTextSmaller": "Smaller text",
+  "@readingTextSmaller": {
+    "description": "Reading mode: decrease the text size."
+  },
+  "readingTextLarger": "Larger text",
+  "@readingTextLarger": {
+    "description": "Reading mode: increase the text size."
+  },
+  "readingLineSpacingLabel": "Line spacing",
+  "@readingLineSpacingLabel": {
+    "description": "Reading mode: line spacing control label."
+  },
+  "readingLineSpacingCompact": "Compact",
+  "@readingLineSpacingCompact": {
+    "description": "Reading mode: compact line spacing."
+  },
+  "readingLineSpacingComfortable": "Comfortable",
+  "@readingLineSpacingComfortable": {
+    "description": "Reading mode: comfortable line spacing."
+  },
+  "readingLineSpacingAiry": "Airy",
+  "@readingLineSpacingAiry": {
+    "description": "Reading mode: airy line spacing."
+  },
+  "readingNoDescription": "The catalogue records no description for this artifact.",
+  "@readingNoDescription": {
+    "description": "Reading mode: the artifact has no description."
+  },
+  "appearanceTitle": "Appearance",
+  "@appearanceTitle": {
+    "description": "Appearance page: title."
+  },
+  "appearanceLead": "Choose how the museum looks. Changes apply at once and are kept in this browser.",
+  "@appearanceLead": {
+    "description": "Appearance page: lead paragraph."
+  },
+  "appearanceStyleLabel": "Appearance style",
+  "@appearanceStyleLabel": {
+    "description": "Label of the appearance style control."
+  },
+  "appearanceStyleNaturalCalm": "Natural Calm",
+  "@appearanceStyleNaturalCalm": {
+    "description": "Appearance style name."
+  },
+  "appearanceStyleNaturalCalmHint": "Warm ivory, cream and muted sage. Recommended.",
+  "@appearanceStyleNaturalCalmHint": {
+    "description": "Appearance style description."
+  },
+  "appearanceStyleSoftMinimal": "Soft Minimal",
+  "@appearanceStyleSoftMinimal": {
+    "description": "Appearance style name."
+  },
+  "appearanceStyleSoftMinimalHint": "Warm off-white, soft grey and subtle beige.",
+  "@appearanceStyleSoftMinimalHint": {
+    "description": "Appearance style description."
+  },
+  "appearanceStyleBotanical": "Botanical",
+  "@appearanceStyleBotanical": {
+    "description": "Appearance style name."
+  },
+  "appearanceStyleBotanicalHint": "Sage green, muted olive and earthy tones.",
+  "@appearanceStyleBotanicalHint": {
+    "description": "Appearance style description."
+  },
+  "appearanceStyleWarmHeritage": "Warm Heritage",
+  "@appearanceStyleWarmHeritage": {
+    "description": "Appearance style name."
+  },
+  "appearanceStyleWarmHeritageHint": "Warm sand, beige and muted terracotta.",
+  "@appearanceStyleWarmHeritageHint": {
+    "description": "Appearance style description."
+  },
+  "appearanceStyleMidnightCalm": "Midnight Calm",
+  "@appearanceStyleMidnightCalm": {
+    "description": "Appearance style name."
+  },
+  "appearanceStyleMidnightCalmHint": "Deep forest green and soft charcoal, always dark.",
+  "@appearanceStyleMidnightCalmHint": {
+    "description": "Appearance style description."
+  },
+  "appearanceDirectionLabel": "Colour direction",
+  "@appearanceDirectionLabel": {
+    "description": "Label of the colour direction control."
+  },
+  "appearanceDirectionNatural": "Natural colours",
+  "@appearanceDirectionNatural": {
+    "description": "Colour direction: the style's own palette."
+  },
+  "appearanceDirectionClassic": "Classic museum colours",
+  "@appearanceDirectionClassic": {
+    "description": "Colour direction: blends the museum's forest green and gold."
+  },
+  "appearanceRestoreRecommended": "Restore recommended appearance",
+  "@appearanceRestoreRecommended": {
+    "description": "Restores the recommended appearance."
+  },
+  "appearanceForcedDarkStyle": "Midnight Calm is always dark. Your theme choice is kept and returns when you pick another style.",
+  "@appearanceForcedDarkStyle": {
+    "description": "Explains why a dark theme is shown with the Midnight Calm style."
+  },
+  "appearanceForcedDarkMode": "Cinematic mode is always dark. Your theme choice is kept and returns when you pick another mode.",
+  "@appearanceForcedDarkMode": {
+    "description": "Explains why a dark theme is shown in Cinematic mode."
+  },
+  "appearanceOpen": "Customise appearance",
+  "@appearanceOpen": {
+    "description": "Link/button that opens the appearance page."
+  },
+  "accentLabel": "Accent colour",
+  "@accentLabel": {
+    "description": "Label of the accent preset control."
+  },
+  "accentAuto": "Style default",
+  "@accentAuto": {
+    "description": "Accent preset: keep the style's accent."
+  },
+  "accentSage": "Sage",
+  "@accentSage": {
+    "description": "Accent preset name."
+  },
+  "accentForest": "Forest",
+  "@accentForest": {
+    "description": "Accent preset name."
+  },
+  "accentGold": "Gold",
+  "@accentGold": {
+    "description": "Accent preset name."
+  },
+  "accentTerracotta": "Terracotta",
+  "@accentTerracotta": {
+    "description": "Accent preset name."
+  },
+  "accentOlive": "Olive",
+  "@accentOlive": {
+    "description": "Accent preset name."
+  },
+  "accentSlate": "Slate",
+  "@accentSlate": {
+    "description": "Accent preset name."
+  },
+  "backgroundToneLabel": "Background",
+  "@backgroundToneLabel": {
+    "description": "Label of the background tone control."
+  },
+  "backgroundToneAuto": "Style default",
+  "@backgroundToneAuto": {
+    "description": "Background tone: keep the style's background."
+  },
+  "backgroundToneWarm": "Warm",
+  "@backgroundToneWarm": {
+    "description": "Background tone name."
+  },
+  "backgroundToneNeutral": "Neutral",
+  "@backgroundToneNeutral": {
+    "description": "Background tone name."
+  },
+  "backgroundToneDeep": "Deep",
+  "@backgroundToneDeep": {
+    "description": "Background tone name."
+  },
+  "surfaceToneLabel": "Glass colour",
+  "@surfaceToneLabel": {
+    "description": "Label of the surface (glass) tone control."
+  },
+  "surfaceToneClear": "Clear",
+  "@surfaceToneClear": {
+    "description": "Surface tone name."
+  },
+  "surfaceTonePearl": "Pearl",
+  "@surfaceTonePearl": {
+    "description": "Surface tone name."
+  },
+  "surfaceToneTinted": "Tinted",
+  "@surfaceToneTinted": {
+    "description": "Surface tone name."
+  },
+  "glassClarityLabel": "Glass transparency",
+  "@glassClarityLabel": {
+    "description": "Label of the glass clarity control."
+  },
+  "glassClarityClear": "Clear",
+  "@glassClarityClear": {
+    "description": "Glass clarity: very transparent, like clean water."
+  },
+  "glassClarityBalanced": "Balanced",
+  "@glassClarityBalanced": {
+    "description": "Glass clarity name."
+  },
+  "glassClarityFrosted": "Frosted",
+  "@glassClarityFrosted": {
+    "description": "Glass clarity: more diffused."
+  },
+  "glassIntensityLabel": "Glass reflections",
+  "@glassIntensityLabel": {
+    "description": "Label of the glass intensity control."
+  },
+  "glassIntensitySoft": "Soft",
+  "@glassIntensitySoft": {
+    "description": "Glass intensity name."
+  },
+  "glassIntensityStandard": "Standard",
+  "@glassIntensityStandard": {
+    "description": "Glass intensity name."
+  },
+  "glassIntensityRich": "Rich",
+  "@glassIntensityRich": {
+    "description": "Glass intensity name."
+  },
+  "highContrastTextLabel": "High-contrast text",
+  "@highContrastTextLabel": {
+    "description": "Label of the high-contrast text switch."
+  },
+  "highContrastTextHint": "Darker text by day and brighter text at night, for easier reading.",
+  "@highContrastTextHint": {
+    "description": "Hint of the high-contrast text switch."
+  },
+  "textSizeLabel": "Text size",
+  "@textSizeLabel": {
+    "description": "Label of the text size control."
+  },
+  "textSizeSmall": "Small",
+  "@textSizeSmall": {
+    "description": "Text size name."
+  },
+  "textSizeStandard": "Standard",
+  "@textSizeStandard": {
+    "description": "Text size name."
+  },
+  "textSizeLarge": "Large",
+  "@textSizeLarge": {
+    "description": "Text size name."
+  },
+  "textSizeExtraLarge": "Extra large",
+  "@textSizeExtraLarge": {
+    "description": "Text size name."
+  },
+  "imagePresentationLabel": "Image size",
+  "@imagePresentationLabel": {
+    "description": "Label of the image presentation control."
+  },
+  "imagePresentationEditorial": "Large editorial",
+  "@imagePresentationEditorial": {
+    "description": "Image presentation: large images balanced with text."
+  },
+  "imagePresentationDominant": "Very large",
+  "@imagePresentationDominant": {
+    "description": "Image presentation: dominant images."
+  },
+  "modeLabel": "Experience mode",
+  "@modeLabel": {
+    "description": "Label of the experience mode selector."
+  },
+  "modeSheetTitle": "How would you like to visit?",
+  "@modeSheetTitle": {
+    "description": "Experience mode sheet: title."
+  },
+  "modeButtonTooltip": "Experience mode: {mode}",
+  "@modeButtonTooltip": {
+    "description": "Tooltip of the button that opens the experience mode sheet.",
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "modeCinematic": "Cinematic",
+  "@modeCinematic": {
+    "description": "Experience mode name."
+  },
+  "modeCinematicHint": "An immersive dark gallery with large imagery and few distractions.",
+  "@modeCinematicHint": {
+    "description": "Experience mode description."
+  },
+  "modeClassic": "Classic museum",
+  "@modeClassic": {
+    "description": "Experience mode name."
+  },
+  "modeClassicHint": "Warm editorial pages for comfortable reading.",
+  "@modeClassicHint": {
+    "description": "Experience mode description."
+  },
+  "modeGallery": "Gallery",
+  "@modeGallery": {
+    "description": "Experience mode name."
+  },
+  "modeGalleryHint": "Very large images with minimal text.",
+  "@modeGalleryHint": {
+    "description": "Experience mode description."
+  },
+  "modeExplore": "Explore",
+  "@modeExplore": {
+    "description": "Experience mode name."
+  },
+  "modeExploreHint": "Rich browsing with search, categories and filters.",
+  "@modeExploreHint": {
+    "description": "Experience mode description."
+  },
+  "modeSelected": "Selected",
+  "@modeSelected": {
+    "description": "Screen-reader state of the selected experience mode tile."
+  },
+  "srchHint": "Search names, descriptions, museums or numbers",
+  "@srchHint": {
+    "description": "Collection and search pages: placeholder of the search field (the search covers names and descriptions)."
+  },
+  "srchScopeLabel": "Search in",
+  "@srchScopeLabel": {
+    "description": "Label of the control choosing which fields the search text is matched against."
+  },
+  "srchScopeAll": "All fields",
+  "@srchScopeAll": {
+    "description": "Search scope: every searchable field."
+  },
+  "srchScopeName": "Name",
+  "@srchScopeName": {
+    "description": "Search scope: the artifact name only."
+  },
+  "srchScopeDescription": "Description",
+  "@srchScopeDescription": {
+    "description": "Search scope: the artifact description only."
+  },
+  "srchScopeMaterials": "Materials",
+  "@srchScopeMaterials": {
+    "description": "Search scope: the materials and techniques field only."
+  },
+  "srchChipInScope": "Search: {text} (in {scope})",
+  "@srchChipInScope": {
+    "description": "Active filter chip for search text limited to one field.",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      },
+      "scope": {
+        "type": "String"
+      }
+    }
+  },
+  "srchFilterDynasty": "Dynasty",
+  "@srchFilterDynasty": {
+    "description": "Filter label: dynasty number, parsed mechanically from the catalogue's period/dynasty field."
+  },
+  "srchDynastyLabel": "Dynasty {number}",
+  "@srchDynastyLabel": {
+    "description": "Label of one dynasty filter option (a number parsed from the catalogue text).",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "srchSortRelevance": "Best match",
+  "@srchSortRelevance": {
+    "description": "Sort order: name matches first, then description matches, then other fields (catalogue order when there is no search text)."
+  },
+  "srchSidebarTitle": "Refine",
+  "@srchSidebarTitle": {
+    "description": "Title of the persistent filter sidebar of the collection page (Explore mode, wide windows)."
+  },
+  "srchSidebarActive": "{count, plural, =0{No filters} =1{1 filter} other{{count} filters}}",
+  "@srchSidebarActive": {
+    "description": "Filter sidebar: number of active filters.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "srchEmptyFilters": "No artifact matches all of these filters together. Remove one of them, or keep only the search text.",
+  "@srchEmptyFilters": {
+    "description": "Collection empty state when search text and filters are combined."
+  },
+  "srchEmptyKeepText": "Keep the search, remove the filters",
+  "@srchEmptyKeepText": {
+    "description": "Collection empty state action: removes the filters but keeps the search text."
+  },
+  "srchEmptyAllFields": "Search all fields",
+  "@srchEmptyAllFields": {
+    "description": "Empty state action: widens the search scope to every field."
+  },
+  "srchEmptyArabicNote": "The catalogue texts are in the original Arabic. English names of categories and periods (for example “Deities” or “New Kingdom”) are searched too; for other words, try Arabic.",
+  "@srchEmptyArabicNote": {
+    "description": "Empty state note shown when a Latin-script query finds nothing."
+  },
+  "srchAlsoEnglish": "Category and period names work in English too, for example “Deities” or “New Kingdom”.",
+  "@srchAlsoEnglish": {
+    "description": "Search page: explains that English category and period names are searchable."
+  },
+  "srchDescriptionMatches": "Found in the description",
+  "@srchDescriptionMatches": {
+    "description": "Search page: heading of the results whose description matches (and whose name does not)."
+  },
+  "srchFieldCategory": "Proposed category",
+  "@srchFieldCategory": {
+    "description": "Field label used when a search matched the proposed category name."
+  },
+  "srchFieldPeriod": "Period",
+  "@srchFieldPeriod": {
+    "description": "Field label used when a search matched the derived period name."
+  },
+  "srchRefineInCollection": "Filter and sort these results",
+  "@srchRefineInCollection": {
+    "description": "Search page: opens the collection page with the same search, where filters and sorting are available."
+  },
+  "cmpHighlightDifferences": "Highlight differences",
+  "@cmpHighlightDifferences": {
+    "description": "Comparison page: switch that highlights the rows whose values differ."
+  },
+  "cmpDifferencesCount": "{count, plural, =0{No differing rows} =1{1 row differs} other{{count} rows differ}}",
+  "@cmpDifferencesCount": {
+    "description": "Comparison page: number of rows whose values differ between the artifacts.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cmpRowDiffers": "{label}: differs",
+  "@cmpRowDiffers": {
+    "description": "Screen reader label of a highlighted comparison row.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "cmpPreviewRow": "Artifact",
+  "@cmpPreviewRow": {
+    "description": "Comparison page: label of the image row."
+  },
+  "cmpAddArtifact": "Add an artifact",
+  "@cmpAddArtifact": {
+    "description": "Comparison page: the empty slot that opens the artifact picker."
+  },
+  "cmpAddSheetTitle": "Add to the comparison",
+  "@cmpAddSheetTitle": {
+    "description": "Title of the sheet listing artifacts that can be added to the comparison."
+  },
+  "cmpAddSearchHint": "Find an artifact by name or number",
+  "@cmpAddSearchHint": {
+    "description": "Artifact picker: search field placeholder."
+  },
+  "cmpAddNoResults": "No artifact matches this search.",
+  "@cmpAddNoResults": {
+    "description": "Artifact picker: nothing matches."
+  },
+  "cmpSlotsLeft": "{count, plural, =0{The comparison is full} =1{1 more can be added} other{{count} more can be added}}",
+  "@cmpSlotsLeft": {
+    "description": "Artifact picker and comparison page: how many artifacts can still be added (maximum four).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cmpUnknownIds": "Not in the collection, so not compared: {ids}",
+  "@cmpUnknownIds": {
+    "description": "Comparison page: IDs from the link or the saved selection that are not artifacts of the collection.",
+    "placeholders": {
+      "ids": {
+        "type": "String"
+      }
+    }
+  },
+  "cmpTooMany": "The link names more than {max} artifacts; the first {max} are compared.",
+  "@cmpTooMany": {
+    "description": "Comparison page: the link has more IDs than can be compared.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "cmpInvalid": "This artifact cannot be added to the comparison.",
+  "@cmpInvalid": {
+    "description": "Shown when an artifact without a valid permanent ID is offered to the comparison."
+  },
+  "cmpOneMore": "Add at least one more artifact to compare them side by side.",
+  "@cmpOneMore": {
+    "description": "Comparison page: only one artifact is selected."
+  },
+  "cmpRemoveNamed": "Remove {name} from the comparison",
+  "@cmpRemoveNamed": {
+    "description": "Screen reader label of the remove button of one compared artifact.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cmpScrollHint": "Scroll sideways to see every artifact.",
+  "@cmpScrollHint": {
+    "description": "Comparison page (narrow windows): the table scrolls horizontally."
+  },
+  "cmpTraySlots": "{count} of {max} selected",
+  "@cmpTraySlots": {
+    "description": "Comparison tray: screen reader text for the slot indicator.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "artifactViewFullscreen": "View fullscreen",
+  "@artifactViewFullscreen": {
+    "description": "Artifact page: action opening the fullscreen gallery."
+  },
+  "artifactViewPhotoFullscreen": "View photograph {index} fullscreen",
+  "@artifactViewPhotoFullscreen": {
+    "description": "Artifact page: tooltip of the stage button opening the current photograph in the fullscreen gallery.",
+    "placeholders": {
+      "index": {
+        "type": "String"
+      }
+    }
+  },
+  "artifactOpenReading": "Reading mode",
+  "@artifactOpenReading": {
+    "description": "Artifact page: action opening the reading mode of the artifact."
+  },
+  "artifactActionsLabel": "Artifact actions",
+  "@artifactActionsLabel": {
+    "description": "Artifact page: accessible label of the group of action buttons."
+  },
+  "artifactInfoPanelLabel": "Artifact information",
+  "@artifactInfoPanelLabel": {
+    "description": "Artifact page: accessible label of the information panel."
+  },
+  "artifactFieldsRecorded": "{recorded} of {total} catalogue fields recorded",
+  "@artifactFieldsRecorded": {
+    "description": "Artifact page (Explore mode): how many catalogue fields have a value. Counted from the data; nothing is filled in.",
+    "placeholders": {
+      "recorded": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "artifactAllFieldsTitle": "Full catalogue entry",
+  "@artifactAllFieldsTitle": {
+    "description": "Artifact page (Explore mode): heading of the side panel listing every field."
+  },
+  "artifactScrollForDetails": "Scroll for the catalogue entry",
+  "@artifactScrollForDetails": {
+    "description": "Artifact page (Cinematic mode): hint under the full-bleed stage."
+  },
+  "galleryZoomIn": "Zoom in",
+  "@galleryZoomIn": {
+    "description": "Fullscreen gallery: zoom in button."
+  },
+  "galleryZoomOut": "Zoom out",
+  "@galleryZoomOut": {
+    "description": "Fullscreen gallery: zoom out button."
+  },
+  "galleryZoomReset": "Reset zoom",
+  "@galleryZoomReset": {
+    "description": "Fullscreen gallery: button restoring the unzoomed view."
+  },
+  "galleryZoomLevel": "{percent}%",
+  "@galleryZoomLevel": {
+    "description": "Fullscreen gallery: current zoom level.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "galleryThumbnails": "Photographs of the artifact",
+  "@galleryThumbnails": {
+    "description": "Fullscreen gallery: accessible label of the thumbnail strip."
+  },
+  "galleryLoading": "Loading photograph…",
+  "@galleryLoading": {
+    "description": "Fullscreen gallery: a photograph is loading."
+  },
+  "galleryErrorBody": "Check the connection and try again.",
+  "@galleryErrorBody": {
+    "description": "Fullscreen gallery: explanation under the photograph error."
+  },
+  "galleryBackToArtifact": "Back to the artifact",
+  "@galleryBackToArtifact": {
+    "description": "Fullscreen gallery: button leaving the gallery for the artifact page."
+  },
+  "galleryKeyboardHint": "Arrow keys: previous / next · + −: zoom · Esc: close",
+  "@galleryKeyboardHint": {
+    "description": "Fullscreen gallery: keyboard shortcuts hint (desktop)."
+  },
+  "readingTextSizeLabel": "Text size",
+  "@readingTextSizeLabel": {
+    "description": "Reading mode: label of the text size control."
+  },
+  "readingTextSizeValue": "{percent}%",
+  "@readingTextSizeValue": {
+    "description": "Reading mode: current reading text size.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "readingTextSizeReset": "Default size",
+  "@readingTextSizeReset": {
+    "description": "Reading mode: restores the default reading text size."
+  },
+  "readingLanguageLabel": "Interface language",
+  "@readingLanguageLabel": {
+    "description": "Reading mode: label of the interface language toggle."
+  },
+  "readingSourceNote": "Shown exactly as recorded in the museum catalogue.",
+  "@readingSourceNote": {
+    "description": "Reading mode: note that the catalogue text is verbatim."
+  },
+  "readingControlsLabel": "Reading settings",
+  "@readingControlsLabel": {
+    "description": "Reading mode: accessible label of the reading settings bar."
+  },
+  "apStudioEyebrow": "Visitor preferences",
+  "@apStudioEyebrow": {
+    "description": "Appearance Studio: eyebrow above the title."
+  },
+  "apStudioLead": "Try a look and watch it in the live preview. The museum keeps your saved appearance until you choose Apply.",
+  "@apStudioLead": {
+    "description": "Appearance Studio: lead paragraph (draft and Apply)."
+  },
+  "apStudioPreviewTitle": "Live preview",
+  "@apStudioPreviewTitle": {
+    "description": "Appearance Studio: title of the live preview panel."
+  },
+  "apStudioPreviewHint": "Real museum components drawn with the appearance you are trying.",
+  "@apStudioPreviewHint": {
+    "description": "Appearance Studio: explains that the preview uses the real components."
+  },
+  "apStudioPreviewSemantics": "Live preview of {style}, {direction}",
+  "@apStudioPreviewSemantics": {
+    "description": "Screen-reader label of the live preview.",
+    "placeholders": {
+      "style": {
+        "type": "String"
+      },
+      "direction": {
+        "type": "String"
+      }
+    }
+  },
+  "apStudioPreviewVariantLabel": "Preview in",
+  "@apStudioPreviewVariantLabel": {
+    "description": "Appearance Studio: label of the light/dark/midnight switch of the preview only."
+  },
+  "apStudioShowPreview": "Show preview",
+  "@apStudioShowPreview": {
+    "description": "Appearance Studio (phone): expands the live preview."
+  },
+  "apStudioHidePreview": "Hide preview",
+  "@apStudioHidePreview": {
+    "description": "Appearance Studio (phone): collapses the live preview."
+  },
+  "apStudioApply": "Apply",
+  "@apStudioApply": {
+    "description": "Appearance Studio: applies and saves the draft appearance."
+  },
+  "apStudioDiscard": "Discard changes",
+  "@apStudioDiscard": {
+    "description": "Appearance Studio: returns the draft to the saved appearance."
+  },
+  "apStudioUnsaved": "Unapplied changes. The museum still shows your saved appearance.",
+  "@apStudioUnsaved": {
+    "description": "Appearance Studio: the draft differs from the saved appearance."
+  },
+  "apStudioSaved": "The preview shows your saved appearance.",
+  "@apStudioSaved": {
+    "description": "Appearance Studio: the draft equals the saved appearance."
+  },
+  "apStudioApplied": "Appearance applied and saved in this browser.",
+  "@apStudioApplied": {
+    "description": "Appearance Studio: confirmation after Apply."
+  },
+  "apStudioRestored": "Recommended appearance restored.",
+  "@apStudioRestored": {
+    "description": "Appearance Studio: confirmation after restoring the recommended appearance."
+  },
+  "apStudioRestoreHint": "Restoring applies Natural Calm with natural colours and clear glass at once.",
+  "@apStudioRestoreHint": {
+    "description": "Appearance Studio: what the restore button does."
+  },
+  "apStudioDirectionHint": "Keeps your style and changes its colour family.",
+  "@apStudioDirectionHint": {
+    "description": "Appearance Studio: hint under the colour direction choice."
+  },
+  "apStudioCustomiseTitle": "Colours",
+  "@apStudioCustomiseTitle": {
+    "description": "Appearance Studio: title of the curated colour customisation panel."
+  },
+  "apStudioCustomiseHint": "Curated choices only. Text contrast is checked and adjusted automatically for every combination.",
+  "@apStudioCustomiseHint": {
+    "description": "Appearance Studio: explains the safe colour constraints."
+  },
+  "apStudioGlassTitle": "Liquid glass",
+  "@apStudioGlassTitle": {
+    "description": "Appearance Studio: title of the glass panel."
+  },
+  "apStudioClarityHint": "Clear lets the museum show through like clean water; Frosted diffuses the light more.",
+  "@apStudioClarityHint": {
+    "description": "Appearance Studio: hint of the glass transparency control."
+  },
+  "apStudioIntensityHint": "Strength of the rim light and the soft highlights on the glass.",
+  "@apStudioIntensityHint": {
+    "description": "Appearance Studio: hint of the glass reflections control."
+  },
+  "apStudioReduceTransparencyNote": "Reduce transparency is on, so glass is drawn nearly opaque. Turn it off in Settings to see these choices fully.",
+  "@apStudioReduceTransparencyNote": {
+    "description": "Appearance Studio: reduce transparency overrides the glass preferences."
+  },
+  "apStudioThemeNote": "Light, dark, midnight or system theme is chosen in Settings. The switch above changes the preview only.",
+  "@apStudioThemeNote": {
+    "description": "Appearance Studio: where the theme is chosen; the preview switch is preview-only."
+  },
+  "apStudioBackToSettings": "All settings",
+  "@apStudioBackToSettings": {
+    "description": "Appearance Studio: link back to the Settings page."
+  },
+  "apStudioSampleTitle": "Reading on glass",
+  "@apStudioSampleTitle": {
+    "description": "Live preview: heading of the text sample panel (interface sample, not catalogue content)."
+  },
+  "apStudioSampleBody": "Text on crystal glass stays readable in every style.",
+  "@apStudioSampleBody": {
+    "description": "Live preview: body of the text sample panel."
+  },
+  "apStudioSampleMuted": "Secondary text",
+  "@apStudioSampleMuted": {
+    "description": "Live preview: muted text sample."
+  },
+  "apStudioSamplePrimary": "View details",
+  "@apStudioSamplePrimary": {
+    "description": "Live preview: sample primary button."
+  },
+  "apStudioSampleSecondary": "Save to favourites",
+  "@apStudioSampleSecondary": {
+    "description": "Live preview: sample secondary button."
+  },
+  "apStudioSampleChipAll": "All",
+  "@apStudioSampleChipAll": {
+    "description": "Live preview: sample selected chip."
+  },
+  "stgExperienceHint": "Changes the layouts and the way you browse. Your place in the museum is kept.",
+  "@stgExperienceHint": {
+    "description": "Settings: hint of the experience mode group."
+  },
+  "stgAppearanceHint": "Five styles, two colour directions, curated colours and liquid-glass preferences, with a live preview.",
+  "@stgAppearanceHint": {
+    "description": "Settings: hint of the appearance summary group."
+  },
+  "stgAppearanceGlass": "Glass: {clarity}",
+  "@stgAppearanceGlass": {
+    "description": "Settings: appearance summary, current glass transparency.",
+    "placeholders": {
+      "clarity": {
+        "type": "String"
+      }
+    }
+  },
+  "stgAppearanceAccent": "Accent: {accent}",
+  "@stgAppearanceAccent": {
+    "description": "Settings: appearance summary, current accent colour.",
+    "placeholders": {
+      "accent": {
+        "type": "String"
+      }
+    }
+  },
+  "stgImagesHintEditorial": "Large images balanced with the artifact's information.",
+  "@stgImagesHintEditorial": {
+    "description": "Settings: hint of the large editorial image option."
+  },
+  "stgImagesHintDominant": "Images fill most of the screen, with less text around them.",
+  "@stgImagesHintDominant": {
+    "description": "Settings: hint of the very large image option."
+  },
+  "stgImagesNote": "Fullscreen viewing stays available at either size. Photographs are still being prepared, and every image area says so.",
+  "@stgImagesNote": {
+    "description": "Settings: note under the image size control (honest about missing photographs)."
+  },
+  "stgTextSizeHint": "Applies to the whole museum, together with your device's text size.",
+  "@stgTextSizeHint": {
+    "description": "Settings: hint of the text size control."
+  },
+  "stgReadingTitle": "Reading preferences",
+  "@stgReadingTitle": {
+    "description": "Settings: reading preferences group title."
+  },
+  "stgReadingHint": "Used by reading mode on artifact pages.",
+  "@stgReadingHint": {
+    "description": "Settings: hint of the reading preferences group."
+  },
+  "stgReadingScaleLabel": "Reading text size",
+  "@stgReadingScaleLabel": {
+    "description": "Settings: label of the reading text scale slider."
+  },
+  "stgReadingScaleValue": "{percent}%",
+  "@stgReadingScaleValue": {
+    "description": "Settings: value of the reading text scale in percent.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "stgReadingSample": "A comfortable reading width, a clear hierarchy and calm spacing.",
+  "@stgReadingSample": {
+    "description": "Settings: sample sentence showing the reading preferences (interface text)."
+  },
+  "stgRestoreDefaults": "Restore default preferences",
+  "@stgRestoreDefaults": {
+    "description": "Settings: button that restores every visitor preference except the language."
+  },
+  "stgRestoreDefaultsTitle": "Restore default preferences?",
+  "@stgRestoreDefaultsTitle": {
+    "description": "Settings: confirmation dialog title."
+  },
+  "stgRestoreDefaultsBody": "Experience mode, appearance, theme, image size, text size, reading and accessibility preferences return to their defaults. Your language is kept.",
+  "@stgRestoreDefaultsBody": {
+    "description": "Settings: confirmation dialog message."
+  },
+  "stgRestoreDefaultsConfirm": "Restore",
+  "@stgRestoreDefaultsConfirm": {
+    "description": "Settings: confirmation dialog confirm button."
+  },
+  "stgRestoreDefaultsDone": "Default preferences restored.",
+  "@stgRestoreDefaultsDone": {
+    "description": "Settings: confirmation after restoring defaults."
+  },
+  "stgHighContrastHint": "Raises text contrast to at least 7:1 in every style.",
+  "@stgHighContrastHint": {
+    "description": "Settings: hint of the high-contrast text switch."
+  },
+  "navPrimaryLabel": "Main navigation",
+  "@navPrimaryLabel": {
+    "description": "Accessible name of the three-item primary navigation (Home, Collection, Favorites)."
+  },
+  "navMoreTooltip": "More pages and settings",
+  "@navMoreTooltip": {
+    "description": "Tooltip and accessible name of the top bar button that opens the More menu."
+  },
+  "navMoreCurrent": "Current page: {page}",
+  "@navMoreCurrent": {
+    "description": "Accessible hint of the More button when the current page is one of the More menu's pages.",
+    "placeholders": {
+      "page": {
+        "type": "String"
+      }
+    }
+  },
+  "navMoreExplore": "Explore the museum",
+  "@navMoreExplore": {
+    "description": "Heading of the More menu group with Search, Categories, Compare and About."
+  },
+  "navMorePersonalize": "Personalize your visit",
+  "@navMorePersonalize": {
+    "description": "Heading of the More menu group with Settings, Appearance, experience mode, display options and language."
+  },
+  "navSearchTooltip": "Search the collection",
+  "@navSearchTooltip": {
+    "description": "Tooltip and accessible name of the top bar search button."
+  },
+  "browseCardPeriodLabel": "Period",
+  "@browseCardPeriodLabel": {
+    "description": "Short label of the period line on an informative artifact card (Explore mode)."
+  },
+  "browseStageEyebrow": "On the stage",
+  "@browseStageEyebrow": {
+    "description": "Cinematic home: small heading above the artifact shown on the dark stage."
+  },
+  "browseStagePrevious": "Previous artifact",
+  "@browseStagePrevious": {
+    "description": "Cinematic home: button that shows the previous artifact on the stage."
+  },
+  "browseStageNext": "Next artifact",
+  "@browseStageNext": {
+    "description": "Cinematic home: button that shows the next artifact on the stage."
+  },
+  "browseStageCounter": "{current} of {total}",
+  "@browseStageCounter": {
+    "description": "Cinematic home: position of the artifact on the stage.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "browseStageOpen": "Open the artifact",
+  "@browseStageOpen": {
+    "description": "Cinematic home: button opening the page of the artifact on the stage."
+  },
+  "browseStageHint": "Swipe or use the arrow keys to move between artifacts.",
+  "@browseStageHint": {
+    "description": "Cinematic home: hint below the stage."
+  },
+  "browseWallEyebrow": "Gallery",
+  "@browseWallEyebrow": {
+    "description": "Gallery home: small heading above the wall of images."
+  },
+  "browseWallTitle": "The collection on the wall",
+  "@browseWallTitle": {
+    "description": "Gallery home: title above the wall of images."
+  },
+  "browseWallNote": "No photographs have been supplied yet: each frame shows a labelled empty niche, never a stand-in picture.",
+  "@browseWallNote": {
+    "description": "Gallery home: honest note that the frames are placeholders."
+  },
+  "browseDiscoverEyebrow": "Explore",
+  "@browseDiscoverEyebrow": {
+    "description": "Explore home: small heading above the search."
+  },
+  "browseDiscoverTitle": "Discover the collection",
+  "@browseDiscoverTitle": {
+    "description": "Explore home: main title."
+  },
+  "browseDiscoverSearchHint": "Search names, descriptions, museums…",
+  "@browseDiscoverSearchHint": {
+    "description": "Explore home: placeholder of the search field."
+  },
+  "browseDiscoverAdvanced": "Advanced search and filters",
+  "@browseDiscoverAdvanced": {
+    "description": "Explore home: button opening the collection with its filters."
+  },
+  "browseDiscoverCategories": "Browse by proposed category",
+  "@browseDiscoverCategories": {
+    "description": "Explore home: heading of the category chips."
+  },
+  "browseDiscoverMuseums": "Browse by museum",
+  "@browseDiscoverMuseums": {
+    "description": "Explore home: heading of the museum chips."
+  },
+  "browseDiscoverAll": "All artifacts",
+  "@browseDiscoverAll": {
+    "description": "Explore home: heading of the grid of every artifact."
+  },
+  "browseDiscoverSearchAction": "Search",
+  "@browseDiscoverSearchAction": {
+    "description": "Explore home: button that searches the collection for the typed text."
+  },
+  "glassNotFoundEyebrow": "Error 404",
+  "@glassNotFoundEyebrow": {
+    "description": "Small eyebrow above the not-found title (the HTTP status of a missing page)."
+  },
+  "glassNotFoundLead": "The address may be mistyped, or the page may have moved. You can continue from one of these rooms:",
+  "@glassNotFoundLead": {
+    "description": "Explanation on the not-found page, followed by the ways back into the museum."
+  },
+  "glassNotFoundSearch": "Search the collection",
+  "@glassNotFoundSearch": {
+    "description": "Not-found page action that opens the search page."
+  },
+  "enterMuseum": "Enter the Museum",
+  "@enterMuseum": {
+    "description": "Splash screen's explicit call-to-action button; the only way to leave the splash."
+  },
+  "settingsModeValueConnected": "Connected — Firebase project configured",
+  "@settingsModeValueConnected": {
+    "description": "Settings page: runtime mode value once Firebase is configured (Phase 4)."
+  },
+  "adminCheckingAccess": "Checking administrator access…",
+  "@adminCheckingAccess": {
+    "description": "Admin guard: shown while sign-in or the admins/{uid} check is in progress."
+  },
+  "adminAccessError": "Could not verify administrator access. Check your connection and try again.",
+  "@adminAccessError": {
+    "description": "Admin guard: shown when sign-in state or the admins/{uid} check fails."
+  },
+  "adminAccessUnauthenticated": "Sign in with an administrator account to continue.",
+  "@adminAccessUnauthenticated": {
+    "description": "Admin guard: shown when no one is signed in."
+  },
+  "adminAccessDenied": "This account does not have administrator access.",
+  "@adminAccessDenied": {
+    "description": "Admin guard: shown when signed in but admins/{uid} does not exist."
+  },
+  "adminSignInAction": "Sign in",
+  "@adminSignInAction": {
+    "description": "Admin guard: button shown alongside the unauthenticated message, opens the sign-in screen."
+  },
+  "adminSignInTitle": "Administrator sign-in",
+  "@adminSignInTitle": {
+    "description": "Sign-in screen title."
+  },
+  "adminSignInSubtitle": "Sign in with the administrator account created in the Firebase console.",
+  "@adminSignInSubtitle": {
+    "description": "Sign-in screen subtitle."
+  },
+  "adminSignInEmailLabel": "Email",
+  "@adminSignInEmailLabel": {
+    "description": "Sign-in form: email field label."
+  },
+  "adminSignInPasswordLabel": "Password",
+  "@adminSignInPasswordLabel": {
+    "description": "Sign-in form: password field label."
+  },
+  "adminSignInEmailRequired": "Enter your email.",
+  "@adminSignInEmailRequired": {
+    "description": "Sign-in form: email field validation message."
+  },
+  "adminSignInPasswordRequired": "Enter your password.",
+  "@adminSignInPasswordRequired": {
+    "description": "Sign-in form: password field validation message."
+  },
+  "adminSignInSubmit": "Sign in",
+  "@adminSignInSubmit": {
+    "description": "Sign-in form: submit button."
+  },
+  "adminSignInInvalidEmail": "That email address is not valid.",
+  "@adminSignInInvalidEmail": {
+    "description": "Sign-in error: Firebase invalid-email."
+  },
+  "adminSignInWrongCredentials": "Incorrect email or password.",
+  "@adminSignInWrongCredentials": {
+    "description": "Sign-in error: Firebase user-not-found/wrong-password/invalid-credential."
+  },
+  "adminSignInTooManyRequests": "Too many attempts. Wait a moment and try again.",
+  "@adminSignInTooManyRequests": {
+    "description": "Sign-in error: Firebase too-many-requests."
+  },
+  "adminSignInUserDisabled": "This account has been disabled.",
+  "@adminSignInUserDisabled": {
+    "description": "Sign-in error: Firebase user-disabled."
+  },
+  "adminSignInGenericError": "Sign-in failed. Check your connection and try again.",
+  "@adminSignInGenericError": {
+    "description": "Sign-in error: any other failure, never shows the raw Firebase message."
+  },
+  "adminSignOut": "Sign out",
+  "@adminSignOut": {
+    "description": "Dashboard: sign-out button tooltip."
+  },
+  "adminDashboardTitle": "Dashboard",
+  "@adminDashboardTitle": {
+    "description": "Dashboard screen title."
+  },
+  "adminDashboardSubtitle": "An overview of the catalog and quick shortcuts.",
+  "@adminDashboardSubtitle": {
+    "description": "Dashboard screen subtitle."
+  },
+  "adminDashboardStatsError": "Could not load the catalog. Check your connection and try again.",
+  "@adminDashboardStatsError": {
+    "description": "Dashboard/list: shown when the Firestore stream fails."
+  },
+  "adminStatsTotal": "Total artifacts",
+  "@adminStatsTotal": {
+    "description": "Dashboard stat card label."
+  },
+  "adminStatsPublished": "Published",
+  "@adminStatsPublished": {
+    "description": "Dashboard stat card label."
+  },
+  "adminStatsDrafts": "Drafts",
+  "@adminStatsDrafts": {
+    "description": "Dashboard stat card label."
+  },
+  "adminStatsNeedsAttention": "Missing content or audio",
+  "@adminStatsNeedsAttention": {
+    "description": "Dashboard stat card label: artifacts with no description or no audio in either language."
+  },
+  "adminAddArtifact": "Add artifact",
+  "@adminAddArtifact": {
+    "description": "Shortcut/button: opens the new-artifact form."
+  },
+  "adminManageArtifacts": "Manage artifacts",
+  "@adminManageArtifacts": {
+    "description": "Shortcut/button and list-screen title: opens the artifact list."
+  },
+  "adminRecentlyUpdated": "Recently added or modified",
+  "@adminRecentlyUpdated": {
+    "description": "Dashboard section heading."
+  },
+  "adminNoArtifactsYet": "No artifacts yet",
+  "@adminNoArtifactsYet": {
+    "description": "Dashboard/list empty state title."
+  },
+  "adminNoArtifactsYetMessage": "Add the first artifact to the catalog to see it here.",
+  "@adminNoArtifactsYetMessage": {
+    "description": "Dashboard/list empty state message."
+  },
+  "adminSearchArtifacts": "Search by name, category or period",
+  "@adminSearchArtifacts": {
+    "description": "Artifact list: search field hint."
+  },
+  "adminFilterAll": "All",
+  "@adminFilterAll": {
+    "description": "Artifact list: publish-state filter chip."
+  },
+  "adminFilterPublished": "Published",
+  "@adminFilterPublished": {
+    "description": "Artifact list: publish-state filter chip, and the publish-toggle chip's label when published."
+  },
+  "adminFilterDrafts": "Draft",
+  "@adminFilterDrafts": {
+    "description": "Artifact list: publish-state filter chip, and the publish-toggle chip's label when a draft."
+  },
+  "adminDeleteConfirmTitle": "Delete this artifact?",
+  "@adminDeleteConfirmTitle": {
+    "description": "Delete confirmation dialog title."
+  },
+  "adminDeleteConfirmMessage": "\"{name}\" will be permanently deleted. This cannot be undone.",
+  "@adminDeleteConfirmMessage": {
+    "description": "Delete confirmation dialog message.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminDeleteConfirmAction": "Delete",
+  "@adminDeleteConfirmAction": {
+    "description": "Delete confirmation dialog confirm button, and the row's delete-icon tooltip."
+  },
+  "adminEditArtifact": "Edit artifact",
+  "@adminEditArtifact": {
+    "description": "Editor screen title when editing."
+  },
+  "adminArtifactNotFound": "This artifact could not be found.",
+  "@adminArtifactNotFound": {
+    "description": "Editor screen: shown when the artifact id does not exist."
+  },
+  "adminArtifactSaveError": "Could not save. Check your connection and try again.",
+  "@adminArtifactSaveError": {
+    "description": "Editor screen: shown when create/update fails."
+  },
+  "adminArtifactFormFields": "Artifact details",
+  "@adminArtifactFormFields": {
+    "description": "Editor screen: form section heading."
+  },
+  "adminLanguageArabic": "Arabic",
+  "@adminLanguageArabic": {
+    "description": "Editor screen: language segment."
+  },
+  "adminLanguageEnglish": "English",
+  "@adminLanguageEnglish": {
+    "description": "Editor screen: language segment."
+  },
+  "adminCategoryLabel": "Category",
+  "@adminCategoryLabel": {
+    "description": "Editor screen: category field label."
+  },
+  "adminCategoryHint": "e.g. deities, pharaohs, daily life",
+  "@adminCategoryHint": {
+    "description": "Editor screen: category field hint."
+  },
+  "adminArtifactPreview": "Preview",
+  "@adminArtifactPreview": {
+    "description": "Editor screen: preview section heading."
+  },
+  "adminArtifactPreviewEmptyName": "Untitled artifact",
+  "@adminArtifactPreviewEmptyName": {
+    "description": "Editor screen: preview placeholder when the Arabic name is still empty."
+  },
+  "adminArtifactNameRequired": "Enter the Arabic name.",
+  "@adminArtifactNameRequired": {
+    "description": "Editor screen: validation message, the one required field."
+  },
+  "adminSaveDraft": "Save as draft",
+  "@adminSaveDraft": {
+    "description": "Editor screen: save-as-draft button."
+  },
+  "adminPublish": "Publish",
+  "@adminPublish": {
+    "description": "Editor screen: publish button."
+  },
+  "adminFieldName": "Name",
+  "@adminFieldName": {
+    "description": "Artifact field label (editor form)."
+  },
+  "adminFieldCurrentCity": "Current city",
+  "@adminFieldCurrentCity": {
+    "description": "Artifact field label (editor form)."
+  },
+  "adminFieldMuseum": "Museum",
+  "@adminFieldMuseum": {
+    "description": "Artifact field label (editor form)."
+  },
+  "adminFieldDate": "Date",
+  "@adminFieldDate": {
+    "description": "Artifact field label (editor form)."
+  },
+  "adminFieldMuseumNumber": "Museum number",
+  "@adminFieldMuseumNumber": {
+    "description": "Artifact field label (editor form)."
+  },
+  "adminFieldMaterialsTechniques": "Materials and techniques",
+  "@adminFieldMaterialsTechniques": {
+    "description": "Artifact field label (editor form)."
+  },
+  "adminFieldDimensions": "Dimensions",
+  "@adminFieldDimensions": {
+    "description": "Artifact field label (editor form)."
+  },
+  "adminFieldPeriodDynasty": "Period / dynasty",
+  "@adminFieldPeriodDynasty": {
+    "description": "Artifact field label (editor form)."
+  },
+  "adminFieldProvenance": "Provenance",
+  "@adminFieldProvenance": {
+    "description": "Artifact field label (editor form)."
+  },
+  "adminFieldDescription": "Description",
+  "@adminFieldDescription": {
+    "description": "Artifact field label (editor form)."
+  },
+  "adminAudioSectionTitle": "Audio guide",
+  "@adminAudioSectionTitle": {
+    "description": "Editor form: heading of the audio-attachment section."
+  },
+  "adminAudioUnavailableBeforeSave": "Save this artifact first to attach audio recordings.",
+  "@adminAudioUnavailableBeforeSave": {
+    "description": "Editor form: shown instead of the audio controls while adding a brand-new artifact that has not been saved yet."
+  },
+  "adminAudioAttached": "A recording is attached.",
+  "@adminAudioAttached": {
+    "description": "Audio editor: shown when this language already has an attached recording."
+  },
+  "adminAudioDelete": "Delete",
+  "@adminAudioDelete": {
+    "description": "Audio editor: delete the attached recording (after confirmation)."
+  },
+  "adminAudioDeleteConfirmTitle": "Delete this recording?",
+  "@adminAudioDeleteConfirmTitle": {
+    "description": "Audio editor: confirmation dialog title before deleting an attached recording."
+  },
+  "adminAudioDeleteConfirmMessage": "This cannot be undone. The audio guide for this language will be removed from the artifact.",
+  "@adminAudioDeleteConfirmMessage": {
+    "description": "Audio editor: confirmation dialog body before deleting an attached recording."
+  },
+  "adminAudioRecordStart": "Record",
+  "@adminAudioRecordStart": {
+    "description": "Audio editor: start recording from the microphone."
+  },
+  "adminAudioRecordPause": "Pause recording",
+  "@adminAudioRecordPause": {
+    "description": "Audio editor: pause an in-progress recording."
+  },
+  "adminAudioRecordResume": "Resume recording",
+  "@adminAudioRecordResume": {
+    "description": "Audio editor: resume a paused recording."
+  },
+  "adminAudioRecordStop": "Stop recording",
+  "@adminAudioRecordStop": {
+    "description": "Audio editor: stop and finalize the recording."
+  },
+  "adminAudioRecording": "Recording…",
+  "@adminAudioRecording": {
+    "description": "Audio editor: status label shown while recording is in progress."
+  },
+  "adminAudioRecordedClip": "New recording",
+  "@adminAudioRecordedClip": {
+    "description": "Audio editor: label of a just-recorded, not-yet-saved clip."
+  },
+  "adminAudioRetake": "Retake",
+  "@adminAudioRetake": {
+    "description": "Audio editor: discard the staged clip and record again."
+  },
+  "adminAudioPreview": "Preview",
+  "@adminAudioPreview": {
+    "description": "Audio editor: play/pause the staged (not-yet-saved) clip."
+  },
+  "adminAudioSave": "Save audio",
+  "@adminAudioSave": {
+    "description": "Audio editor: attach the staged clip to the artifact."
+  },
+  "adminAudioUploadFile": "Upload file",
+  "@adminAudioUploadFile": {
+    "description": "Audio editor: pick an existing MP3/M4A/WAV file instead of recording."
+  },
+  "adminAudioMicPermissionDenied": "Microphone access was denied. Allow microphone access to record.",
+  "@adminAudioMicPermissionDenied": {
+    "description": "Audio editor: microphone permission error."
+  },
+  "adminAudioRecordingFailed": "Something went wrong with the recording. Please try again.",
+  "@adminAudioRecordingFailed": {
+    "description": "Audio editor: generic recording/save failure."
+  },
+  "adminAudioPreviewFailed": "Could not play this clip.",
+  "@adminAudioPreviewFailed": {
+    "description": "Audio editor: preview playback failure."
+  },
+  "adminAudioFileTooLarge": "This file is too large (max 20 MB).",
+  "@adminAudioFileTooLarge": {
+    "description": "Audio editor: file-picker size validation error."
+  },
+  "adminAudioUnsupportedFormat": "Unsupported file format. Use MP3, M4A or WAV.",
+  "@adminAudioUnsupportedFormat": {
+    "description": "Audio editor: file-picker format validation error."
+  },
+  "adminAudioStorageNotConfigured": "Audio storage is not set up yet. This will work once a storage provider is approved.",
+  "@adminAudioStorageNotConfigured": {
+    "description": "Audio editor: shown when AudioStorageService has no real provider configured yet."
+  },
+  "artifactAudioStop": "Stop {title}",
+  "@artifactAudioStop": {
+    "description": "Audio player: stop button label (stops and returns to the start).",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  }
+}

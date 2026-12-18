@@ -1,0 +1,2270 @@
+{
+  "_meta": {
+    "status": "PRELIMINARY - generated for review, not approved",
+    "source_file": "داتة متحف الكليه.pdf",
+    "source_sha256": "ad159361e57e41a8411585ffcc451b16330750b0677250830913b78f98d6b1f3",
+    "source_pages": 22,
+    "source_structure": "page 1 = blank template; pages 2-22 = one artifact per page, 10 labelled fields each",
+    "layers": {
+      "ar": "Verbatim Arabic from the PDF. Whitespace runs collapsed to one space; nothing else changed except the damma restorations in corrections_applied. Typos and inconsistencies are preserved on purpose.",
+      "derived": "Mechanical parse of the ar values (numbers, era, dimensions, prefix). Never replaces ar. Western digits; Arabic-Indic digits converted only here.",
+      "proposed": "Analyst classification (category, object type, entity grouping). Not in the PDF; needs approval.",
+      "issues": "Flags for the content owner. No issue has been applied to the data."
+    },
+    "corrections_applied": [
+      {
+        "pdf_page": 2,
+        "field": "description",
+        "word_restored": "يُقدم",
+        "reason": "A damma (U+064F) is printed on the rendered page but missing from the PDF text layer."
+      },
+      {
+        "pdf_page": 7,
+        "field": "description",
+        "word_restored": "يُمثل",
+        "reason": "A damma (U+064F) is printed on the rendered page but missing from the PDF text layer."
+      },
+      {
+        "pdf_page": 9,
+        "field": "description",
+        "word_restored": "تُمسك",
+        "reason": "A damma (U+064F) is printed on the rendered page but missing from the PDF text layer."
+      },
+      {
+        "pdf_page": 11,
+        "field": "description",
+        "word_restored": "نُقش",
+        "reason": "A damma (U+064F) is printed on the rendered page but missing from the PDF text layer."
+      },
+      {
+        "pdf_page": 12,
+        "field": "description",
+        "word_restored": "شُكر",
+        "reason": "A damma (U+064F) is printed on the rendered page but missing from the PDF text layer."
+      },
+      {
+        "pdf_page": 13,
+        "field": "description",
+        "word_restored": "كُحلت",
+        "reason": "A damma (U+064F) is printed on the rendered page but missing from the PDF text layer."
+      }
+    ],
+    "not_in_source": [
+      "English or other-language names and descriptions",
+      "images / photographs",
+      "categories",
+      "country (stated only for New York and Berlin)",
+      "inscription text",
+      "bibliography / sources",
+      "coordinates",
+      "display order"
+    ]
+  },
+  "field_template": [
+    {
+      "key": "name",
+      "label_ar": "اسم القطعة"
+    },
+    {
+      "key": "current_city",
+      "label_ar": "المدينة الحالية"
+    },
+    {
+      "key": "museum",
+      "label_ar": "المتحف الذي يحوي القطعة"
+    },
+    {
+      "key": "date",
+      "label_ar": "تاريخ القطعة"
+    },
+    {
+      "key": "museum_number",
+      "label_ar": "الرقم المتحفي للقطعة"
+    },
+    {
+      "key": "materials_techniques",
+      "label_ar": "مواد وتقنيات صنع القطعة"
+    },
+    {
+      "key": "dimensions",
+      "label_ar": "ابعاد القطعة"
+    },
+    {
+      "key": "period_dynasty",
+      "label_ar": "الفترة ، الاسرة الحاكمة"
+    },
+    {
+      "key": "provenance",
+      "label_ar": "مكان صنع القطعة او العثور عليها"
+    },
+    {
+      "key": "description",
+      "label_ar": "وصف القطعة"
+    }
+  ],
+  "categories_proposed": [
+    {
+      "id": "cat01",
+      "key": "royal_sculpture",
+      "name_ar_proposed": "تماثيل ورؤوس ملكية",
+      "basis": "The name or description identifies a king or queen (للملك / الملكة / \"تمثال ملكي\")."
+    },
+    {
+      "id": "cat02",
+      "key": "deities",
+      "name_ar_proposed": "المعبودات والآلهة",
+      "basis": "The name contains المعبود / المعبودة / الإله / الإلهة / الالهة."
+    },
+    {
+      "id": "cat03",
+      "key": "private_individuals",
+      "name_ar_proposed": "تماثيل الأفراد (كهنة وكتبة وموظفون)",
+      "basis": "The name or description identifies a priest, scribe or official (الكاهن / الكاتب / شيخ البلد)."
+    },
+    {
+      "id": "cat04",
+      "key": "funerary",
+      "name_ar_proposed": "آثار جنائزية",
+      "basis": "The description itself says جنائزي / جنائزية (funerary)."
+    },
+    {
+      "id": "cat05",
+      "key": "stelae",
+      "name_ar_proposed": "لوحات ونقوش",
+      "basis": "The name begins with لوحة (stela / tablet)."
+    }
+  ],
+  "museums": [
+    {
+      "id": "m01",
+      "name_ar_variants": [
+        {
+          "text": "المتحف المصري بالتحرير",
+          "count": 6
+        },
+        {
+          "text": "متحف المصري بالتحرير",
+          "count": 1
+        }
+      ],
+      "canonical_ar_proposed": "المتحف المصري بالتحرير",
+      "city_id": "c01",
+      "artifact_ids": [
+        "a01",
+        "a06",
+        "a07",
+        "a08",
+        "a14",
+        "a16",
+        "a17"
+      ]
+    },
+    {
+      "id": "m02",
+      "name_ar_variants": [
+        {
+          "text": "المتحف البريطاني",
+          "count": 2
+        }
+      ],
+      "canonical_ar_proposed": "المتحف البريطاني",
+      "city_id": "c02",
+      "artifact_ids": [
+        "a02",
+        "a11"
+      ]
+    },
+    {
+      "id": "m03",
+      "name_ar_variants": [
+        {
+          "text": "المتحف اليوناني الروماني بالإسكندرية",
+          "count": 1
+        }
+      ],
+      "canonical_ar_proposed": "المتحف اليوناني الروماني بالإسكندرية",
+      "city_id": "c03",
+      "artifact_ids": [
+        "a03"
+      ]
+    },
+    {
+      "id": "m04",
+      "name_ar_variants": [
+        {
+          "text": "المتحف المصري الكبير",
+          "count": 3
+        }
+      ],
+      "canonical_ar_proposed": "المتحف المصري الكبير",
+      "city_id": "c04",
+      "artifact_ids": [
+        "a04",
+        "a12",
+        "a15"
+      ]
+    },
+    {
+      "id": "m05",
+      "name_ar_variants": [
+        {
+          "text": "متحف الاقصر",
+          "count": 1
+        },
+        {
+          "text": "متحف الأقصر",
+          "count": 1
+        }
+      ],
+      "canonical_ar_proposed": "متحف الاقصر",
+      "city_id": "c05",
+      "artifact_ids": [
+        "a05",
+        "a09"
+      ]
+    },
+    {
+      "id": "m06",
+      "name_ar_variants": [
+        {
+          "text": "المتروبوليتان للفنون",
+          "count": 3
+        },
+        {
+          "text": "متحف المتروبوليتان",
+          "count": 1
+        }
+      ],
+      "canonical_ar_proposed": "المتروبوليتان للفنون",
+      "city_id": "c06",
+      "artifact_ids": [
+        "a10",
+        "a13",
+        "a20",
+        "a21"
+      ]
+    },
+    {
+      "id": "m07",
+      "name_ar_variants": [
+        {
+          "text": "متحف التماسيح",
+          "count": 1
+        }
+      ],
+      "canonical_ar_proposed": "متحف التماسيح",
+      "city_id": "c07",
+      "artifact_ids": [
+        "a18"
+      ]
+    },
+    {
+      "id": "m08",
+      "name_ar_variants": [
+        {
+          "text": "متحف برلين الجديد",
+          "count": 1
+        }
+      ],
+      "canonical_ar_proposed": "متحف برلين الجديد",
+      "city_id": "c08",
+      "artifact_ids": [
+        "a19"
+      ]
+    }
+  ],
+  "cities": [
+    {
+      "id": "c01",
+      "name_ar_variants": [
+        {
+          "text": "القاهرة",
+          "count": 6
+        },
+        {
+          "text": "القاهره",
+          "count": 1
+        }
+      ],
+      "country_ar_as_written": null,
+      "museum_ids": [
+        "m01"
+      ],
+      "artifact_ids": [
+        "a01",
+        "a06",
+        "a07",
+        "a08",
+        "a14",
+        "a16",
+        "a17"
+      ]
+    },
+    {
+      "id": "c02",
+      "name_ar_variants": [
+        {
+          "text": "لندن",
+          "count": 2
+        }
+      ],
+      "country_ar_as_written": null,
+      "museum_ids": [
+        "m02"
+      ],
+      "artifact_ids": [
+        "a02",
+        "a11"
+      ]
+    },
+    {
+      "id": "c03",
+      "name_ar_variants": [
+        {
+          "text": "مدينه الاسكندرية",
+          "count": 1
+        }
+      ],
+      "country_ar_as_written": null,
+      "museum_ids": [
+        "m03"
+      ],
+      "artifact_ids": [
+        "a03"
+      ]
+    },
+    {
+      "id": "c04",
+      "name_ar_variants": [
+        {
+          "text": "الجيزة",
+          "count": 3
+        }
+      ],
+      "country_ar_as_written": null,
+      "museum_ids": [
+        "m04"
+      ],
+      "artifact_ids": [
+        "a04",
+        "a12",
+        "a15"
+      ]
+    },
+    {
+      "id": "c05",
+      "name_ar_variants": [
+        {
+          "text": "الأقصر",
+          "count": 2
+        }
+      ],
+      "country_ar_as_written": null,
+      "museum_ids": [
+        "m05"
+      ],
+      "artifact_ids": [
+        "a05",
+        "a09"
+      ]
+    },
+    {
+      "id": "c06",
+      "name_ar_variants": [
+        {
+          "text": "نيويورك",
+          "count": 3
+        },
+        {
+          "text": "نيويورك ، أمريكا",
+          "count": 1
+        }
+      ],
+      "country_ar_as_written": "أمريكا",
+      "museum_ids": [
+        "m06"
+      ],
+      "artifact_ids": [
+        "a10",
+        "a13",
+        "a20",
+        "a21"
+      ]
+    },
+    {
+      "id": "c07",
+      "name_ar_variants": [
+        {
+          "text": "اسوان",
+          "count": 1
+        }
+      ],
+      "country_ar_as_written": null,
+      "museum_ids": [
+        "m07"
+      ],
+      "artifact_ids": [
+        "a18"
+      ]
+    },
+    {
+      "id": "c08",
+      "name_ar_variants": [
+        {
+          "text": "برلين ، ألمانيا",
+          "count": 1
+        }
+      ],
+      "country_ar_as_written": "ألمانيا",
+      "museum_ids": [
+        "m08"
+      ],
+      "artifact_ids": [
+        "a19"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "a01",
+      "source": {
+        "pdf_page": 2,
+        "sequence": 1
+      },
+      "ar": {
+        "name": "كاعبر (شيخ البلد)",
+        "current_city": "القاهره",
+        "museum": "المتحف المصري بالتحرير",
+        "date": "2435 – 2429 قبل الميلاد",
+        "museum_number": "JE30346",
+        "materials_techniques": "خشب الجميز والأرز – العيون مطعمه بالكالسيت والبلور الصخري والنحاس",
+        "dimensions": "الارتفاع 112سم",
+        "period_dynasty": "الدولة القديمة، الأسرة الخامسة",
+        "provenance": "مصطبة كاعبر شمال سقاره",
+        "description": "يصور التمثال في الحجم الطبيعي وهو يُقدم ساقه اليسرى للأمام، يمسك بيده اليسرى عصا القيادة ، تتميز ملامح وجه بواقعيه شديده وعينين مطعمتين، حالته العامة جيدة رغم بعض الشقوق الطبيعية في الخشب"
+      },
+      "derived": {
+        "museum_number": {
+          "prefix": "JE",
+          "number": "30346",
+          "space_after_prefix": false
+        },
+        "date": {
+          "numbers_as_written": [
+            2435,
+            2429
+          ],
+          "range_min": 2429,
+          "range_max": 2435,
+          "era": "BCE",
+          "era_marker_ar": "قبل الميلاد",
+          "era_stated": true,
+          "century": null
+        },
+        "dimensions": {
+          "height_cm": 112,
+          "width_cm": null,
+          "unlabeled_cm": null,
+          "approximate": false,
+          "unit_ar": "سم"
+        },
+        "period_key_as_written": "old_kingdom",
+        "dynasties": [
+          5
+        ],
+        "ruler_ar": null,
+        "discovery_year": null
+      },
+      "refs": {
+        "museum_id": "m01",
+        "city_id": "c01"
+      },
+      "proposed": {
+        "category_id": "cat03",
+        "category_confidence": "medium",
+        "object_type": "statue",
+        "object_type_basis": {
+          "field": "description",
+          "quote": "يصور التمثال"
+        }
+      },
+      "issues": [
+        {
+          "code": "ALT_NAME_IN_NAME",
+          "severity": "info",
+          "field": "name",
+          "quote": "(شيخ البلد)",
+          "note": "The name field carries an alternative/title in parentheses; decide whether to split into primary name + epithet."
+        }
+      ],
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "a02",
+      "source": {
+        "pdf_page": 3,
+        "sequence": 2
+      },
+      "ar": {
+        "name": "مومياء لقطة محنطه",
+        "current_city": "لندن",
+        "museum": "المتحف البريطاني",
+        "date": "القرن الأول الميلادي \" العصر الروماني \"",
+        "museum_number": "EA 37348",
+        "materials_techniques": "بقايا عظام وأنسجه -كتان-مواد تحنيط راتنجيه- طلاء وألوان",
+        "dimensions": "الارتفاع ٣١.٨٠_العرض ١٢.٥٠سم",
+        "period_dynasty": "العصر الروماني، (أغسطس قيصر)",
+        "provenance": "ابيدوس",
+        "description": "مومياء لقطه ملفوفه بضمادات كتانيه مرتبه في نمط هندسي مربع ومتداخل الجزء العلوي مصمم علي هيئه رأس قطه بارز، مع حاله حفظ ممتازة تظهر تفاصيل الفن الجنائزي في العصر الروماني"
+      },
+      "derived": {
+        "museum_number": {
+          "prefix": "EA",
+          "number": "37348",
+          "space_after_prefix": true
+        },
+        "date": {
+          "numbers_as_written": [],
+          "range_min": null,
+          "range_max": null,
+          "era": "CE",
+          "era_marker_ar": "الميلادي",
+          "era_stated": true,
+          "century": 1
+        },
+        "dimensions": {
+          "height_cm": 31.8,
+          "width_cm": 12.5,
+          "unlabeled_cm": null,
+          "approximate": false,
+          "unit_ar": "سم"
+        },
+        "period_key_as_written": "roman",
+        "dynasties": [],
+        "ruler_ar": "أغسطس قيصر",
+        "discovery_year": null
+      },
+      "refs": {
+        "museum_id": "m02",
+        "city_id": "c02"
+      },
+      "proposed": {
+        "category_id": "cat04",
+        "category_confidence": "high",
+        "object_type": "mummy",
+        "object_type_basis": {
+          "field": "name",
+          "quote": "مومياء"
+        }
+      },
+      "issues": [
+        {
+          "code": "DATE_IS_CENTURY",
+          "severity": "ambiguous",
+          "field": "date",
+          "quote": "القرن الأول الميلادي",
+          "note": "Date is given as a century, not a year range, so it cannot be stored as numeric start/end without a decision."
+        },
+        {
+          "code": "UNIT_STATED_ONCE",
+          "severity": "ambiguous",
+          "field": "dimensions",
+          "quote": "١٢.٥٠سم",
+          "note": "The unit سم appears only once, after the width; the height has no unit of its own (almost certainly the same unit)."
+        },
+        {
+          "code": "MIXED_DIGITS",
+          "severity": "info",
+          "field": "dimensions",
+          "quote": "٣١.٨٠",
+          "note": "Arabic-Indic digits are used here while the other dimension cells use Western digits."
+        },
+        {
+          "code": "SPELLING_VARIANT",
+          "severity": "inconsistent",
+          "field": "name",
+          "quote": "لقطة",
+          "note": "Name spells لقطة (ة) while the description spells لقطه (ه)."
+        }
+      ],
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "a03",
+      "source": {
+        "pdf_page": 4,
+        "sequence": 3
+      },
+      "ar": {
+        "name": "المعبود سيرابيس",
+        "current_city": "مدينه الاسكندرية",
+        "museum": "المتحف اليوناني الروماني بالإسكندرية",
+        "date": "180-130",
+        "museum_number": "GRM 3912",
+        "materials_techniques": "الرخام الأبيض_ نحت وصقل",
+        "dimensions": "الارتفاع التقريبي 85سم",
+        "period_dynasty": "العصر البطلمى",
+        "provenance": "معبد السرابيوم بالإسكندرية",
+        "description": "تمثل نصفي من الرخام للمعبود سيرابيس بملامح يونانية ولحيه كثيفه شعر مموج يرتدي عباءة كلاسيكية ويعلو رأسه تاج الموديوس الأسطواني المزين بأوراق الشجر التمثال مثبت على قاعدة مستديرة وبحالة جيدة"
+      },
+      "derived": {
+        "museum_number": {
+          "prefix": "GRM",
+          "number": "3912",
+          "space_after_prefix": true
+        },
+        "date": {
+          "numbers_as_written": [
+            180,
+            130
+          ],
+          "range_min": 130,
+          "range_max": 180,
+          "era": null,
+          "era_marker_ar": null,
+          "era_stated": false,
+          "century": null
+        },
+        "dimensions": {
+          "height_cm": 85,
+          "width_cm": null,
+          "unlabeled_cm": null,
+          "approximate": true,
+          "unit_ar": "سم"
+        },
+        "period_key_as_written": "ptolemaic",
+        "dynasties": [],
+        "ruler_ar": null,
+        "discovery_year": null
+      },
+      "refs": {
+        "museum_id": "m03",
+        "city_id": "c03"
+      },
+      "proposed": {
+        "category_id": "cat02",
+        "category_confidence": "high",
+        "object_type": "bust",
+        "object_type_basis": {
+          "field": "description",
+          "quote": "تمثل نصفي"
+        }
+      },
+      "issues": [
+        {
+          "code": "NO_ERA_MARKER",
+          "severity": "missing",
+          "field": "date",
+          "quote": "180-130",
+          "note": "The date \"180-130\" has no era marker (no قبل الميلاد / ق.م); the era is not stated."
+        },
+        {
+          "code": "AMBIGUOUS_WORD",
+          "severity": "ambiguous",
+          "field": "description",
+          "quote": "تمثل نصفي",
+          "note": "The description starts \"تمثل نصفي\": could be a missing alef (تمثال نصفي) or the verb تمثل. Left as written."
+        },
+        {
+          "code": "CITY_PREFIX_WORD",
+          "severity": "info",
+          "field": "current_city",
+          "quote": "مدينه الاسكندرية",
+          "note": "City is written \"مدينه الاسكندرية\" (with the word مدينه), unlike the other city cells."
+        },
+        {
+          "code": "LABEL_VARIANT",
+          "severity": "info",
+          "field": null,
+          "quote": null,
+          "note": "Template label for the find-place row reads \"مكان صنع القطعة أو العثور عليها\" (with hamza on أو) on this page."
+        }
+      ],
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "a04",
+      "source": {
+        "pdf_page": 5,
+        "sequence": 4
+      },
+      "ar": {
+        "name": "تمثال خشبي مذهب للملك توت عنخ امون",
+        "current_city": "الجيزة",
+        "museum": "المتحف المصري الكبير",
+        "date": "1323-1332 قبل الميلاد",
+        "museum_number": "JE60710",
+        "materials_techniques": "خشب مغطي بطبقة من رقائق الذهب",
+        "dimensions": "الارتفاع 85.6سم",
+        "period_dynasty": "الدولة الحديثة \"الأسرة الثامنة عشر\"",
+        "provenance": "وادي الملوك \"مقبره الملك توت عنخ آمون kv62",
+        "description": "تمثال خشبي يمثل الملك الشاب يخطو خطوه واسعه للأمام بقدمه اليسرى فوق قاعده مستطيله مطليه بالراتنج الأسود، يتردى التاج الأبيض المزين بحية الصل الملكي ، يرتدي قلادة الواسخ ونقبة الشنديت، يمسك في يده اليسرى عصا طويله ويده اليمنى المذبة"
+      },
+      "derived": {
+        "museum_number": {
+          "prefix": "JE",
+          "number": "60710",
+          "space_after_prefix": false
+        },
+        "date": {
+          "numbers_as_written": [
+            1323,
+            1332
+          ],
+          "range_min": 1323,
+          "range_max": 1332,
+          "era": "BCE",
+          "era_marker_ar": "قبل الميلاد",
+          "era_stated": true,
+          "century": null
+        },
+        "dimensions": {
+          "height_cm": 85.6,
+          "width_cm": null,
+          "unlabeled_cm": null,
+          "approximate": false,
+          "unit_ar": "سم"
+        },
+        "period_key_as_written": "new_kingdom",
+        "dynasties": [
+          18
+        ],
+        "ruler_ar": null,
+        "discovery_year": null
+      },
+      "refs": {
+        "museum_id": "m04",
+        "city_id": "c04"
+      },
+      "proposed": {
+        "category_id": "cat01",
+        "category_confidence": "high",
+        "object_type": "statue",
+        "object_type_basis": {
+          "field": "name",
+          "quote": "تمثال خشبي"
+        }
+      },
+      "issues": [
+        {
+          "code": "ROW_ORDER_DIFFERS",
+          "severity": "inconsistent",
+          "field": null,
+          "quote": null,
+          "note": "On this page the materials row comes BEFORE the museum-number row (rows 5 and 6 swapped vs the template) and the label reads \"الرقم المتحفي\" (without للقطعة)."
+        },
+        {
+          "code": "SUSPECTED_TYPO",
+          "severity": "suspected_typo",
+          "field": "description",
+          "quote": "يتردى",
+          "note": "يتردى looks like a typo for يرتدي (the same sentence later uses يرتدي). Left as written."
+        },
+        {
+          "code": "UNBALANCED_QUOTE",
+          "severity": "inconsistent",
+          "field": "provenance",
+          "quote": "\"مقبره",
+          "note": "An opening quote before مقبره has no closing quote; \"kv62\" is Latin script at the end of the cell."
+        }
+      ],
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "a05",
+      "source": {
+        "pdf_page": 6,
+        "sequence": 5
+      },
+      "ar": {
+        "name": "رأس تمثال للملك أخناتون",
+        "current_city": "الأقصر",
+        "museum": "متحف الاقصر",
+        "date": "1336-1353 قبل الميلاد",
+        "museum_number": "j.838",
+        "materials_techniques": "حجر الرملي- نخت",
+        "dimensions": "الارتفاع 120سم",
+        "period_dynasty": "الدولة القديمة \"الاسرة الثامنة عشر\"",
+        "provenance": "معبد أتون بالكرنك",
+        "description": "رأس ينتمي لتمثال ضخم يصور الملك اخناتون بملامح عصر العمارنة الواقعية يرتدي التاج المزدوج وتظهر علي جبهته الصل الملكي، الرأس بحالة جيدة"
+      },
+      "derived": {
+        "museum_number": {
+          "prefix": "j.",
+          "number": "838",
+          "space_after_prefix": false
+        },
+        "date": {
+          "numbers_as_written": [
+            1336,
+            1353
+          ],
+          "range_min": 1336,
+          "range_max": 1353,
+          "era": "BCE",
+          "era_marker_ar": "قبل الميلاد",
+          "era_stated": true,
+          "century": null
+        },
+        "dimensions": {
+          "height_cm": 120,
+          "width_cm": null,
+          "unlabeled_cm": null,
+          "approximate": false,
+          "unit_ar": "سم"
+        },
+        "period_key_as_written": "old_kingdom",
+        "dynasties": [
+          18
+        ],
+        "ruler_ar": null,
+        "discovery_year": null
+      },
+      "refs": {
+        "museum_id": "m05",
+        "city_id": "c05"
+      },
+      "proposed": {
+        "category_id": "cat01",
+        "category_confidence": "high",
+        "object_type": "head",
+        "object_type_basis": {
+          "field": "name",
+          "quote": "رأس تمثال"
+        }
+      },
+      "issues": [
+        {
+          "code": "PERIOD_DYNASTY_CONFLICT",
+          "severity": "conflict",
+          "field": "period_dynasty",
+          "quote": "الدولة القديمة \"الاسرة الثامنة عشر\"",
+          "note": "Says الدولة القديمة together with the 18th dynasty. Everywhere else in this document the 18th dynasty is paired with الدولة الحديثة (8 other records)."
+        },
+        {
+          "code": "SUSPECTED_TYPO",
+          "severity": "suspected_typo",
+          "field": "materials_techniques",
+          "quote": "نخت",
+          "note": "نخت looks like a typo for نحت (carving), the word used in the materials cell of other records. Left as written."
+        },
+        {
+          "code": "MUSEUM_NUMBER_FORMAT",
+          "severity": "info",
+          "field": "museum_number",
+          "quote": "j.838",
+          "note": "Lower-case prefix with a dot (\"j.838\"); other records use upper-case prefixes without a dot."
+        },
+        {
+          "code": "LABEL_VARIANT",
+          "severity": "info",
+          "field": null,
+          "quote": null,
+          "note": "Template label reads \"المتحف الذي يحتوي القطعة\" (يحتوي instead of يحوي) on this page."
+        }
+      ],
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "a06",
+      "source": {
+        "pdf_page": 7,
+        "sequence": 6
+      },
+      "ar": {
+        "name": "الكاتب المصري",
+        "current_city": "القاهرة",
+        "museum": "المتحف المصري بالتحرير",
+        "date": "2323-2465 قبل الميلاد",
+        "museum_number": "CG36",
+        "materials_techniques": "الحجر الجيري – العيون مطعمة بالكريستال _ الجفن محدد بالنحاس الأخضر",
+        "dimensions": "الارتفاع 51سم. العرض 41سم",
+        "period_dynasty": "عصر الدولة القديمة \"الاسرة الخامسة\"",
+        "provenance": "مقابر سقاره عام 1893م",
+        "description": "يُمثل التمثال رجلاً مجهول الهوية في وضع الجلوس التقليدي للكتبة , يرتدي نقبه بيضاء قصيره، يمسك بيده لفافة مفتوحه جزئياً من البردي، يظهر بجسد واقعي ممتلئ قليلاً يعكس الرفاهية والمكانة المرموقة ويرتدي الشعر المستعار"
+      },
+      "derived": {
+        "museum_number": {
+          "prefix": "CG",
+          "number": "36",
+          "space_after_prefix": false
+        },
+        "date": {
+          "numbers_as_written": [
+            2323,
+            2465
+          ],
+          "range_min": 2323,
+          "range_max": 2465,
+          "era": "BCE",
+          "era_marker_ar": "قبل الميلاد",
+          "era_stated": true,
+          "century": null
+        },
+        "dimensions": {
+          "height_cm": 51,
+          "width_cm": 41,
+          "unlabeled_cm": null,
+          "approximate": false,
+          "unit_ar": "سم"
+        },
+        "period_key_as_written": "old_kingdom",
+        "dynasties": [
+          5
+        ],
+        "ruler_ar": null,
+        "discovery_year": 1893
+      },
+      "refs": {
+        "museum_id": "m01",
+        "city_id": "c01"
+      },
+      "proposed": {
+        "category_id": "cat03",
+        "category_confidence": "high",
+        "object_type": "statue",
+        "object_type_basis": {
+          "field": "description",
+          "quote": "التمثال"
+        }
+      },
+      "issues": [
+        {
+          "code": "ANONYMOUS_SUBJECT",
+          "severity": "info",
+          "field": "description",
+          "quote": "مجهول الهوية",
+          "note": "The description states the man is of unknown identity; the name field is generic."
+        },
+        {
+          "code": "LATIN_COMMA",
+          "severity": "inconsistent",
+          "field": "description",
+          "quote": "للكتبة ,",
+          "note": "A Latin comma with spaces around it is used inside the Arabic sentence."
+        }
+      ],
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "a07",
+      "source": {
+        "pdf_page": 8,
+        "sequence": 7
+      },
+      "ar": {
+        "name": "تمثال للإله أوزيريس",
+        "current_city": "القاهرة",
+        "museum": "المتحف المصري بالتحرير",
+        "date": "526-570",
+        "museum_number": "CG38238",
+        "materials_techniques": "حجر الشست الرمادي الداكن _نحت وصقل",
+        "dimensions": "الارتفاع 89.5 سم – العرض 28 سم",
+        "period_dynasty": "العصر المتأخر \"الاسرة السادسة و العشرين \"",
+        "provenance": "مقبرة \"بسماتيك\" بمنطقة حور محب بسقارة",
+        "description": "تمثال جالس لأوزيريس برداء المومياء يرتدي تاج الآتف واللحية المستعارة ، ممسكاً بالخطاف والمذبة تحمل قاعدته والعمود الخلفي نقوشاً هيروغليفية لبسامتيك"
+      },
+      "derived": {
+        "museum_number": {
+          "prefix": "CG",
+          "number": "38238",
+          "space_after_prefix": false
+        },
+        "date": {
+          "numbers_as_written": [
+            526,
+            570
+          ],
+          "range_min": 526,
+          "range_max": 570,
+          "era": null,
+          "era_marker_ar": null,
+          "era_stated": false,
+          "century": null
+        },
+        "dimensions": {
+          "height_cm": 89.5,
+          "width_cm": 28,
+          "unlabeled_cm": null,
+          "approximate": false,
+          "unit_ar": "سم"
+        },
+        "period_key_as_written": "late_period",
+        "dynasties": [
+          26
+        ],
+        "ruler_ar": null,
+        "discovery_year": null
+      },
+      "refs": {
+        "museum_id": "m01",
+        "city_id": "c01"
+      },
+      "proposed": {
+        "category_id": "cat02",
+        "category_confidence": "high",
+        "object_type": "statue",
+        "object_type_basis": {
+          "field": "name",
+          "quote": "تمثال"
+        }
+      },
+      "issues": [
+        {
+          "code": "NO_ERA_MARKER",
+          "severity": "missing",
+          "field": "date",
+          "quote": "526-570",
+          "note": "The date \"526-570\" has no era marker (the same range on p9 is followed by ق.م)."
+        },
+        {
+          "code": "SPELLING_VARIANT",
+          "severity": "inconsistent",
+          "field": "provenance",
+          "quote": "بسماتيك",
+          "note": "The king/owner name is spelled بسماتيك in the find-place cell and بسامتيك in the description (also بسماتيك on p9)."
+        },
+        {
+          "code": "SPELLING_VARIANT",
+          "severity": "inconsistent",
+          "field": "description",
+          "quote": "بسامتيك",
+          "note": "See the other spelling in the find-place cell."
+        }
+      ],
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "a08",
+      "source": {
+        "pdf_page": 9,
+        "sequence": 8
+      },
+      "ar": {
+        "name": "تمثال الإلهة ايزيس",
+        "current_city": "القاهرة",
+        "museum": "المتحف المصري بالتحرير",
+        "date": "526-570 ق.م",
+        "museum_number": "CG38884",
+        "materials_techniques": "حجر \"الشست الأخضر\" _نحت وصقل",
+        "dimensions": "الارتفاع 89سم – العرض 21سم",
+        "period_dynasty": "العصر المتأخر \"الأسرة السادسة والعشرين \"",
+        "provenance": "مقبره \"بسماتيك\" بجوار معبد حور محب في سقاره",
+        "description": "تمثال مكتمل للإلهة إيزيس جالسة علي العرش ترتدي التاج الحتحوري وقرص الشمس، تُمسك بالعنخ تنتهي القاعدة بنقوش هيروغليفية تحمل ألقاب صاحب المقبرة"
+      },
+      "derived": {
+        "museum_number": {
+          "prefix": "CG",
+          "number": "38884",
+          "space_after_prefix": false
+        },
+        "date": {
+          "numbers_as_written": [
+            526,
+            570
+          ],
+          "range_min": 526,
+          "range_max": 570,
+          "era": "BCE",
+          "era_marker_ar": "ق.م",
+          "era_stated": true,
+          "century": null
+        },
+        "dimensions": {
+          "height_cm": 89,
+          "width_cm": 21,
+          "unlabeled_cm": null,
+          "approximate": false,
+          "unit_ar": "سم"
+        },
+        "period_key_as_written": "late_period",
+        "dynasties": [
+          26
+        ],
+        "ruler_ar": null,
+        "discovery_year": null
+      },
+      "refs": {
+        "museum_id": "m01",
+        "city_id": "c01"
+      },
+      "proposed": {
+        "category_id": "cat02",
+        "category_confidence": "high",
+        "object_type": "statue",
+        "object_type_basis": {
+          "field": "name",
+          "quote": "تمثال"
+        }
+      },
+      "issues": [
+        {
+          "code": "CELL_WRAP",
+          "severity": "info",
+          "field": "provenance",
+          "quote": "في سقاره",
+          "note": "The find-place text wraps onto a second line (سقاره); it belongs to the find-place cell, not the description."
+        }
+      ],
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "a09",
+      "source": {
+        "pdf_page": 10,
+        "sequence": 9
+      },
+      "ar": {
+        "name": "تحتمس الثالث",
+        "current_city": "الأقصر",
+        "museum": "متحف الأقصر",
+        "date": "1425-1479 ق.م",
+        "museum_number": "CG42054",
+        "materials_techniques": "حجر \"الشست الأخضر\"_ نحت مصقول بدقة",
+        "dimensions": "الارتفاع 90.5 سم",
+        "period_dynasty": "عصر الدولة الحديثة \" الاسرة الثامنة عشر\"",
+        "provenance": "خبيئة الكرنك عام 1904",
+        "description": "تمثال ملكي يصور الملك تحتمس الثالث في مظهر الشباب يرتدي النمس مزيناً بالكوبرا واللحية المستعارة يرتدي النقبة الملكية بحزام يحمل خرطوشه \"من خبر رع\" ويقدم القدم اليسرى واليدان بجانب الجسد التمثال مكسور من أسفل الكربتين"
+      },
+      "derived": {
+        "museum_number": {
+          "prefix": "CG",
+          "number": "42054",
+          "space_after_prefix": false
+        },
+        "date": {
+          "numbers_as_written": [
+            1425,
+            1479
+          ],
+          "range_min": 1425,
+          "range_max": 1479,
+          "era": "BCE",
+          "era_marker_ar": "ق.م",
+          "era_stated": true,
+          "century": null
+        },
+        "dimensions": {
+          "height_cm": 90.5,
+          "width_cm": null,
+          "unlabeled_cm": null,
+          "approximate": false,
+          "unit_ar": "سم"
+        },
+        "period_key_as_written": "new_kingdom",
+        "dynasties": [
+          18
+        ],
+        "ruler_ar": null,
+        "discovery_year": 1904
+      },
+      "refs": {
+        "museum_id": "m05",
+        "city_id": "c05"
+      },
+      "proposed": {
+        "category_id": "cat01",
+        "category_confidence": "high",
+        "object_type": "statue",
+        "object_type_basis": {
+          "field": "description",
+          "quote": "تمثال ملكي"
+        }
+      },
+      "issues": [
+        {
+          "code": "MUSEUM_NUMBER_PREFIX",
+          "severity": "ambiguous",
+          "field": "museum_number",
+          "quote": "CG42054",
+          "note": "The museum is متحف الأقصر but the number carries a CG prefix; everywhere else in this document CG numbers appear only on Egyptian Museum (Tahrir) records (CG36, CG38238, CG38884, CG39184), while the other Luxor entry uses j.838. Verify which collection the number belongs to."
+        },
+        {
+          "code": "SUSPECTED_TYPO",
+          "severity": "suspected_typo",
+          "field": "description",
+          "quote": "الكربتين",
+          "note": "الكربتين looks like a typo (probably الركبتين). Left as written."
+        },
+        {
+          "code": "STRAY_SPACE_IN_QUOTES",
+          "severity": "inconsistent",
+          "field": "period_dynasty",
+          "quote": "\" الاسرة",
+          "note": "A space after the opening quote."
+        }
+      ],
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "a10",
+      "source": {
+        "pdf_page": 11,
+        "sequence": 10
+      },
+      "ar": {
+        "name": "تمثال رو",
+        "current_city": "نيويورك ، أمريكا",
+        "museum": "المتروبوليتان للفنون",
+        "date": "1400- 1427 ق.م",
+        "museum_number": "17.190.1960",
+        "materials_techniques": "الحجر الجيري _نحت وتلوين",
+        "dimensions": "الارتفاع 31.5 سم - العرض 16.3 سم",
+        "period_dynasty": "عصر الدولة الحديثة \"الاسرة الثامنة عشر\"",
+        "provenance": "مقبرته بطيبة الغربية (ذراع أبو النجا)",
+        "description": "تمثال ملون \"للكاتب رو\" بحالة جيده يظهر فيها \"رو\" بشعر مستعار مصفف ويحمل لوحة نُقش عليها عينا حورس وسبعة أسطر هيروغليفية لترنيمه الشمس"
+      },
+      "derived": {
+        "museum_number": {
+          "prefix": null,
+          "number": "17.190.1960",
+          "space_after_prefix": false
+        },
+        "date": {
+          "numbers_as_written": [
+            1400,
+            1427
+          ],
+          "range_min": 1400,
+          "range_max": 1427,
+          "era": "BCE",
+          "era_marker_ar": "ق.م",
+          "era_stated": true,
+          "century": null
+        },
+        "dimensions": {
+          "height_cm": 31.5,
+          "width_cm": 16.3,
+          "unlabeled_cm": null,
+          "approximate": false,
+          "unit_ar": "سم"
+        },
+        "period_key_as_written": "new_kingdom",
+        "dynasties": [
+          18
+        ],
+        "ruler_ar": null,
+        "discovery_year": null
+      },
+      "refs": {
+        "museum_id": "m06",
+        "city_id": "c06"
+      },
+      "proposed": {
+        "category_id": "cat03",
+        "category_confidence": "high",
+        "object_type": "statue",
+        "object_type_basis": {
+          "field": "name",
+          "quote": "تمثال رو"
+        }
+      },
+      "issues": [
+        {
+          "code": "COUNTRY_IN_CITY",
+          "severity": "info",
+          "field": "current_city",
+          "quote": "نيويورك ، أمريكا",
+          "note": "The city cell includes the country (\"، أمريكا\"); most other cells give the city only."
+        },
+        {
+          "code": "DATE_DISPLAY",
+          "severity": "ambiguous",
+          "field": "date",
+          "quote": "1400- 1427",
+          "note": "Stored as \"1400- 1427 ق.م\"; in the right-to-left layout the hyphen is displayed immediately left of 1400, so it appears as \"1427 -1400\" and can be misread as a negative number."
+        },
+        {
+          "code": "NAME_TRANSLITERATION",
+          "severity": "ambiguous",
+          "field": "name",
+          "quote": "تمثال رو",
+          "note": "The name is \"رو\" in both the name cell and the description; no other spelling or title is given."
+        }
+      ],
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "a11",
+      "source": {
+        "pdf_page": 12,
+        "sequence": 11
+      },
+      "ar": {
+        "name": "لوحة حجر رشيد",
+        "current_city": "لندن",
+        "museum": "المتحف البريطاني",
+        "date": "196 قبل الميلاد",
+        "museum_number": "EA24",
+        "materials_techniques": "حجر الديوريت_ نحت وصقل _حفر للنصوص",
+        "dimensions": "الارتفاع 112.30 سم – العرض 75.70 سم",
+        "period_dynasty": "العصر البطلمى عهد\" بطليموس الخامس\"",
+        "provenance": "شمال الإسكندرية بالقرب من مدينة رشيد عام ١٧٩٩",
+        "description": "جزء مكسور من لوحة رمادية داكنة، تحمل مرسوماً ملكياً صدر عام ١٩٦ق.م تحتوي اللوحه علي نصاً واحداً مكتوب بثلاث خطوط \"هيروغليفى- ديموطيقى- يوناني\" والمرسوم عبارة عن شُكر من الكهنة للملك"
+      },
+      "derived": {
+        "museum_number": {
+          "prefix": "EA",
+          "number": "24",
+          "space_after_prefix": false
+        },
+        "date": {
+          "numbers_as_written": [
+            196
+          ],
+          "range_min": 196,
+          "range_max": 196,
+          "era": "BCE",
+          "era_marker_ar": "قبل الميلاد",
+          "era_stated": true,
+          "century": null
+        },
+        "dimensions": {
+          "height_cm": 112.3,
+          "width_cm": 75.7,
+          "unlabeled_cm": null,
+          "approximate": false,
+          "unit_ar": "سم"
+        },
+        "period_key_as_written": "ptolemaic",
+        "dynasties": [],
+        "ruler_ar": "بطليموس الخامس",
+        "discovery_year": 1799
+      },
+      "refs": {
+        "museum_id": "m02",
+        "city_id": "c02"
+      },
+      "proposed": {
+        "category_id": "cat05",
+        "category_confidence": "high",
+        "object_type": "stela",
+        "object_type_basis": {
+          "field": "name",
+          "quote": "لوحة حجر رشيد"
+        }
+      },
+      "issues": [
+        {
+          "code": "MIXED_DIGITS",
+          "severity": "info",
+          "field": "provenance",
+          "quote": "١٧٩٩",
+          "note": "Arabic-Indic digits are used for the year here and in the description, Western digits in the date and dimensions cells."
+        },
+        {
+          "code": "DATE_VS_DESCRIPTION",
+          "severity": "info",
+          "field": "date",
+          "quote": "196 قبل الميلاد",
+          "note": "The date cell (196 قبل الميلاد) is the year of the decree mentioned in the description (١٩٦ق.م), not a production range."
+        },
+        {
+          "code": "MIXED_CONTENT_IN_CELL",
+          "severity": "info",
+          "field": "provenance",
+          "quote": "عام ١٧٩٩",
+          "note": "The find-place cell also contains the discovery year."
+        }
+      ],
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "a12",
+      "source": {
+        "pdf_page": 13,
+        "sequence": 12
+      },
+      "ar": {
+        "name": "رأس للمعبودة حتحور",
+        "current_city": "الجيزة",
+        "museum": "المتحف المصري الكبير",
+        "date": "1323-1332 قبل الميلاد",
+        "museum_number": "106",
+        "materials_techniques": "خشب منحوت ومذهب_عيون مطعمة بالزجاج واللازورد _قرون نحاسيه مغطاه براتنج أسود",
+        "dimensions": "الارتفاع 92سم - العرض 40سم",
+        "period_dynasty": "الدولة الحديثة \"الأسرة الثامنة عشر\"",
+        "provenance": "عثر عليها عام ١٩٢٢ داخل غرفه بمقبرة الملك توت عنخ آمون حاميه للمقصورة الكانوبية",
+        "description": "رأس بقره مذهب الوجه والأذنين بنصف عنق وقاعده مطلية باللون الأسود تمتاز بعيون واسعه كُحلت بخطوط سوداء بارزه، ويرتفع منها قرنان نحاسيان طويلان"
+      },
+      "derived": {
+        "museum_number": {
+          "prefix": null,
+          "number": "106",
+          "space_after_prefix": false
+        },
+        "date": {
+          "numbers_as_written": [
+            1323,
+            1332
+          ],
+          "range_min": 1323,
+          "range_max": 1332,
+          "era": "BCE",
+          "era_marker_ar": "قبل الميلاد",
+          "era_stated": true,
+          "century": null
+        },
+        "dimensions": {
+          "height_cm": 92,
+          "width_cm": 40,
+          "unlabeled_cm": null,
+          "approximate": false,
+          "unit_ar": "سم"
+        },
+        "period_key_as_written": "new_kingdom",
+        "dynasties": [
+          18
+        ],
+        "ruler_ar": null,
+        "discovery_year": 1922
+      },
+      "refs": {
+        "museum_id": "m04",
+        "city_id": "c04"
+      },
+      "proposed": {
+        "category_id": "cat02",
+        "category_confidence": "high",
+        "object_type": "head",
+        "object_type_basis": {
+          "field": "name",
+          "quote": "رأس للمعبودة"
+        }
+      },
+      "issues": [
+        {
+          "code": "CELL_BOUNDARY",
+          "severity": "ambiguous",
+          "field": "provenance",
+          "quote": "حاميه للمقصورة الكانوبية",
+          "note": "The find-place cell ends with a descriptive phrase (حاميه للمقصورة الكانوبية) that reads like description content; kept in the cell where the page prints it."
+        },
+        {
+          "code": "MUSEUM_NUMBER_FORMAT",
+          "severity": "ambiguous",
+          "field": "museum_number",
+          "quote": "106",
+          "note": "A bare number (\"106\") with no prefix; the other Grand Egyptian Museum records here use JE numbers (JE60710, JE 60686)."
+        },
+        {
+          "code": "MIXED_CONTENT_IN_CELL",
+          "severity": "info",
+          "field": "provenance",
+          "quote": "عام ١٩٢٢",
+          "note": "The find-place cell also contains the discovery year."
+        }
+      ],
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "a13",
+      "source": {
+        "pdf_page": 14,
+        "sequence": 13
+      },
+      "ar": {
+        "name": "تمثال للإله حورس يحمي الملك",
+        "current_city": "نيويورك",
+        "museum": "متحف المتروبوليتان",
+        "date": "343-360 قبل الميلاد",
+        "museum_number": "34.2.1",
+        "materials_techniques": "الحجر الجيري",
+        "dimensions": "الارتفاع 72سم - العرض 20سم",
+        "period_dynasty": "الاسرة الثلاثون في عهد نختنبو الثاني",
+        "provenance": "هليوبلس",
+        "description": "يقف الاله حورس يحمي الملك يعلو راس الصقر التاج المزدوج"
+      },
+      "derived": {
+        "museum_number": {
+          "prefix": null,
+          "number": "34.2.1",
+          "space_after_prefix": false
+        },
+        "date": {
+          "numbers_as_written": [
+            343,
+            360
+          ],
+          "range_min": 343,
+          "range_max": 360,
+          "era": "BCE",
+          "era_marker_ar": "قبل الميلاد",
+          "era_stated": true,
+          "century": null
+        },
+        "dimensions": {
+          "height_cm": 72,
+          "width_cm": 20,
+          "unlabeled_cm": null,
+          "approximate": false,
+          "unit_ar": "سم"
+        },
+        "period_key_as_written": null,
+        "dynasties": [
+          30
+        ],
+        "ruler_ar": "نختنبو الثاني",
+        "discovery_year": null
+      },
+      "refs": {
+        "museum_id": "m06",
+        "city_id": "c06"
+      },
+      "proposed": {
+        "category_id": "cat02",
+        "category_confidence": "medium",
+        "object_type": "statue",
+        "object_type_basis": {
+          "field": "name",
+          "quote": "تمثال للإله"
+        }
+      },
+      "issues": [
+        {
+          "code": "NO_PERIOD_NAME",
+          "severity": "missing",
+          "field": "period_dynasty",
+          "quote": "الاسرة الثلاثون في عهد نختنبو الثاني",
+          "note": "Gives the 30th dynasty and a king, but no period name (الدولة/العصر)."
+        },
+        {
+          "code": "MUSEUM_NAME_VARIANT",
+          "severity": "inconsistent",
+          "field": "museum",
+          "quote": "متحف المتروبوليتان",
+          "note": "Written \"متحف المتروبوليتان\"; the other New York records write \"المتروبوليتان للفنون\"."
+        },
+        {
+          "code": "SHORT_DESCRIPTION",
+          "severity": "info",
+          "field": "description",
+          "quote": null,
+          "note": "One short sentence without punctuation; no condition, material detail or inscription information."
+        },
+        {
+          "code": "LABEL_VARIANT",
+          "severity": "info",
+          "field": null,
+          "quote": null,
+          "note": "Template label for the period row is printed with a hamza (الأسرة) on this page."
+        }
+      ],
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "a14",
+      "source": {
+        "pdf_page": 15,
+        "sequence": 14
+      },
+      "ar": {
+        "name": "تمثال الكاهن رع نفر",
+        "current_city": "القاهرة",
+        "museum": "المتحف المصري بالتحرير",
+        "date": "2500_2465 قبل ميلادي",
+        "museum_number": "JE 10063",
+        "materials_techniques": "الحجر الجيري الملون _ نحت وتلوين",
+        "dimensions": "الارتفاع 178سم",
+        "period_dynasty": "الدولة القديمة \"اواخر الأسرة الرابعة وبداية الاسرة الخامسة \"",
+        "provenance": "سرداب مصطبته في سقاره",
+        "description": "تمثال الكاهن الأكبر \"رع نفر\" مقدم الساق اليسرى للأمام يرتدي شعراً مستعاراً ونقبه قصيره بحزام ملامحه جاده ويستند لعمود دعم خلفي"
+      },
+      "derived": {
+        "museum_number": {
+          "prefix": "JE",
+          "number": "10063",
+          "space_after_prefix": true
+        },
+        "date": {
+          "numbers_as_written": [
+            2500,
+            2465
+          ],
+          "range_min": 2465,
+          "range_max": 2500,
+          "era": "BCE",
+          "era_marker_ar": "قبل ميلادي",
+          "era_stated": true,
+          "century": null
+        },
+        "dimensions": {
+          "height_cm": 178,
+          "width_cm": null,
+          "unlabeled_cm": null,
+          "approximate": false,
+          "unit_ar": "سم"
+        },
+        "period_key_as_written": "old_kingdom",
+        "dynasties": [
+          4,
+          5
+        ],
+        "ruler_ar": null,
+        "discovery_year": null
+      },
+      "refs": {
+        "museum_id": "m01",
+        "city_id": "c01"
+      },
+      "proposed": {
+        "category_id": "cat03",
+        "category_confidence": "high",
+        "object_type": "statue",
+        "object_type_basis": {
+          "field": "name",
+          "quote": "تمثال الكاهن"
+        }
+      },
+      "issues": [
+        {
+          "code": "DATE_UNDERSCORE",
+          "severity": "inconsistent",
+          "field": "date",
+          "quote": "2500_2465",
+          "note": "The range is joined with an underscore (\"2500_2465\")."
+        },
+        {
+          "code": "TWO_DYNASTIES",
+          "severity": "info",
+          "field": "period_dynasty",
+          "quote": "اواخر الأسرة الرابعة وبداية الاسرة الخامسة",
+          "note": "Spans two dynasties (late 4th and early 5th)."
+        }
+      ],
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "a15",
+      "source": {
+        "pdf_page": 16,
+        "sequence": 15
+      },
+      "ar": {
+        "name": "تمثال الإلهة سرقت",
+        "current_city": "الجيزة",
+        "museum": "المتحف المصري الكبير",
+        "date": "1323_1323ق.م",
+        "museum_number": "JE 60686",
+        "materials_techniques": "خشب مذهب_ نحت وتطعيم",
+        "dimensions": "الارتفاع 90سم",
+        "period_dynasty": "الدولة الحديثة \"الأسرة الثامنة عشر\"",
+        "provenance": "الأقصر، وادي الملوك، مقبرة الملك توت عنخ آمون",
+        "description": "امرأة رشيقة مادّه ذراعيها للحماية، ترتدي ثوباً ويعلو رأسها عقرب ، الملامح دقيقة جداً"
+      },
+      "derived": {
+        "museum_number": {
+          "prefix": "JE",
+          "number": "60686",
+          "space_after_prefix": true
+        },
+        "date": {
+          "numbers_as_written": [
+            1323,
+            1323
+          ],
+          "range_min": 1323,
+          "range_max": 1323,
+          "era": "BCE",
+          "era_marker_ar": "ق.م",
+          "era_stated": true,
+          "century": null
+        },
+        "dimensions": {
+          "height_cm": 90,
+          "width_cm": null,
+          "unlabeled_cm": null,
+          "approximate": false,
+          "unit_ar": "سم"
+        },
+        "period_key_as_written": "new_kingdom",
+        "dynasties": [
+          18
+        ],
+        "ruler_ar": null,
+        "discovery_year": null
+      },
+      "refs": {
+        "museum_id": "m04",
+        "city_id": "c04"
+      },
+      "proposed": {
+        "category_id": "cat02",
+        "category_confidence": "high",
+        "object_type": "statue",
+        "object_type_basis": {
+          "field": "name",
+          "quote": "تمثال الإلهة"
+        }
+      },
+      "issues": [
+        {
+          "code": "DUPLICATE_YEAR",
+          "severity": "suspected_typo",
+          "field": "date",
+          "quote": "1323_1323",
+          "note": "Both ends of the range are the same year (\"1323_1323\"); pages 5 and 13 give 1323-1332 for objects from the same tomb. Left as written."
+        },
+        {
+          "code": "FIND_PLACE_VS_MUSEUM",
+          "severity": "info",
+          "field": "provenance",
+          "quote": "الأقصر، وادي الملوك",
+          "note": "Found in Luxor (Valley of the Kings) but held in Giza; both are stated, nothing is missing."
+        }
+      ],
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "a16",
+      "source": {
+        "pdf_page": 17,
+        "sequence": 16
+      },
+      "ar": {
+        "name": "تمثال الالهة تاورت",
+        "current_city": "القاهرة",
+        "museum": "المتحف المصري بالتحرير",
+        "date": "525-664 قبل ميلادي",
+        "museum_number": "CG 39184",
+        "materials_techniques": "حجرالشست الاسود",
+        "dimensions": "الارتفاع 96 سم",
+        "period_dynasty": "العصر المتأخر \"الاسر السادسة و العشرين\"",
+        "provenance": "الأقصر \" معبد الكرنك \"",
+        "description": "يدمج بين كائنات قوية لحماية الأمومة رأس أنثى فرس نهر بملامح لبؤة، وجسد ممتلئ ذو صدر مترهل وبطن بارز يرمز للخصوبة، يستند بمخالبه الأمامية على رموز الـ \"سا\" تعني الحماية"
+      },
+      "derived": {
+        "museum_number": {
+          "prefix": "CG",
+          "number": "39184",
+          "space_after_prefix": true
+        },
+        "date": {
+          "numbers_as_written": [
+            525,
+            664
+          ],
+          "range_min": 525,
+          "range_max": 664,
+          "era": "BCE",
+          "era_marker_ar": "قبل ميلادي",
+          "era_stated": true,
+          "century": null
+        },
+        "dimensions": {
+          "height_cm": 96,
+          "width_cm": null,
+          "unlabeled_cm": null,
+          "approximate": false,
+          "unit_ar": "سم"
+        },
+        "period_key_as_written": "late_period",
+        "dynasties": [
+          26
+        ],
+        "ruler_ar": null,
+        "discovery_year": null
+      },
+      "refs": {
+        "museum_id": "m01",
+        "city_id": "c01"
+      },
+      "proposed": {
+        "category_id": "cat02",
+        "category_confidence": "high",
+        "object_type": "statue",
+        "object_type_basis": {
+          "field": "name",
+          "quote": "تمثال الالهة"
+        }
+      },
+      "issues": [
+        {
+          "code": "ERA_MARKER_VARIANT",
+          "severity": "inconsistent",
+          "field": "date",
+          "quote": "قبل ميلادي",
+          "note": "Era marker is written \"قبل ميلادي\" (also on p15) rather than \"قبل الميلاد\"."
+        },
+        {
+          "code": "PLURAL_DYNASTY_WORD",
+          "severity": "inconsistent",
+          "field": "period_dynasty",
+          "quote": "الاسر السادسة و العشرين",
+          "note": "Uses the plural الاسر with a singular ordinal; other records use الأسرة/الاسرة."
+        },
+        {
+          "code": "MISSING_SPACE",
+          "severity": "inconsistent",
+          "field": "materials_techniques",
+          "quote": "حجرالشست",
+          "note": "Words are joined without a space (حجرالشست)."
+        }
+      ],
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "a17",
+      "source": {
+        "pdf_page": 18,
+        "sequence": 17
+      },
+      "ar": {
+        "name": "برديه ماحربري (كتاب الموتى )",
+        "current_city": "القاهرة",
+        "museum": "متحف المصري بالتحرير",
+        "date": "1400-1427 قبل الميلاد",
+        "museum_number": "JE2400",
+        "materials_techniques": "ورق البردي، الوان ، حبر طبيعي",
+        "dimensions": "الارتفاع حوالي 29سم",
+        "period_dynasty": "الدولة الحديثة \"الأسرة الثامنة عشر\"",
+        "provenance": "الأقصر، وادي الملوك",
+        "description": "جزء من برديه جنائزية ملونة يظهر فيها النبيل \"حرمابري\" في وضع التعبد أمام سبع أبقار وثور مقدس موزعين داخل مربعات مع موائد قرابين تحيط بهم نصوص هيروغليفية رأسيه"
+      },
+      "derived": {
+        "museum_number": {
+          "prefix": "JE",
+          "number": "2400",
+          "space_after_prefix": false
+        },
+        "date": {
+          "numbers_as_written": [
+            1400,
+            1427
+          ],
+          "range_min": 1400,
+          "range_max": 1427,
+          "era": "BCE",
+          "era_marker_ar": "قبل الميلاد",
+          "era_stated": true,
+          "century": null
+        },
+        "dimensions": {
+          "height_cm": 29,
+          "width_cm": null,
+          "unlabeled_cm": null,
+          "approximate": true,
+          "unit_ar": "سم"
+        },
+        "period_key_as_written": "new_kingdom",
+        "dynasties": [
+          18
+        ],
+        "ruler_ar": null,
+        "discovery_year": null
+      },
+      "refs": {
+        "museum_id": "m01",
+        "city_id": "c01"
+      },
+      "proposed": {
+        "category_id": "cat04",
+        "category_confidence": "high",
+        "object_type": "papyrus",
+        "object_type_basis": {
+          "field": "name",
+          "quote": "برديه"
+        }
+      },
+      "issues": [
+        {
+          "code": "NAME_SPELLING_VARIANT",
+          "severity": "inconsistent",
+          "field": "name",
+          "quote": "ماحربري",
+          "note": "The owner is spelled ماحربري in the name cell and حرمابري in the description."
+        },
+        {
+          "code": "NAME_SPELLING_VARIANT",
+          "severity": "inconsistent",
+          "field": "description",
+          "quote": "حرمابري",
+          "note": "See the other spelling in the name cell."
+        },
+        {
+          "code": "MUSEUM_NAME_VARIANT",
+          "severity": "inconsistent",
+          "field": "museum",
+          "quote": "متحف المصري بالتحرير",
+          "note": "Written without the article (\"متحف المصري بالتحرير\"); other records write \"المتحف المصري بالتحرير\"."
+        },
+        {
+          "code": "DIMENSION_APPROXIMATE",
+          "severity": "info",
+          "field": "dimensions",
+          "quote": "حوالي 29سم",
+          "note": "Height is approximate (حوالي); no width is given."
+        }
+      ],
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "a18",
+      "source": {
+        "pdf_page": 19,
+        "sequence": 18
+      },
+      "ar": {
+        "name": "تمثال كتله نذري \"للكاهن نب نفر\"",
+        "current_city": "اسوان",
+        "museum": "متحف التماسيح",
+        "date": "1353-1391 قبل الميلاد",
+        "museum_number": "J136",
+        "materials_techniques": "الجرانيت الاسود_ نحت بارز ونحت غائر",
+        "dimensions": "55سم",
+        "period_dynasty": "الدولة الحديثة \"الاسرة الثامنة عشر \"",
+        "provenance": "عثر عليها في منطقه الدمامشة التابعه لمركز أرمنت بمحافظة الأقصر",
+        "description": "كتله من الجرانيت الأسود يعلوها تمساحان متجاوران للمعبود سوبك ، يتوسط اللوح وجه المعبودة حتحور مع نصوص هيروغليفية للكاهن \" نب نفر\" وعائلته"
+      },
+      "derived": {
+        "museum_number": {
+          "prefix": "J",
+          "number": "136",
+          "space_after_prefix": false
+        },
+        "date": {
+          "numbers_as_written": [
+            1353,
+            1391
+          ],
+          "range_min": 1353,
+          "range_max": 1391,
+          "era": "BCE",
+          "era_marker_ar": "قبل الميلاد",
+          "era_stated": true,
+          "century": null
+        },
+        "dimensions": {
+          "height_cm": null,
+          "width_cm": null,
+          "unlabeled_cm": 55,
+          "approximate": false,
+          "unit_ar": "سم"
+        },
+        "period_key_as_written": "new_kingdom",
+        "dynasties": [
+          18
+        ],
+        "ruler_ar": null,
+        "discovery_year": null
+      },
+      "refs": {
+        "museum_id": "m07",
+        "city_id": "c07"
+      },
+      "proposed": {
+        "category_id": "cat03",
+        "category_confidence": "high",
+        "object_type": "block_statue",
+        "object_type_basis": {
+          "field": "name",
+          "quote": "تمثال كتله"
+        }
+      },
+      "issues": [
+        {
+          "code": "DIMENSION_UNLABELED",
+          "severity": "ambiguous",
+          "field": "dimensions",
+          "quote": "55سم",
+          "note": "Only \"55سم\" with no label: it is not stated whether this is height, width or depth."
+        },
+        {
+          "code": "SPELLING_VARIANT",
+          "severity": "inconsistent",
+          "field": "materials_techniques",
+          "quote": "الجرانيت الاسود",
+          "note": "الاسود (no hamza) here vs الأسود (hamza) in the description."
+        },
+        {
+          "code": "CITY_VS_MUSEUM",
+          "severity": "info",
+          "field": "current_city",
+          "quote": "اسوان",
+          "note": "City is given as اسوان; the museum name (متحف التماسيح) carries no place name, so the exact town cannot be confirmed from this document."
+        },
+        {
+          "code": "STRAY_SPACE_IN_QUOTES",
+          "severity": "inconsistent",
+          "field": "period_dynasty",
+          "quote": "عشر \"",
+          "note": "A space before the closing quote."
+        }
+      ],
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "a19",
+      "source": {
+        "pdf_page": 20,
+        "sequence": 19
+      },
+      "ar": {
+        "name": "رأس الملكة نفرتيتي",
+        "current_city": "برلين ، ألمانيا",
+        "museum": "متحف برلين الجديد",
+        "date": "1345 قبل الميلاد",
+        "museum_number": "ÄM 21300",
+        "materials_techniques": "الحجر الجيري _ جص",
+        "dimensions": "الارتفاع 48سم – العرض 24.5سم",
+        "period_dynasty": "الدولة الحديثة \"الأسرة الثامنة عشرة\"",
+        "provenance": "ورشة النحات تحتمس بتل العمارنة عام 19١٢",
+        "description": "منحوتة نصفية للملكة نفرتيتي، بملامح دقيقة ورقبة مشدودة ترتدي تاجاً أزرق طويلاً مسطح القمة ,العين اليمني مطّعمة بحدقة من الكوارتز الأسود الثابت بشمع العسل ,بينما تفتقر العين اليسرى إلى أي تطعيم وتظهر فارغة"
+      },
+      "derived": {
+        "museum_number": {
+          "prefix": "ÄM",
+          "number": "21300",
+          "space_after_prefix": true
+        },
+        "date": {
+          "numbers_as_written": [
+            1345
+          ],
+          "range_min": 1345,
+          "range_max": 1345,
+          "era": "BCE",
+          "era_marker_ar": "قبل الميلاد",
+          "era_stated": true,
+          "century": null
+        },
+        "dimensions": {
+          "height_cm": 48,
+          "width_cm": 24.5,
+          "unlabeled_cm": null,
+          "approximate": false,
+          "unit_ar": "سم"
+        },
+        "period_key_as_written": "new_kingdom",
+        "dynasties": [
+          18
+        ],
+        "ruler_ar": null,
+        "discovery_year": 1912
+      },
+      "refs": {
+        "museum_id": "m08",
+        "city_id": "c08"
+      },
+      "proposed": {
+        "category_id": "cat01",
+        "category_confidence": "high",
+        "object_type": "bust",
+        "object_type_basis": {
+          "field": "description",
+          "quote": "منحوتة نصفية"
+        }
+      },
+      "issues": [
+        {
+          "code": "MIXED_DIGITS_IN_NUMBER",
+          "severity": "ambiguous",
+          "field": "provenance",
+          "quote": "19١٢",
+          "note": "The year mixes Western and Arabic-Indic digits in one number (19 + ١٢); read as 1912, preserved as printed."
+        },
+        {
+          "code": "FEMININE_FORM_VARIANT",
+          "severity": "inconsistent",
+          "field": "period_dynasty",
+          "quote": "عشرة",
+          "note": "Writes الثامنة عشرة; other records write الثامنة عشر."
+        },
+        {
+          "code": "LATIN_COMMA",
+          "severity": "inconsistent",
+          "field": "description",
+          "quote": " ,العين",
+          "note": "Latin commas with a space before and none after (\" ,العين\", \" ,بينما\")."
+        },
+        {
+          "code": "NAME_VS_DESCRIPTION",
+          "severity": "info",
+          "field": "name",
+          "quote": "رأس الملكة نفرتيتي",
+          "note": "The name says رأس (head) while the description says منحوتة نصفية (bust)."
+        }
+      ],
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "a20",
+      "source": {
+        "pdf_page": 21,
+        "sequence": 20
+      },
+      "ar": {
+        "name": "لوحة حورس السحرية",
+        "current_city": "نيويورك",
+        "museum": "المتروبوليتان للفنون",
+        "date": "323-280ق.م",
+        "museum_number": "20.2.23",
+        "materials_techniques": "حجر الشست الأخضر الداكن _ نحت بارز ونحت غائر",
+        "dimensions": "الارتفاع 83.5سم. العرض 33.5سم",
+        "period_dynasty": "العصر البطلمى",
+        "provenance": null,
+        "description": null
+      },
+      "derived": {
+        "museum_number": {
+          "prefix": null,
+          "number": "20.2.23",
+          "space_after_prefix": false
+        },
+        "date": {
+          "numbers_as_written": [
+            323,
+            280
+          ],
+          "range_min": 280,
+          "range_max": 323,
+          "era": "BCE",
+          "era_marker_ar": "ق.م",
+          "era_stated": true,
+          "century": null
+        },
+        "dimensions": {
+          "height_cm": 83.5,
+          "width_cm": 33.5,
+          "unlabeled_cm": null,
+          "approximate": false,
+          "unit_ar": "سم"
+        },
+        "period_key_as_written": "ptolemaic",
+        "dynasties": [],
+        "ruler_ar": null,
+        "discovery_year": null
+      },
+      "refs": {
+        "museum_id": "m06",
+        "city_id": "c06"
+      },
+      "proposed": {
+        "category_id": "cat05",
+        "category_confidence": "high",
+        "object_type": "stela",
+        "object_type_basis": {
+          "field": "name",
+          "quote": "لوحة حورس السحرية"
+        }
+      },
+      "issues": [
+        {
+          "code": "EMPTY_CELL",
+          "severity": "missing",
+          "field": "provenance",
+          "quote": null,
+          "note": "Find-place cell is empty on the page."
+        },
+        {
+          "code": "EMPTY_CELL",
+          "severity": "missing",
+          "field": "description",
+          "quote": null,
+          "note": "Description cell is empty on the page; only 8 of 10 fields are filled."
+        },
+        {
+          "code": "LABEL_VARIANT",
+          "severity": "info",
+          "field": null,
+          "quote": null,
+          "note": "Template label reads \"المتحف الذي يحتوي القطعة\" (يحتوي) on this page."
+        },
+        {
+          "code": "DATE_FORMAT",
+          "severity": "info",
+          "field": "date",
+          "quote": "323-280ق.م",
+          "note": "No space before ق.م (\"323-280ق.م\")."
+        }
+      ],
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "a21",
+      "source": {
+        "pdf_page": 22,
+        "sequence": 21
+      },
+      "ar": {
+        "name": "تمثال للمعبودة باستت",
+        "current_city": "نيويورك",
+        "museum": "المتروبوليتان للفنون",
+        "date": "بين 332 إلى 30 قبل الميلاد",
+        "museum_number": "56.16.1",
+        "materials_techniques": "برونز",
+        "dimensions": "ارتفاع 27.4 سم",
+        "period_dynasty": "العصر البطلمي",
+        "provenance": "غير معروف",
+        "description": "قطة تجلس في وضعية رأسية مهيبة فوق قوائمها، وأبدع النحات في إظهار تفاصيل عضلاتها المرنة ومخالبها الكبيرة لتوضيح قوتها الفطرية وحيويتها"
+      },
+      "derived": {
+        "museum_number": {
+          "prefix": null,
+          "number": "56.16.1",
+          "space_after_prefix": false
+        },
+        "date": {
+          "numbers_as_written": [
+            332,
+            30
+          ],
+          "range_min": 30,
+          "range_max": 332,
+          "era": "BCE",
+          "era_marker_ar": "قبل الميلاد",
+          "era_stated": true,
+          "century": null
+        },
+        "dimensions": {
+          "height_cm": 27.4,
+          "width_cm": null,
+          "unlabeled_cm": null,
+          "approximate": false,
+          "unit_ar": "سم"
+        },
+        "period_key_as_written": "ptolemaic",
+        "dynasties": [],
+        "ruler_ar": null,
+        "discovery_year": null
+      },
+      "refs": {
+        "museum_id": "m06",
+        "city_id": "c06"
+      },
+      "proposed": {
+        "category_id": "cat02",
+        "category_confidence": "high",
+        "object_type": "statue",
+        "object_type_basis": {
+          "field": "name",
+          "quote": "تمثال للمعبودة"
+        }
+      },
+      "issues": [
+        {
+          "code": "EXPLICIT_UNKNOWN",
+          "severity": "info",
+          "field": "provenance",
+          "quote": "غير معروف",
+          "note": "Find-place is explicitly written as unknown; this is a stated value, not an empty cell."
+        },
+        {
+          "code": "DATE_AS_WORDS",
+          "severity": "info",
+          "field": "date",
+          "quote": "بين 332 إلى 30 قبل الميلاد",
+          "note": "The range is written with the words بين ... إلى."
+        },
+        {
+          "code": "LABEL_FORM",
+          "severity": "info",
+          "field": "dimensions",
+          "quote": "ارتفاع 27.4 سم",
+          "note": "Height is written ارتفاع (no definite article), unlike الارتفاع elsewhere."
+        }
+      ],
+      "review_status": "unreviewed"
+    }
+  ]
+}

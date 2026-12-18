@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>وضع التجربة — المتحف الرقمي</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed": "#c5eae2",
+            "inverse-on-surface": "#ffefd6",
+            "tertiary-fixed-dim": "#dfc0b1",
+            "on-tertiary-fixed-variant": "#574237",
+            "tertiary-fixed": "#fcdccc",
+            "on-error": "#ffffff",
+            "on-primary-fixed": "#00201c",
+            "secondary": "#78591e",
+            "primary": "#001a16",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-high": "#f9e6c7",
+            "surface": "#fff8f2",
+            "on-primary-fixed-variant": "#2a4d47",
+            "surface-variant": "#f3e0c2",
+            "surface-container-low": "#fff2e0",
+            "error": "#ba1a1a",
+            "primary-fixed-dim": "#a9cec6",
+            "background": "#fff8f2",
+            "on-secondary-container": "#795a1f",
+            "surface-bright": "#fff8f2",
+            "on-secondary-fixed": "#271900",
+            "secondary-container": "#fed48d",
+            "primary-container": "#0b302b",
+            "on-error-container": "#93000a",
+            "on-primary": "#ffffff",
+            "secondary-fixed": "#ffdea9",
+            "surface-dim": "#ebd8ba",
+            "secondary-fixed-dim": "#e9c07b",
+            "tertiary": "#221209",
+            "on-secondary": "#ffffff",
+            "on-secondary-fixed-variant": "#5d4206",
+            "inverse-primary": "#a9cec6",
+            "tertiary-container": "#39261c",
+            "error-container": "#ffdad6",
+            "outline": "#717976",
+            "surface-container-highest": "#f3e0c2",
+            "on-tertiary-fixed": "#28180e",
+            "on-surface": "#241a07",
+            "on-tertiary-container": "#a78c7e",
+            "on-tertiary": "#ffffff",
+            "on-primary-container": "#759992",
+            "surface-tint": "#42655f",
+            "on-surface-variant": "#414846",
+            "surface-container": "#ffebcd",
+            "inverse-surface": "#3a2f1a",
+            "outline-variant": "#c1c8c5",
+            "on-background": "#241a07"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Manrope"
+            ],
+            "display": [
+              "Manrope"
+            ],
+            "body": [
+              "Inter"
+            ],
+            "label": [
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background-color: #fff8f2;
+      color: #241a07;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .font-arabic-display {
+      font-family: 'Cairo', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .crystal-sheet {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 248, 242, 0.58) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow:
+        0 20px 44px -12px rgba(73, 53, 42, 0.14),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+    }
+    .crystal-tile {
+      background: rgba(255, 255, 255, 0.42);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.65);
+    }
+    .crystal-tile-selected {
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow:
+        0 8px 20px -8px rgba(11, 48, 43, 0.12),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen bg-surface-dim/40 flex justify-center items-start">
+<!-- Mobile 390px Frame -->
+<div class="relative w-full max-w-[390px] min-h-screen bg-surface overflow-hidden shadow-2xl">
+<!-- Softly Blurred Museum Home Page Background -->
+<div class="relative min-h-screen flex flex-col justify-between blur-[3px] opacity-85 pointer-events-none select-none">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-30 flex justify-between items-center px-4 h-14 bg-surface/60 backdrop-blur-xl shadow-sm">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="museum">museum</span>
+<span class="font-arabic-display text-lg font-bold text-primary tracking-tight">المتحف الرقمي</span>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-primary" type="button">
+<span class="material-symbols-outlined text-xl" data-icon="search">search</span>
+</button>
+</header>
+<!-- Main Museum Content -->
+<main class="pt-20 px-4 pb-28 space-y-6">
+<!-- Hero Section -->
+<section class="rounded-3xl bg-surface-container-low/80 border border-outline-variant/30 p-5 space-y-4">
+<div class="space-y-1.5">
+<span class="text-xs font-medium text-secondary">المعرض الدائم</span>
+<h1 class="font-arabic-display text-xl font-bold text-primary leading-snug">
+              متحف كلية الآداب الرقمي — جامعة كفر الشيخ
+            </h1>
+</div>
+<!-- Empty Arch-Shaped Niche -->
+<div class="w-full h-44 rounded-t-full rounded-b-xl bg-surface-container/60 border border-outline-variant/40 flex flex-col items-center justify-center gap-2 px-4 text-center">
+<span class="material-symbols-outlined text-outline text-2xl" data-icon="account_balance">account_balance</span>
+<span class="text-xs text-on-surface-variant font-medium">صورة القطعة قيد الإعداد</span>
+</div>
+</section>
+<!-- Featured Artifact Card -->
+<section class="rounded-3xl bg-surface-container-lowest/70 border border-outline-variant/30 p-4 space-y-3">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-secondary">قطعة مختارة</span>
+<span class="text-xs text-on-surface-variant">رقم السجل ١٠٤</span>
+</div>
+<!-- Empty Arch-Shaped Niche -->
+<div class="w-full h-36 rounded-t-full rounded-b-xl bg-surface-container-low border border-outline-variant/35 flex flex-col items-center justify-center gap-2 px-4 text-center">
+<span class="material-symbols-outlined text-outline text-2xl" data-icon="inventory_2">inventory_2</span>
+<span class="text-xs text-on-surface-variant font-medium">صورة القطعة قيد الإعداد</span>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-30 px-4 pb-4">
+<div class="flex justify-around items-center px-2 py-1.5 rounded-full bg-surface/65 backdrop-blur-2xl shadow-lg">
+<div class="flex flex-col items-center justify-center bg-surface-container-lowest/70 text-primary rounded-full px-5 py-2 backdrop-blur-md">
+<span class="material-symbols-outlined text-xl" data-icon="home">home</span>
+<span class="text-xs font-medium mt-0.5">الرئيسية</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-2">
+<span class="material-symbols-outlined text-xl" data-icon="collections_bookmark">collections_bookmark</span>
+<span class="text-xs font-medium mt-0.5">المجموعة</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-2">
+<span class="material-symbols-outlined text-xl" data-icon="favorite">favorite</span>
+<span class="text-xs font-medium mt-0.5">المفضلة</span>
+</div>
+</div>
+</nav>
+</div>
+<!-- Subtle Scrim -->
+<div class="fixed inset-0 max-w-[390px] mx-auto bg-primary/10 z-40 pointer-events-none"></div>
+<!-- Foreground: Floating Crystal-Glass Bottom Sheet -->
+<div class="fixed bottom-0 left-0 right-0 max-w-[390px] mx-auto z-50 px-3 pb-3">
+<section aria-labelledby="sheet-title" aria-modal="true" class="crystal-sheet rounded-[28px] border border-surface-container-lowest/75 px-4 pt-3 pb-5" role="dialog">
+<!-- Top Drag Handle -->
+<div class="w-10 h-1 rounded-full bg-on-surface-variant/25 mx-auto mb-4"></div>
+<!-- Sheet Header -->
+<header class="px-1 mb-4 space-y-1">
+<h2 class="font-arabic-display text-xl font-bold text-primary" id="sheet-title">وضع التجربة</h2>
+<p class="text-xs text-on-surface-variant">اختر طريقة عرض المتحف</p>
+</header>
+<!-- Five Selectable Glass Tiles -->
+<div class="space-y-2.5" id="mode-list">
+<!-- 1. سينمائي -->
+<button class="mode-tile crystal-tile w-full text-right rounded-2xl border border-surface-container-lowest/60 px-3.5 py-3 flex items-center justify-between gap-3 transition-all duration-200 active:scale-[0.99]" data-mode="cinematic" type="button">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-container-lowest/60 border border-outline-variant/25 flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-xl" data-icon="theaters">theaters</span>
+</div>
+<div class="min-w-0">
+<div class="font-arabic-display text-sm font-bold text-primary">سينمائي</div>
+<div class="text-xs text-on-surface-variant truncate">أجواء متحف داكنة وصور كبيرة</div>
+</div>
+</div>
+<span class="check-icon material-symbols-outlined text-primary text-xl opacity-0 transition-opacity duration-200 shrink-0" data-icon="check_circle">check_circle</span>
+</button>
+<!-- 2. المتحف الكلاسيكي (SELECTED) -->
+<button aria-pressed="true" class="mode-tile crystal-tile-selected w-full text-right rounded-2xl border border-primary/35 px-3.5 py-3 flex items-center justify-between gap-3 transition-all duration-200 active:scale-[0.99]" data-mode="classic" type="button">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-xl" data-icon="menu_book">menu_book</span>
+</div>
+<div class="min-w-0">
+<div class="font-arabic-display text-sm font-bold text-primary">المتحف الكلاسيكي</div>
+<div class="text-xs text-on-surface-variant truncate">تخطيط تحريري مريح للقراءة</div>
+</div>
+</div>
+<span class="check-icon material-symbols-outlined text-primary text-xl opacity-100 transition-opacity duration-200 shrink-0" data-icon="check_circle">check_circle</span>
+</button>
+<!-- 3. المعرض -->
+<button class="mode-tile crystal-tile w-full text-right rounded-2xl border border-surface-container-lowest/60 px-3.5 py-3 flex items-center justify-between gap-3 transition-all duration-200 active:scale-[0.99]" data-mode="gallery" type="button">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-container-lowest/60 border border-outline-variant/25 flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-xl" data-icon="photo_library">photo_library</span>
+</div>
+<div class="min-w-0">
+<div class="font-arabic-display text-sm font-bold text-primary">المعرض</div>
+<div class="text-xs text-on-surface-variant truncate">صور كبيرة جداً ونص قليل</div>
+</div>
+</div>
+<span class="check-icon material-symbols-outlined text-primary text-xl opacity-0 transition-opacity duration-200 shrink-0" data-icon="check_circle">check_circle</span>
+</button>
+<!-- 4. الاستكشاف -->
+<button class="mode-tile crystal-tile w-full text-right rounded-2xl border border-surface-container-lowest/60 px-3.5 py-3 flex items-center justify-between gap-3 transition-all duration-200 active:scale-[0.99]" data-mode="explore" type="button">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-container-lowest/60 border border-outline-variant/25 flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-xl" data-icon="grid_view">grid_view</span>
+</div>
+<div class="min-w-0">
+<div class="font-arabic-display text-sm font-bold text-primary">الاستكشاف</div>
+<div class="text-xs text-on-surface-variant truncate">شبكات غنية وبحث وتصفية متقدمة</div>
+</div>
+</div>
+<span class="check-icon material-symbols-outlined text-primary text-xl opacity-0 transition-opacity duration-200 shrink-0" data-icon="check_circle">check_circle</span>
+</button>
+<!-- 5. تجربة ثلاثية الأبعاد -->
+<button class="mode-tile crystal-tile w-full text-right rounded-2xl border border-surface-container-lowest/60 px-3.5 py-3 flex items-center justify-between gap-3 transition-all duration-200 active:scale-[0.99]" data-mode="3d" type="button">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-container-lowest/60 border border-outline-variant/25 flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-xl" data-icon="view_in_ar">view_in_ar</span>
+</div>
+<div class="min-w-0">
+<div class="font-arabic-display text-sm font-bold text-primary">تجربة ثلاثية الأبعاد</div>
+<div class="text-xs text-on-surface-variant truncate">عارض ثلاثي الأبعاد أولاً — النماذج الحالية معاينات مؤقتة</div>
+</div>
+</div>
+<span class="check-icon material-symbols-outlined text-primary text-xl opacity-0 transition-opacity duration-200 shrink-0" data-icon="check_circle">check_circle</span>
+</button>
+</div>
+</section>
+</div>
+</div>
+<script>
+    const tiles = document.querySelectorAll('.mode-tile');
+    tiles.forEach(tile => {
+      tile.addEventListener('click', () => {
+        tiles.forEach(t => {
+          t.classList.remove('crystal-tile-selected', 'border-primary/35');
+          t.classList.add('crystal-tile', 'border-surface-container-lowest/60');
+          t.setAttribute('aria-pressed', 'false');
+          const iconBox = t.querySelector('div > div:first-child');
+          iconBox.classList.remove('bg-primary/10', 'border-primary/20');
+          iconBox.classList.add('bg-surface-container-lowest/60', 'border-outline-variant/25');
+          const check = t.querySelector('.check-icon');
+          check.classList.remove('opacity-100');
+          check.classList.add('opacity-0');
+        });
+
+        tile.classList.remove('crystal-tile', 'border-surface-container-lowest/60');
+        tile.classList.add('crystal-tile-selected', 'border-primary/35');
+        tile.setAttribute('aria-pressed', 'true');
+        const activeIconBox = tile.querySelector('div > div:first-child');
+        activeIconBox.classList.remove('bg-surface-container-lowest/60', 'border-outline-variant/25');
+        activeIconBox.classList.add('bg-primary/10', 'border-primary/20');
+        const activeCheck = tile.querySelector('.check-icon');
+        activeCheck.classList.remove('opacity-0');
+        activeCheck.classList.add('opacity-100');
+      });
+    });
+  </script>
+</body></html>

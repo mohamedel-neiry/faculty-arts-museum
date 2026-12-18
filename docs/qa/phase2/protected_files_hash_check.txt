@@ -1,0 +1,18 @@
+./assets/fonts/cairo/Cairo-Variable.ttf: OK
+./assets/fonts/cairo/OFL.txt: OK
+./assets/fonts/ibm_plex_sans_arabic/IBMPlexSansArabic-Bold.ttf: OK
+./assets/fonts/ibm_plex_sans_arabic/IBMPlexSansArabic-Light.ttf: OK
+./assets/fonts/ibm_plex_sans_arabic/IBMPlexSansArabic-Medium.ttf: OK
+./assets/fonts/ibm_plex_sans_arabic/IBMPlexSansArabic-Regular.ttf: OK
+./assets/fonts/ibm_plex_sans_arabic/IBMPlexSansArabic-SemiBold.ttf: OK
+./assets/fonts/ibm_plex_sans_arabic/OFL.txt: OK
+./assets/fonts/inter/Inter-Variable.ttf: OK
+./assets/fonts/inter/OFL.txt: OK
+./assets/fonts/manrope/Manrope-Variable.ttf: OK
+./assets/fonts/manrope/OFL.txt: OK
+./ASSET_TRACKER.md: OK
+./CONTENT_ANALYSIS.md: OK
+./data/artifact.schema.json: OK
+./data/artifacts.draft.json: OK
+./MASTER_PROJECT_SPECIFICATION.md: OK
+./داتة متحف الكليه.pdf: OK

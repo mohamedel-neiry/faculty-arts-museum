@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المتحف الرقمي — كلية الآداب، جامعة كفر الشيخ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600&family=IBM+Plex+Sans+Arabic:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: linear-gradient(160deg, #09231F 0%, #0B302B 100%);
+      color: #FAF3E8;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .splash-container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 32px;
+    }
+
+    /* ONE very soft, warm, diffuse light pool (gold #C6A05E at ~8% opacity) behind the centre */
+    .light-pool {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 680px;
+      height: 680px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(198, 160, 94, 0.08) 0%, rgba(198, 160, 94, 0.03) 42%, rgba(198, 160, 94, 0) 72%);
+      pointer-events: none;
+    }
+
+    /* Subtle large architectural arch silhouette drawn with a 1px hairline in gold at 12% opacity */
+    .arch-silhouette {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 440px;
+      height: 620px;
+      pointer-events: none;
+    }
+
+    .center-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 720px;
+    }
+
+    /* Refined emblem: thin gold circle (sun disk) containing a simple doorway/arch outline */
+    .emblem {
+      width: 72px;
+      height: 72px;
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .title-ar {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 600;
+      font-size: 56px;
+      line-height: 1.2;
+      color: #FAF3E8;
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle-ar {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 1.5;
+      color: rgba(234, 215, 185, 0.80);
+      margin-bottom: 12px;
+    }
+
+    .subtitle-en {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 13px;
+      line-height: 1.4;
+      letter-spacing: 0.08em;
+      color: rgba(234, 215, 185, 0.55);
+      direction: ltr;
+    }
+
+    /* Bottom centre: refined loading indicator */
+    .loader-area {
+      position: absolute;
+      bottom: 48px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .loader-track {
+      position: relative;
+      width: 160px;
+      height: 1px;
+      background-color: rgba(250, 243, 232, 0.12);
+      overflow: hidden;
+    }
+
+    .loader-segment {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 44px;
+      height: 1px;
+      background-color: #C6A05E;
+      animation: vitrine-load 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+
+    @keyframes vitrine-load {
+      0% {
+        right: -44px;
+      }
+      100% {
+        right: 160px;
+      }
+    }
+
+    .loader-caption {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      color: rgba(234, 215, 185, 0.60);
+      letter-spacing: 0.01em;
+    }
+  </style>
+</head>
+<body>
+  <main class="splash-container">
+    <!-- Diffuse warm light pool -->
+    <div class="light-pool" aria-hidden="true"></div>
+
+    <!-- Subtle architectural arch silhouette -->
+    <svg class="arch-silhouette" viewBox="0 0 440 620" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M1 619V220C1 99.0496 99.0496 1 220 1C340.95 1 439 99.0496 439 220V619" stroke="#C6A05E" stroke-opacity="0.12" stroke-width="1"/>
+    </svg>
+
+    <!-- Centre emblem & typography -->
+    <section class="center-content">
+      <div class="emblem" aria-hidden="true">
+        <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Sun disk -->
+          <circle cx="36" cy="36" r="34.5" stroke="#C6A05E" stroke-opacity="0.75" stroke-width="1"/>
+          <!-- Simple doorway/arch outline -->
+          <path d="M26 54V33C26 27.4772 30.4772 23 36 23C41.5228 23 46 27.4772 46 33V54" stroke="#C6A05E" stroke-opacity="0.85" stroke-width="1"/>
+          <line x1="21" y1="54" x2="51" y2="54" stroke="#C6A05E" stroke-opacity="0.55" stroke-width="1"/>
+        </svg>
+      </div>
+
+      <h1 class="title-ar">المتحف الرقمي</h1>
+      <p class="subtitle-ar">كلية الآداب — جامعة كفر الشيخ</p>
+      <p class="subtitle-en">Digital Museum · Faculty of Arts, Kafrelsheikh University</p>
+    </section>
+
+    <!-- Bottom centre loading indicator -->
+    <footer class="loader-area" role="status" aria-live="polite">
+      <div class="loader-track">
+        <div class="loader-segment"></div>
+      </div>
+      <span class="loader-caption">جارٍ تهيئة المعرض…</span>
+    </footer>
+  </main>
+</body>
+</html>

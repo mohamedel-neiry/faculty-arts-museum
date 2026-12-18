@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html class="light" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>مقارنة القطع | المتحف الرقمي</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=Inter:wght@400;500&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-container": "#fed48d",
+            "inverse-surface": "#3a2f1a",
+            "surface-container": "#ffebcd",
+            "surface": "#fff8f2",
+            "on-error-container": "#93000a",
+            "surface-variant": "#f3e0c2",
+            "outline-variant": "#c1c8c5",
+            "primary": "#001a16",
+            "background": "#fff8f2",
+            "tertiary-container": "#39261c",
+            "surface-tint": "#42655f",
+            "on-primary-fixed": "#00201c",
+            "on-surface-variant": "#414846",
+            "secondary": "#78591e",
+            "tertiary-fixed-dim": "#dfc0b1",
+            "on-tertiary-fixed": "#28180e",
+            "on-tertiary-container": "#a78c7e",
+            "surface-container-lowest": "#ffffff",
+            "inverse-on-surface": "#ffefd6",
+            "primary-fixed-dim": "#a9cec6",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#5d4206",
+            "secondary-fixed": "#ffdea9",
+            "secondary-fixed-dim": "#e9c07b",
+            "surface-bright": "#fff8f2",
+            "on-tertiary": "#ffffff",
+            "tertiary": "#221209",
+            "on-error": "#ffffff",
+            "on-background": "#241a07",
+            "on-secondary-container": "#795a1f",
+            "outline": "#717976",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#759992",
+            "primary-fixed": "#c5eae2",
+            "on-secondary": "#ffffff",
+            "inverse-primary": "#a9cec6",
+            "surface-dim": "#ebd8ba",
+            "surface-container-low": "#fff2e0",
+            "on-secondary-fixed": "#271900",
+            "surface-container-high": "#f9e6c7",
+            "primary-container": "#0b302b",
+            "on-primary-fixed-variant": "#2a4d47",
+            "error": "#ba1a1a",
+            "tertiary-fixed": "#fcdccc",
+            "on-surface": "#241a07",
+            "surface-container-highest": "#f3e0c2",
+            "on-tertiary-fixed-variant": "#574237"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Manrope"
+            ],
+            "display": [
+              "Manrope"
+            ],
+            "body": [
+              "Inter"
+            ],
+            "label": [
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+    }
+    h1, h2, h3, .font-arabic-display {
+      font-family: 'Cairo', 'Manrope', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .liquid-glass {
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 248, 242, 0.34) 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.85),
+        0 18px 40px -16px rgba(57, 38, 28, 0.08);
+    }
+    .liquid-glass-dashed {
+      background: rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.65);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-background min-h-screen antialiased relative overflow-x-hidden selection:bg-secondary-container selection:text-on-secondary-fixed">
+<!-- Soft Natural Warm Sand Backdrop -->
+<div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+<div class="absolute -top-32 right-1/4 w-[680px] h-[680px] rounded-full bg-surface-container-low/80 blur-3xl"></div>
+<div class="absolute top-1/3 -left-24 w-[540px] h-[540px] rounded-full bg-surface-container/60 blur-3xl"></div>
+<div class="absolute bottom-0 right-1/3 w-[600px] h-[420px] rounded-full bg-surface-dim/40 blur-3xl"></div>
+</div>
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-40 w-full bg-surface/60 dark:bg-primary-container/50 backdrop-blur-xl shadow-lg dark:shadow-2xl">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 py-4">
+<a class="text-xl font-headline font-bold text-primary dark:text-inverse-on-surface font-arabic-display tracking-tight" href="#">
+        المتحف الرقمي
+      </a>
+<nav aria-label="التنقل الرئيسي" class="flex items-center gap-8">
+<a class="text-on-surface-variant dark:text-inverse-on-surface/75 hover:text-primary dark:hover:text-secondary-fixed-dim transition-colors duration-300 text-sm font-medium" href="#">
+          الرئيسية
+        </a>
+<a class="text-on-surface-variant dark:text-inverse-on-surface/75 hover:text-primary dark:hover:text-secondary-fixed-dim transition-colors duration-300 text-sm font-medium" href="#">
+          المجموعة
+        </a>
+<a class="text-on-surface-variant dark:text-inverse-on-surface/75 hover:text-primary dark:hover:text-secondary-fixed-dim transition-colors duration-300 text-sm font-medium" href="#">
+          المفضلة
+        </a>
+</nav>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-[1440px] mx-auto px-8 lg:px-12 pt-12 pb-24">
+<!-- Page Title -->
+<div class="mb-10">
+<h1 class="text-3xl lg:text-4xl font-bold text-primary font-arabic-display leading-snug">
+        مقارنة القطع
+      </h1>
+</div>
+<!-- Comparison Matrix: Row Labels + 3 Side-by-Side Crystal-Glass Columns -->
+<div class="grid grid-cols-[170px_1fr_1fr_1fr] gap-x-6 items-stretch">
+<!-- Header / Niche Row -->
+<div class="pt-6 pb-4 flex flex-col justify-end">
+<span class="text-xs font-medium text-on-tertiary-fixed-variant/75">معاينة القطعة</span>
+</div>
+<!-- Column 1 Header & Arch Niche -->
+<div class="liquid-glass rounded-t-3xl border border-b-0 border-surface-container-lowest/80 px-6 pt-5 pb-6 flex flex-col">
+<div class="flex items-center justify-between mb-5">
+<a class="inline-flex items-center gap-1.5 text-sm font-medium text-secondary hover:text-primary transition-colors duration-200" href="#">
+<span>افتح القطعة</span>
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+</a>
+<button aria-label="إزالة القطعة" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant/70 hover:text-on-surface hover:bg-surface-container-low/70 transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="w-full h-56 rounded-t-full rounded-b-xl border border-outline-variant/40 bg-surface-container-low/40 flex flex-col items-center justify-center gap-3 px-4 text-center shadow-[inset_0_1px_0_0_rgba(255,255,255,0.75)]">
+<span class="material-symbols-outlined text-[28px] text-on-tertiary-fixed-variant/50">account_balance</span>
+<span class="text-xs font-medium text-on-tertiary-fixed-variant/80">صورة القطعة قيد الإعداد</span>
+</div>
+</div>
+<!-- Column 2 Header & Arch Niche -->
+<div class="liquid-glass rounded-t-3xl border border-b-0 border-surface-container-lowest/80 px-6 pt-5 pb-6 flex flex-col">
+<div class="flex items-center justify-between mb-5">
+<a class="inline-flex items-center gap-1.5 text-sm font-medium text-secondary hover:text-primary transition-colors duration-200" href="#">
+<span>افتح القطعة</span>
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+</a>
+<button aria-label="إزالة القطعة" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant/70 hover:text-on-surface hover:bg-surface-container-low/70 transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="w-full h-56 rounded-t-full rounded-b-xl border border-outline-variant/40 bg-surface-container-low/40 flex flex-col items-center justify-center gap-3 px-4 text-center shadow-[inset_0_1px_0_0_rgba(255,255,255,0.75)]">
+<span class="material-symbols-outlined text-[28px] text-on-tertiary-fixed-variant/50">account_balance</span>
+<span class="text-xs font-medium text-on-tertiary-fixed-variant/80">صورة القطعة قيد الإعداد</span>
+</div>
+</div>
+<!-- Column 3: Empty Dashed Crystal-Glass Slot (Spans all 9 rows) -->
+<div class="row-span-9 liquid-glass-dashed rounded-3xl border border-dashed border-outline-variant/80 hover:border-secondary/60 transition-colors duration-300 flex flex-col items-center justify-center p-8 text-center group cursor-pointer">
+<div class="w-12 h-12 rounded-full border border-surface-container-lowest/90 bg-surface-container-lowest/50 flex items-center justify-center mb-4 text-secondary group-hover:text-primary group-hover:scale-105 transition-all duration-300 shadow-sm">
+<span class="material-symbols-outlined text-[24px]">add</span>
+</div>
+<span class="text-sm font-medium text-on-tertiary-fixed-variant group-hover:text-primary transition-colors duration-200">
+          أضف قطعة للمقارنة
+        </span>
+</div>
+<!-- Row 1: الاسم -->
+<div class="py-4 border-t border-outline-variant/30 flex items-center">
+<span class="text-sm font-medium text-on-tertiary-fixed-variant">الاسم</span>
+</div>
+<div class="liquid-glass border-x border-t border-surface-container-lowest/80 border-t-outline-variant/25 px-6 py-4 flex items-center">
+<span class="text-base font-semibold text-primary font-arabic-display">كاعبر (شيخ البلد)</span>
+</div>
+<div class="liquid-glass border-x border-t border-surface-container-lowest/80 border-t-outline-variant/25 px-6 py-4 flex items-center">
+<span class="text-base font-semibold text-primary font-arabic-display">رأس الملكة نفرتيتي</span>
+</div>
+<!-- Row 2: التصنيف المقترح -->
+<div class="py-4 border-t border-outline-variant/30 flex items-center">
+<span class="text-sm font-medium text-on-tertiary-fixed-variant">التصنيف المقترح</span>
+</div>
+<div class="liquid-glass border-x border-t border-surface-container-lowest/80 border-t-outline-variant/25 px-6 py-4 flex items-center">
+<span class="text-sm text-on-surface leading-relaxed">تماثيل الأفراد (كهنة وكتبة وموظفون)</span>
+</div>
+<div class="liquid-glass border-x border-t border-surface-container-lowest/80 border-t-outline-variant/25 px-6 py-4 flex items-center">
+<span class="text-sm text-on-surface leading-relaxed">تماثيل ورؤوس ملكية</span>
+</div>
+<!-- Row 3: الفترة / الأسرة -->
+<div class="py-4 border-t border-outline-variant/30 flex items-center">
+<span class="text-sm font-medium text-on-tertiary-fixed-variant">الفترة / الأسرة</span>
+</div>
+<div class="liquid-glass border-x border-t border-surface-container-lowest/80 border-t-outline-variant/25 px-6 py-4 flex items-center">
+<span class="text-sm text-on-surface leading-relaxed">الدولة القديمة، الأسرة الخامسة</span>
+</div>
+<div class="liquid-glass border-x border-t border-surface-container-lowest/80 border-t-outline-variant/25 px-6 py-4 flex items-center">
+<span class="text-sm text-on-surface leading-relaxed">الدولة الحديثة "الأسرة الثامنة عشرة"</span>
+</div>
+<!-- Row 4: التاريخ -->
+<div class="py-4 border-t border-outline-variant/30 flex items-center">
+<span class="text-sm font-medium text-on-tertiary-fixed-variant">التاريخ</span>
+</div>
+<div class="liquid-glass border-x border-t border-surface-container-lowest/80 border-t-outline-variant/25 px-6 py-4 flex items-center">
+<span class="text-sm text-on-surface leading-relaxed" dir="rtl">2435 – 2429 قبل الميلاد</span>
+</div>
+<div class="liquid-glass border-x border-t border-surface-container-lowest/80 border-t-outline-variant/25 px-6 py-4 flex items-center">
+<span class="text-sm text-on-surface leading-relaxed">1345 قبل الميلاد</span>
+</div>
+<!-- Row 5: المواد والتقنيات -->
+<div class="py-4 border-t border-outline-variant/30 flex items-center">
+<span class="text-sm font-medium text-on-tertiary-fixed-variant">المواد والتقنيات</span>
+</div>
+<div class="liquid-glass border-x border-t border-surface-container-lowest/80 border-t-outline-variant/25 px-6 py-4 flex items-center">
+<span class="text-sm text-on-surface leading-relaxed">خشب الجميز والأرز</span>
+</div>
+<div class="liquid-glass border-x border-t border-surface-container-lowest/80 border-t-outline-variant/25 px-6 py-4 flex items-center">
+<span class="text-sm text-on-surface leading-relaxed">الحجر الجيري _ جص</span>
+</div>
+<!-- Row 6: الأبعاد -->
+<div class="py-4 border-t border-outline-variant/30 flex items-center">
+<span class="text-sm font-medium text-on-tertiary-fixed-variant">الأبعاد</span>
+</div>
+<div class="liquid-glass border-x border-t border-surface-container-lowest/80 border-t-outline-variant/25 px-6 py-4 flex items-center">
+<span class="text-sm text-on-surface leading-relaxed">الارتفاع 112سم</span>
+</div>
+<div class="liquid-glass border-x border-t border-surface-container-lowest/80 border-t-outline-variant/25 px-6 py-4 flex items-center">
+<span class="text-sm text-on-surface leading-relaxed">الارتفاع 48سم – العرض 24.5سم</span>
+</div>
+<!-- Row 7: المتحف -->
+<div class="py-4 border-t border-outline-variant/30 flex items-center">
+<span class="text-sm font-medium text-on-tertiary-fixed-variant">المتحف</span>
+</div>
+<div class="liquid-glass border-x border-t border-surface-container-lowest/80 border-t-outline-variant/25 px-6 py-4 flex items-center">
+<span class="text-sm text-on-surface leading-relaxed">المتحف المصري بالتحرير</span>
+</div>
+<div class="liquid-glass border-x border-t border-surface-container-lowest/80 border-t-outline-variant/25 px-6 py-4 flex items-center">
+<span class="text-sm text-on-surface leading-relaxed">متحف برلين الجديد</span>
+</div>
+<!-- Row 8: مكان الاكتشاف -->
+<div class="py-4 border-t border-outline-variant/30 flex items-center">
+<span class="text-sm font-medium text-on-tertiary-fixed-variant">مكان الاكتشاف</span>
+</div>
+<div class="liquid-glass rounded-b-3xl border border-t-outline-variant/25 border-surface-container-lowest/80 px-6 pt-4 pb-6 flex items-center">
+<span class="text-sm text-on-surface leading-relaxed">مصطبة كاعبر شمال سقاره</span>
+</div>
+<div class="liquid-glass rounded-b-3xl border border-t-outline-variant/25 border-surface-container-lowest/80 px-6 pt-4 pb-6 flex items-center">
+<span class="text-sm text-on-surface leading-relaxed">ورشة النحات تحتمس بتل العمارنة</span>
+</div>
+</div>
+</main>
+</body></html>

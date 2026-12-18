@@ -1,0 +1,111 @@
+{
+  "generated_from": "صور قطع متحف الكليه.pdf (original file unmodified)",
+  "mapping_basis": "artifact.source.sequence == PDF page number in this file (verified by matching each page's Arabic caption text to artifacts.draft.json ar.name)",
+  "images": {
+    "ART-0001": [
+      "assets/images/artifacts/ART-0001-1.jpg",
+      "assets/images/artifacts/ART-0001-2.jpg",
+      "assets/images/artifacts/ART-0001-3.jpg",
+      "assets/images/artifacts/ART-0001-4.jpg",
+      "assets/images/artifacts/ART-0001-5.jpg",
+      "assets/images/artifacts/ART-0001-6.jpg"
+    ],
+    "ART-0002": [
+      "assets/images/artifacts/ART-0002-1.jpg",
+      "assets/images/artifacts/ART-0002-2.jpg",
+      "assets/images/artifacts/ART-0002-3.jpg",
+      "assets/images/artifacts/ART-0002-4.jpg",
+      "assets/images/artifacts/ART-0002-5.jpg",
+      "assets/images/artifacts/ART-0002-6.jpg"
+    ],
+    "ART-0003": [
+      "assets/images/artifacts/ART-0003-1.jpg",
+      "assets/images/artifacts/ART-0003-2.jpg"
+    ],
+    "ART-0004": [
+      "assets/images/artifacts/ART-0004-1.jpg"
+    ],
+    "ART-0005": [
+      "assets/images/artifacts/ART-0005-1.jpg",
+      "assets/images/artifacts/ART-0005-2.jpg"
+    ],
+    "ART-0006": [
+      "assets/images/artifacts/ART-0006-1.jpg"
+    ],
+    "ART-0007": [
+      "assets/images/artifacts/ART-0007-1.jpg",
+      "assets/images/artifacts/ART-0007-2.jpg",
+      "assets/images/artifacts/ART-0007-3.jpg"
+    ],
+    "ART-0008": [
+      "assets/images/artifacts/ART-0008-1.jpg",
+      "assets/images/artifacts/ART-0008-2.jpg",
+      "assets/images/artifacts/ART-0008-3.jpg",
+      "assets/images/artifacts/ART-0008-4.jpg"
+    ],
+    "ART-0009": [
+      "assets/images/artifacts/ART-0009-1.jpg"
+    ],
+    "ART-0010": [
+      "assets/images/artifacts/ART-0010-1.jpg",
+      "assets/images/artifacts/ART-0010-2.jpg",
+      "assets/images/artifacts/ART-0010-3.jpg",
+      "assets/images/artifacts/ART-0010-4.jpg",
+      "assets/images/artifacts/ART-0010-5.jpg"
+    ],
+    "ART-0011": [
+      "assets/images/artifacts/ART-0011-1.jpg",
+      "assets/images/artifacts/ART-0011-2.jpg",
+      "assets/images/artifacts/ART-0011-3.jpg"
+    ],
+    "ART-0012": [
+      "assets/images/artifacts/ART-0012-1.jpg",
+      "assets/images/artifacts/ART-0012-2.jpg"
+    ],
+    "ART-0013": [
+      "assets/images/artifacts/ART-0013-1.jpg"
+    ],
+    "ART-0014": [
+      "assets/images/artifacts/ART-0014-1.jpg",
+      "assets/images/artifacts/ART-0014-2.jpg"
+    ],
+    "ART-0015": [
+      "assets/images/artifacts/ART-0015-1.jpg",
+      "assets/images/artifacts/ART-0015-2.jpg"
+    ],
+    "ART-0016": [
+      "assets/images/artifacts/ART-0016-1.jpg",
+      "assets/images/artifacts/ART-0016-2.jpg",
+      "assets/images/artifacts/ART-0016-3.jpg"
+    ],
+    "ART-0017": [
+      "assets/images/artifacts/ART-0017-1.jpg"
+    ],
+    "ART-0018": [
+      "assets/images/artifacts/ART-0018-1.jpg"
+    ],
+    "ART-0019": [
+      "assets/images/artifacts/ART-0019-1.jpg",
+      "assets/images/artifacts/ART-0019-2.jpg",
+      "assets/images/artifacts/ART-0019-3.jpg",
+      "assets/images/artifacts/ART-0019-4.jpg",
+      "assets/images/artifacts/ART-0019-5.jpg",
+      "assets/images/artifacts/ART-0019-6.jpg",
+      "assets/images/artifacts/ART-0019-7.jpg",
+      "assets/images/artifacts/ART-0019-8.jpg",
+      "assets/images/artifacts/ART-0019-9.jpg",
+      "assets/images/artifacts/ART-0019-10.jpg"
+    ],
+    "ART-0020": [
+      "assets/images/artifacts/ART-0020-1.jpg"
+    ],
+    "ART-0021": [
+      "assets/images/artifacts/ART-0021-1.jpg",
+      "assets/images/artifacts/ART-0021-2.jpg",
+      "assets/images/artifacts/ART-0021-3.jpg",
+      "assets/images/artifacts/ART-0021-4.jpg",
+      "assets/images/artifacts/ART-0021-5.jpg",
+      "assets/images/artifacts/ART-0021-6.jpg"
+    ]
+  }
+}

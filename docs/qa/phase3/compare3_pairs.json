@@ -1,0 +1,7 @@
+[
+  { "name": "home-desktop", "title": "Home — desktop", "stitch": "p01_home_desktop", "stitchNote": "hero, selection, categories", "flutter": "m-home-desktop-ar-light", "height": 620 },
+  { "name": "home-mobile", "title": "Home — mobile (dark)", "stitch": "p02_home_mobile", "flutter": "m-home-mobile-en-dark", "height": 780 },
+  { "name": "collection-desktop", "title": "Collection — desktop", "stitch": "p03_collection_desktop", "flutter": "m-collection-desktop-ar-light", "height": 620 },
+  { "name": "artifact-desktop", "title": "Artifact details — desktop (dark)", "stitch": "p04_artifact_desktop", "flutter": "m-artifact-desktop-en-dark", "height": 620 },
+  { "name": "categories", "title": "Categories (midnight)", "stitch": "p05_categories_about", "flutter": "m-categories-laptop-ar-midnight", "height": 620 }
+]

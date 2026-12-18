@@ -1,0 +1,541 @@
+{
+  "pageCompare": {
+    "en": "Compare",
+    "ar": "المقارنة",
+    "description": "Page name of the artifact comparison page."
+  },
+  "pageGallery": {
+    "en": "Gallery",
+    "ar": "معرض الصور",
+    "description": "Page name of the fullscreen image gallery of an artifact."
+  },
+  "pageReading": {
+    "en": "Reading mode",
+    "ar": "وضع القراءة",
+    "description": "Page name of the reading mode of an artifact."
+  },
+  "pageAppearance": {
+    "en": "Appearance",
+    "ar": "المظهر",
+    "description": "Page name of the appearance customisation page."
+  },
+
+  "compareAdd": {
+    "en": "Add to comparison",
+    "ar": "أضف إلى المقارنة",
+    "description": "Button/tooltip that adds an artifact to the comparison selection."
+  },
+  "compareRemove": {
+    "en": "Remove from comparison",
+    "ar": "أزل من المقارنة",
+    "description": "Button/tooltip that removes an artifact from the comparison selection."
+  },
+  "compareAdded": {
+    "en": "Added to comparison",
+    "ar": "أُضيفت القطعة إلى المقارنة",
+    "description": "Confirmation after an artifact is added to the comparison."
+  },
+  "compareRemoved": {
+    "en": "Removed from comparison",
+    "ar": "أُزيلت القطعة من المقارنة",
+    "description": "Confirmation after an artifact is removed from the comparison."
+  },
+  "compareFull": {
+    "en": "You can compare up to {max} artifacts. Remove one to add another.",
+    "ar": "يمكنك مقارنة {max} قطع على الأكثر. أزل قطعة لتضيف أخرى.",
+    "description": "Shown when the comparison is full.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "compareTrayCount": {
+    "en": "{count, plural, =1{1 artifact to compare} other{{count} artifacts to compare}}",
+    "ar": "{count, plural, =1{قطعة واحدة للمقارنة} =2{قطعتان للمقارنة} few{{count} قطع للمقارنة} other{{count} قطعة للمقارنة}}",
+    "description": "Floating comparison tray: number of selected artifacts.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "compareTrayOpen": {
+    "en": "Compare",
+    "ar": "قارن",
+    "description": "Floating comparison tray: button that opens the comparison page."
+  },
+  "compareTrayClear": {
+    "en": "Clear comparison",
+    "ar": "مسح المقارنة",
+    "description": "Clears every artifact from the comparison selection."
+  },
+  "compareTitle": {
+    "en": "Compare artifacts",
+    "ar": "قارن بين القطع",
+    "description": "Comparison page: title."
+  },
+  "compareLead": {
+    "en": "Side by side, exactly as recorded in the catalogue. Fields that were not recorded say so.",
+    "ar": "جنبًا إلى جنب، كما وردت في الفهرس تمامًا. وما لم يُسجَّل من بيانات يُشار إليه بوضوح.",
+    "description": "Comparison page: lead paragraph."
+  },
+  "compareEmptyTitle": {
+    "en": "Nothing to compare yet",
+    "ar": "لا توجد قطع للمقارنة بعد",
+    "description": "Comparison page: empty state title."
+  },
+  "compareEmptyBody": {
+    "en": "Choose “Add to comparison” on up to four artifacts to see them side by side.",
+    "ar": "اختر «أضف إلى المقارنة» على ما يصل إلى أربع قطع لتعرضها جنبًا إلى جنب.",
+    "description": "Comparison page: empty state message."
+  },
+  "compareBrowse": {
+    "en": "Browse the collection",
+    "ar": "تصفّح المجموعة",
+    "description": "Comparison page: empty state action."
+  },
+  "compareMissing": {
+    "en": "{count, plural, =1{One selected artifact is not in the collection and is not shown.} other{{count} selected artifacts are not in the collection and are not shown.}}",
+    "ar": "{count, plural, =1{قطعة واحدة مختارة غير موجودة في المجموعة فلم تُعرض.} =2{قطعتان مختارتان غير موجودتين في المجموعة فلم تُعرضا.} few{{count} قطع مختارة غير موجودة في المجموعة فلم تُعرض.} other{{count} قطعة مختارة غير موجودة في المجموعة فلم تُعرض.}}",
+    "description": "Comparison page: some IDs in the address are unknown.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "compareCategory": {
+    "en": "Category",
+    "ar": "التصنيف",
+    "description": "Comparison page: row label for the proposed category."
+  },
+  "compareOpenArtifact": {
+    "en": "Open artifact",
+    "ar": "افتح القطعة",
+    "description": "Comparison page: link to an artifact's page."
+  },
+
+  "galleryClose": {
+    "en": "Close gallery",
+    "ar": "أغلق المعرض",
+    "description": "Fullscreen gallery: close button."
+  },
+  "galleryPrevious": {
+    "en": "Previous image",
+    "ar": "الصورة السابقة",
+    "description": "Fullscreen gallery: previous image button."
+  },
+  "galleryNext": {
+    "en": "Next image",
+    "ar": "الصورة التالية",
+    "description": "Fullscreen gallery: next image button."
+  },
+  "galleryCounter": {
+    "en": "Image {current} of {total}",
+    "ar": "الصورة {current} من {total}",
+    "description": "Fullscreen gallery: position of the current image.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "galleryNoImagesTitle": {
+    "en": "No photographs yet",
+    "ar": "لا توجد صور بعد",
+    "description": "Fullscreen gallery: no photographs have been supplied."
+  },
+  "galleryNoImagesBody": {
+    "en": "Photographs of this artifact are being prepared. No other picture is shown in their place.",
+    "ar": "صور هذه القطعة قيد الإعداد، ولا تُعرض أي صورة أخرى بدلًا منها.",
+    "description": "Fullscreen gallery: explanation when no photographs exist."
+  },
+
+  "readingClose": {
+    "en": "Close reading mode",
+    "ar": "أغلق وضع القراءة",
+    "description": "Reading mode: close button."
+  },
+  "readingTextSmaller": {
+    "en": "Smaller text",
+    "ar": "تصغير النص",
+    "description": "Reading mode: decrease the text size."
+  },
+  "readingTextLarger": {
+    "en": "Larger text",
+    "ar": "تكبير النص",
+    "description": "Reading mode: increase the text size."
+  },
+  "readingLineSpacingLabel": {
+    "en": "Line spacing",
+    "ar": "تباعد الأسطر",
+    "description": "Reading mode: line spacing control label."
+  },
+  "readingLineSpacingCompact": {
+    "en": "Compact",
+    "ar": "متقارب",
+    "description": "Reading mode: compact line spacing."
+  },
+  "readingLineSpacingComfortable": {
+    "en": "Comfortable",
+    "ar": "مريح",
+    "description": "Reading mode: comfortable line spacing."
+  },
+  "readingLineSpacingAiry": {
+    "en": "Airy",
+    "ar": "متباعد",
+    "description": "Reading mode: airy line spacing."
+  },
+  "readingNoDescription": {
+    "en": "The catalogue records no description for this artifact.",
+    "ar": "لم يُسجِّل الفهرس وصفًا لهذه القطعة.",
+    "description": "Reading mode: the artifact has no description."
+  },
+
+  "appearanceTitle": {
+    "en": "Appearance",
+    "ar": "المظهر",
+    "description": "Appearance page: title."
+  },
+  "appearanceLead": {
+    "en": "Choose how the museum looks. Changes apply at once and are kept in this browser.",
+    "ar": "اختر مظهر المتحف. تُطبَّق التغييرات فورًا وتُحفظ في هذا المتصفح.",
+    "description": "Appearance page: lead paragraph."
+  },
+  "appearanceStyleLabel": {
+    "en": "Appearance style",
+    "ar": "نمط المظهر",
+    "description": "Label of the appearance style control."
+  },
+  "appearanceStyleNaturalCalm": {
+    "en": "Natural Calm",
+    "ar": "هدوء طبيعي",
+    "description": "Appearance style name."
+  },
+  "appearanceStyleNaturalCalmHint": {
+    "en": "Warm ivory, cream and muted sage. Recommended.",
+    "ar": "عاجي دافئ وكريمي وأخضر مريمي هادئ. النمط المُوصى به.",
+    "description": "Appearance style description."
+  },
+  "appearanceStyleSoftMinimal": {
+    "en": "Soft Minimal",
+    "ar": "بساطة ناعمة",
+    "description": "Appearance style name."
+  },
+  "appearanceStyleSoftMinimalHint": {
+    "en": "Warm off-white, soft grey and subtle beige.",
+    "ar": "أبيض دافئ ورمادي ناعم وبيج خفيف.",
+    "description": "Appearance style description."
+  },
+  "appearanceStyleBotanical": {
+    "en": "Botanical",
+    "ar": "نباتي",
+    "description": "Appearance style name."
+  },
+  "appearanceStyleBotanicalHint": {
+    "en": "Sage green, muted olive and earthy tones.",
+    "ar": "أخضر مريمي وزيتوني هادئ ودرجات ترابية.",
+    "description": "Appearance style description."
+  },
+  "appearanceStyleWarmHeritage": {
+    "en": "Warm Heritage",
+    "ar": "تراث دافئ",
+    "description": "Appearance style name."
+  },
+  "appearanceStyleWarmHeritageHint": {
+    "en": "Warm sand, beige and muted terracotta.",
+    "ar": "رملي دافئ وبيج وطيني هادئ.",
+    "description": "Appearance style description."
+  },
+  "appearanceStyleMidnightCalm": {
+    "en": "Midnight Calm",
+    "ar": "سكينة الليل",
+    "description": "Appearance style name."
+  },
+  "appearanceStyleMidnightCalmHint": {
+    "en": "Deep forest green and soft charcoal, always dark.",
+    "ar": "أخضر غابي عميق وفحمي ناعم، داكن دائمًا.",
+    "description": "Appearance style description."
+  },
+  "appearanceDirectionLabel": {
+    "en": "Colour direction",
+    "ar": "اتجاه الألوان",
+    "description": "Label of the colour direction control."
+  },
+  "appearanceDirectionNatural": {
+    "en": "Natural colours",
+    "ar": "ألوان طبيعية",
+    "description": "Colour direction: the style's own palette."
+  },
+  "appearanceDirectionClassic": {
+    "en": "Classic museum colours",
+    "ar": "ألوان المتحف الكلاسيكية",
+    "description": "Colour direction: blends the museum's forest green and gold."
+  },
+  "appearanceRestoreRecommended": {
+    "en": "Restore recommended appearance",
+    "ar": "استعادة المظهر المُوصى به",
+    "description": "Restores the recommended appearance."
+  },
+  "appearanceForcedDarkStyle": {
+    "en": "Midnight Calm is always dark. Your theme choice is kept and returns when you pick another style.",
+    "ar": "نمط «سكينة الليل» داكن دائمًا. يبقى اختيارك للسمة محفوظًا ويعود عند اختيار نمط آخر.",
+    "description": "Explains why a dark theme is shown with the Midnight Calm style."
+  },
+  "appearanceForcedDarkMode": {
+    "en": "Cinematic mode is always dark. Your theme choice is kept and returns when you pick another mode.",
+    "ar": "الوضع السينمائي داكن دائمًا. يبقى اختيارك للسمة محفوظًا ويعود عند اختيار وضع آخر.",
+    "description": "Explains why a dark theme is shown in Cinematic mode."
+  },
+  "appearanceOpen": {
+    "en": "Customise appearance",
+    "ar": "خصّص المظهر",
+    "description": "Link/button that opens the appearance page."
+  },
+
+  "accentLabel": {
+    "en": "Accent colour",
+    "ar": "لون التمييز",
+    "description": "Label of the accent preset control."
+  },
+  "accentAuto": {
+    "en": "Style default",
+    "ar": "لون النمط",
+    "description": "Accent preset: keep the style's accent."
+  },
+  "accentSage": {
+    "en": "Sage",
+    "ar": "مريمي",
+    "description": "Accent preset name."
+  },
+  "accentForest": {
+    "en": "Forest",
+    "ar": "غابي",
+    "description": "Accent preset name."
+  },
+  "accentGold": {
+    "en": "Gold",
+    "ar": "ذهبي",
+    "description": "Accent preset name."
+  },
+  "accentTerracotta": {
+    "en": "Terracotta",
+    "ar": "طيني",
+    "description": "Accent preset name."
+  },
+  "accentOlive": {
+    "en": "Olive",
+    "ar": "زيتوني",
+    "description": "Accent preset name."
+  },
+  "accentSlate": {
+    "en": "Slate",
+    "ar": "أردوازي",
+    "description": "Accent preset name."
+  },
+  "backgroundToneLabel": {
+    "en": "Background",
+    "ar": "الخلفية",
+    "description": "Label of the background tone control."
+  },
+  "backgroundToneAuto": {
+    "en": "Style default",
+    "ar": "خلفية النمط",
+    "description": "Background tone: keep the style's background."
+  },
+  "backgroundToneWarm": {
+    "en": "Warm",
+    "ar": "دافئة",
+    "description": "Background tone name."
+  },
+  "backgroundToneNeutral": {
+    "en": "Neutral",
+    "ar": "محايدة",
+    "description": "Background tone name."
+  },
+  "backgroundToneDeep": {
+    "en": "Deep",
+    "ar": "عميقة",
+    "description": "Background tone name."
+  },
+  "surfaceToneLabel": {
+    "en": "Glass colour",
+    "ar": "لون الزجاج",
+    "description": "Label of the surface (glass) tone control."
+  },
+  "surfaceToneClear": {
+    "en": "Clear",
+    "ar": "شفاف",
+    "description": "Surface tone name."
+  },
+  "surfaceTonePearl": {
+    "en": "Pearl",
+    "ar": "لؤلؤي",
+    "description": "Surface tone name."
+  },
+  "surfaceToneTinted": {
+    "en": "Tinted",
+    "ar": "مُلوَّن",
+    "description": "Surface tone name."
+  },
+  "glassClarityLabel": {
+    "en": "Glass transparency",
+    "ar": "شفافية الزجاج",
+    "description": "Label of the glass clarity control."
+  },
+  "glassClarityClear": {
+    "en": "Clear",
+    "ar": "صافٍ",
+    "description": "Glass clarity: very transparent, like clean water."
+  },
+  "glassClarityBalanced": {
+    "en": "Balanced",
+    "ar": "متوازن",
+    "description": "Glass clarity name."
+  },
+  "glassClarityFrosted": {
+    "en": "Frosted",
+    "ar": "مُصنفَر",
+    "description": "Glass clarity: more diffused."
+  },
+  "glassIntensityLabel": {
+    "en": "Glass reflections",
+    "ar": "انعكاسات الزجاج",
+    "description": "Label of the glass intensity control."
+  },
+  "glassIntensitySoft": {
+    "en": "Soft",
+    "ar": "خفيفة",
+    "description": "Glass intensity name."
+  },
+  "glassIntensityStandard": {
+    "en": "Standard",
+    "ar": "عادية",
+    "description": "Glass intensity name."
+  },
+  "glassIntensityRich": {
+    "en": "Rich",
+    "ar": "غنية",
+    "description": "Glass intensity name."
+  },
+  "highContrastTextLabel": {
+    "en": "High-contrast text",
+    "ar": "نص عالي التباين",
+    "description": "Label of the high-contrast text switch."
+  },
+  "highContrastTextHint": {
+    "en": "Darker text by day and brighter text at night, for easier reading.",
+    "ar": "نص أدكن نهارًا وأسطع ليلًا لقراءة أيسر.",
+    "description": "Hint of the high-contrast text switch."
+  },
+  "textSizeLabel": {
+    "en": "Text size",
+    "ar": "حجم النص",
+    "description": "Label of the text size control."
+  },
+  "textSizeSmall": {
+    "en": "Small",
+    "ar": "صغير",
+    "description": "Text size name."
+  },
+  "textSizeStandard": {
+    "en": "Standard",
+    "ar": "عادي",
+    "description": "Text size name."
+  },
+  "textSizeLarge": {
+    "en": "Large",
+    "ar": "كبير",
+    "description": "Text size name."
+  },
+  "textSizeExtraLarge": {
+    "en": "Extra large",
+    "ar": "كبير جدًا",
+    "description": "Text size name."
+  },
+  "imagePresentationLabel": {
+    "en": "Image size",
+    "ar": "حجم الصور",
+    "description": "Label of the image presentation control."
+  },
+  "imagePresentationEditorial": {
+    "en": "Large editorial",
+    "ar": "كبيرة متوازنة",
+    "description": "Image presentation: large images balanced with text."
+  },
+  "imagePresentationDominant": {
+    "en": "Very large",
+    "ar": "كبيرة جدًا",
+    "description": "Image presentation: dominant images."
+  },
+
+  "modeLabel": {
+    "en": "Experience mode",
+    "ar": "وضع التجربة",
+    "description": "Label of the experience mode selector."
+  },
+  "modeSheetTitle": {
+    "en": "How would you like to visit?",
+    "ar": "كيف تودّ أن تزور المتحف؟",
+    "description": "Experience mode sheet: title."
+  },
+  "modeButtonTooltip": {
+    "en": "Experience mode: {mode}",
+    "ar": "وضع التجربة: {mode}",
+    "description": "Tooltip of the button that opens the experience mode sheet.",
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "modeCinematic": {
+    "en": "Cinematic",
+    "ar": "سينمائي",
+    "description": "Experience mode name."
+  },
+  "modeCinematicHint": {
+    "en": "An immersive dark gallery with large imagery and few distractions.",
+    "ar": "قاعة داكنة غامرة بصور كبيرة وأقل قدر من المشتتات.",
+    "description": "Experience mode description."
+  },
+  "modeClassic": {
+    "en": "Classic museum",
+    "ar": "المتحف الكلاسيكي",
+    "description": "Experience mode name."
+  },
+  "modeClassicHint": {
+    "en": "Warm editorial pages for comfortable reading.",
+    "ar": "صفحات تحريرية دافئة لقراءة مريحة.",
+    "description": "Experience mode description."
+  },
+  "modeGallery": {
+    "en": "Gallery",
+    "ar": "المعرض",
+    "description": "Experience mode name."
+  },
+  "modeGalleryHint": {
+    "en": "Very large images with minimal text.",
+    "ar": "صور كبيرة جدًا مع أقل قدر من النصوص.",
+    "description": "Experience mode description."
+  },
+  "modeExplore": {
+    "en": "Explore",
+    "ar": "استكشاف",
+    "description": "Experience mode name."
+  },
+  "modeExploreHint": {
+    "en": "Rich browsing with search, categories and filters.",
+    "ar": "تصفّح غني بالبحث والتصنيفات وعوامل التصفية.",
+    "description": "Experience mode description."
+  },
+  "modeSelected": {
+    "en": "Selected",
+    "ar": "محدَّد",
+    "description": "Screen-reader state of the selected experience mode tile."
+  }
+}

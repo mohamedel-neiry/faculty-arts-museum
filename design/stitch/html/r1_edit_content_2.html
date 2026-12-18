@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>نظام التصميم — المكونات | المتحف الرقمي - كلية الآداب</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500&amp;family=Inter:wght@400;500&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-primary": "#a9cec6",
+            "on-tertiary-fixed": "#28180e",
+            "on-primary": "#ffffff",
+            "surface-variant": "#f3e0c2",
+            "on-error-container": "#93000a",
+            "outline-variant": "#c1c8c5",
+            "surface-dim": "#ebd8ba",
+            "on-secondary-fixed-variant": "#5d4206",
+            "on-tertiary-container": "#a78c7e",
+            "inverse-on-surface": "#ffefd6",
+            "surface": "#fff8f2",
+            "surface-container-high": "#f9e6c7",
+            "on-error": "#ffffff",
+            "surface-container": "#ffebcd",
+            "error-container": "#ffdad6",
+            "on-secondary-container": "#795a1f",
+            "primary-fixed": "#c5eae2",
+            "secondary-fixed": "#ffdea9",
+            "tertiary": "#221209",
+            "on-primary-fixed-variant": "#2a4d47",
+            "primary-container": "#0b302b",
+            "secondary": "#78591e",
+            "secondary-fixed-dim": "#e9c07b",
+            "on-secondary-fixed": "#271900",
+            "background": "#fff8f2",
+            "on-secondary": "#ffffff",
+            "primary": "#001a16",
+            "tertiary-container": "#39261c",
+            "error": "#ba1a1a",
+            "on-surface": "#241a07",
+            "secondary-container": "#fed48d",
+            "on-surface-variant": "#414846",
+            "on-primary-container": "#759992",
+            "tertiary-fixed-dim": "#dfc0b1",
+            "outline": "#717976",
+            "surface-tint": "#42655f",
+            "on-background": "#241a07",
+            "inverse-surface": "#3a2f1a",
+            "on-primary-fixed": "#00201c",
+            "tertiary-fixed": "#fcdccc",
+            "on-tertiary-fixed-variant": "#574237",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "surface-container-highest": "#f3e0c2",
+            "surface-container-low": "#fff2e0",
+            "primary-fixed-dim": "#a9cec6",
+            "surface-bright": "#fff8f2"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Manrope"
+            ],
+            "display": [
+              "Manrope"
+            ],
+            "body": [
+              "Inter"
+            ],
+            "label": [
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    :root {
+      --font-ar-heading: 'Cairo', 'Manrope', sans-serif;
+      --font-ar-body: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-ar-body);
+      line-height: 1.7;
+    }
+
+    h1, h2, h3, h4, .font-ar-heading {
+      font-family: var(--font-ar-heading);
+      line-height: 1.45;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+
+    /* Natural Dark Museum Glass */
+    .vitrine-glass {
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      box-shadow: 0 24px 48px -12px rgba(0, 26, 22, 0.45);
+    }
+
+    /* Slow, low-contrast skeleton sheen */
+    @keyframes museumSheen {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .skeleton-sheen {
+      background: linear-gradient(90deg, rgba(234, 215, 185, 0.04) 25%, rgba(234, 215, 185, 0.11) 50%, rgba(234, 215, 185, 0.04) 75%);
+      background-size: 200% 100%;
+      animation: museumSheen 2.8s ease-in-out infinite;
+    }
+
+    /* Thin gold arc spinner */
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+    .gold-arc {
+      animation: spinSlow 1.2s cubic-bezier(0.2, 0, 0, 1) infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .skeleton-sheen, .gold-arc {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-primary via-primary-container to-primary text-inverse-on-surface antialiased selection:bg-secondary-fixed-dim/30 selection:text-inverse-on-surface relative overflow-x-hidden">
+<!-- Faint warm gold ambient light pool -->
+<div class="pointer-events-none fixed -top-32 left-1/4 w-[680px] h-[680px] rounded-full bg-secondary-fixed-dim/10 blur-3xl"></div>
+<!-- TopNavBar (Glass) -->
+<header class="sticky top-0 z-40 w-full bg-surface/70 dark:bg-primary-container/50 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center w-full px-8 h-16 max-w-7xl mx-auto">
+<!-- Right: Brand / Product Name -->
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary-fixed-dim text-2xl">museum</span>
+<span class="text-xl font-ar-heading font-bold text-primary dark:text-inverse-on-surface tracking-tight">المتحف الرقمي - كلية الآداب</span>
+</div>
+<!-- Left: Search Bar & Trailing Icon Actions -->
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:flex items-center">
+<span class="material-symbols-outlined absolute right-3.5 text-secondary-fixed/70 text-lg pointer-events-none">search</span>
+<input class="w-64 h-10 pr-10 pl-4 rounded-full bg-primary/40 border border-secondary-fixed-dim/20 text-sm text-inverse-on-surface placeholder:text-surface-variant/60 focus:outline-none focus:ring-2 focus:ring-secondary-fixed-dim/60 focus:ring-offset-2 focus:ring-offset-primary-container transition-all duration-300" placeholder="ابحث في المكونات..." type="text"/>
+</div>
+<button aria-label="تبديل المظهر" class="w-11 h-11 rounded-full flex items-center justify-center bg-primary-container/50 border border-secondary-fixed-dim/20 text-surface-variant hover:text-secondary-fixed transition-colors duration-300 active:scale-95" type="button">
+<span class="material-symbols-outlined text-xl">contrast</span>
+</button>
+<button aria-label="تغيير اللغة" class="w-11 h-11 rounded-full flex items-center justify-center bg-primary-container/50 border border-secondary-fixed-dim/20 text-surface-variant hover:text-secondary-fixed transition-colors duration-300 active:scale-95" type="button">
+<span class="material-symbols-outlined text-xl">translate</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Layout Shell -->
+<div class="flex max-w-[1440px] mx-auto relative">
+<!-- SideNavBar (Glass Rail docked on the right in RTL) -->
+<aside class="hidden lg:flex flex-col justify-between sticky top-16 h-[calc(100vh-4rem)] w-64 shrink-0 bg-surface/60 dark:bg-primary-container/45 backdrop-blur-xl border-l border-outline-variant/40 dark:border-secondary/20 py-6 px-4 shadow-md dark:shadow-none">
+<div>
+<!-- SideNav Header -->
+<div class="flex items-center gap-3 px-3 pb-6 mb-4 border-b border-secondary-fixed-dim/15">
+<div aria-label="شعار كلية الآداب جامعة كفر الشيخ" class="w-10 h-10 rounded-xl bg-primary/60 border border-secondary-fixed-dim/25 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary-fixed-dim text-xl">account_balance</span>
+</div>
+<div>
+<div class="text-lg font-ar-heading font-bold text-primary dark:text-inverse-on-surface leading-tight">نظام التصميم</div>
+<div class="text-xs text-surface-variant/75">المتحف الرقمي</div>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav aria-label="أقسام نظام التصميم" class="flex flex-col gap-1.5">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-secondary-fixed transition-colors duration-300 active:scale-95" href="#">
+<span class="material-symbols-outlined text-xl">foundation</span>
+<span class="text-sm">الأسس</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary/40 text-primary dark:text-secondary-fixed font-bold border-r-2 border-primary dark:border-secondary-fixed transition-colors duration-300 active:scale-95" href="#">
+<span class="material-symbols-outlined text-xl">widgets</span>
+<span class="text-sm">المكونات</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-secondary-fixed transition-colors duration-300 active:scale-95" href="#">
+<span class="material-symbols-outlined text-xl">dashboard_customize</span>
+<span class="text-sm">الأنماط</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-secondary-fixed transition-colors duration-300 active:scale-95" href="#">
+<span class="material-symbols-outlined text-xl">token</span>
+<span class="text-sm">الرموز</span>
+</a>
+</nav>
+</div>
+<!-- Subtle Version Footer -->
+<div class="px-4 py-3 rounded-2xl bg-primary/35 border border-secondary-fixed-dim/15">
+<div class="text-xs text-secondary-fixed-dim font-medium">الإصدار ١.٠ — زجاج المتحف الداكن</div>
+<div class="text-[11px] text-surface-variant/65 mt-0.5">كلية الآداب • جامعة كفر الشيخ</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-6 sm:px-10 lg:px-14 py-12 max-w-[1200px] mx-auto">
+<!-- Page Header -->
+<div class="mb-12">
+<div class="flex items-center gap-3 mb-3">
+<span class="text-xs font-medium text-secondary-fixed-dim">نظام التصميم • الواجهة الزجاجية</span>
+<span class="h-px w-12 bg-secondary-fixed-dim/35"></span>
+</div>
+<h1 class="text-3xl sm:text-4xl font-ar-heading font-bold text-inverse-on-surface mb-3">المكونات</h1>
+<p class="text-base text-surface-variant/75 max-w-2xl leading-relaxed">
+          مجموعة العناصر التفاعلية المصممة وفق مفهوم «الفيترين»؛ زجاج معماري طبيعي يحيط بالمحتوى بهدوء، مع تباين واضح وحواف ذهبية دقيقة.
+        </p>
+</div>
+<!-- Two-Column Grid of Glass Cards -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Card 1: Buttons (الأزرار) -->
+<section class="vitrine-glass rounded-3xl bg-primary-container/50 border border-secondary-fixed-dim/20 p-8 flex flex-col justify-between gap-6">
+<div>
+<div class="flex items-center justify-between mb-6">
+<div>
+<span class="text-xs text-secondary-fixed-dim block mb-1">01 — التفاعل الأساسي</span>
+<h2 class="text-xl font-ar-heading font-bold text-inverse-on-surface">الأزرار</h2>
+</div>
+<span class="material-symbols-outlined text-secondary-fixed-dim/70">smart_button</span>
+</div>
+<div class="flex flex-wrap items-center gap-4 mb-6">
+<!-- Primary Gold Button -->
+<button class="h-12 px-6 rounded-2xl bg-secondary-fixed-dim text-primary font-medium text-sm hover:bg-secondary-fixed transition-colors duration-300 active:scale-95 focus:outline-none focus:ring-2 focus:ring-secondary-fixed-dim focus:ring-offset-2 focus:ring-offset-primary-container" type="button">
+                استكشف المجموعة
+              </button>
+<!-- Secondary Glass Button -->
+<button class="h-12 px-6 rounded-2xl bg-primary/45 border border-secondary-fixed-dim/25 text-inverse-on-surface font-medium text-sm hover:bg-primary/65 transition-colors duration-300 active:scale-95 focus:outline-none focus:ring-2 focus:ring-secondary-fixed-dim focus:ring-offset-2 focus:ring-offset-primary-container" type="button">
+                عرض التفاصيل
+              </button>
+<!-- Quiet Text Button -->
+<button class="h-12 px-4 rounded-2xl text-secondary-fixed-dim font-medium text-sm hover:bg-secondary-fixed-dim/10 transition-colors duration-300 active:scale-95" type="button">
+                تخطي الآن
+              </button>
+</div>
+<div class="flex flex-wrap items-center gap-4 mb-8">
+<!-- Disabled Button -->
+<button class="h-12 px-6 rounded-2xl bg-primary/30 border border-outline/20 text-surface-variant/40 font-medium text-sm cursor-not-allowed" disabled="" type="button">
+                غير متاح حالياً
+              </button>
+<!-- Loading State Button -->
+<button class="h-12 px-6 rounded-2xl bg-secondary-fixed-dim/85 text-primary font-medium text-sm inline-flex items-center gap-2.5 cursor-wait" type="button">
+<span class="w-4 h-4 rounded-full border-2 border-primary/25 border-t-primary gold-arc"></span>
+<span>جارٍ التحميل...</span>
+</button>
+</div>
+</div>
+<!-- Row of Circular Glass Icon Buttons -->
+<div class="pt-5 border-t border-secondary-fixed-dim/15">
+<div class="text-xs text-surface-variant/75 mb-3">أزرار الأيقونات الدائرية</div>
+<div class="flex items-center gap-3">
+<button aria-label="تكبير" class="w-12 h-12 rounded-full bg-primary/45 border border-secondary-fixed-dim/20 text-inverse-on-surface hover:text-secondary-fixed-dim hover:border-secondary-fixed-dim/40 flex items-center justify-center transition-colors duration-300 active:scale-95" type="button">
+<span class="material-symbols-outlined text-xl">zoom_in</span>
+</button>
+<button aria-label="تصغير" class="w-12 h-12 rounded-full bg-primary/45 border border-secondary-fixed-dim/20 text-inverse-on-surface hover:text-secondary-fixed-dim hover:border-secondary-fixed-dim/40 flex items-center justify-center transition-colors duration-300 active:scale-95" type="button">
+<span class="material-symbols-outlined text-xl">zoom_out</span>
+</button>
+<button aria-label="دوران تلقائي" class="w-12 h-12 rounded-full bg-primary/45 border border-secondary-fixed-dim/20 text-inverse-on-surface hover:text-secondary-fixed-dim hover:border-secondary-fixed-dim/40 flex items-center justify-center transition-colors duration-300 active:scale-95" type="button">
+<span class="material-symbols-outlined text-xl">360</span>
+</button>
+<button aria-label="ملء الشاشة" class="w-12 h-12 rounded-full bg-primary/45 border border-secondary-fixed-dim/20 text-inverse-on-surface hover:text-secondary-fixed-dim hover:border-secondary-fixed-dim/40 flex items-center justify-center transition-colors duration-300 active:scale-95" type="button">
+<span class="material-symbols-outlined text-xl">fullscreen</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Card 2: Search & Filter (البحث والتصفية) -->
+<section class="vitrine-glass rounded-3xl bg-primary-container/50 border border-secondary-fixed-dim/20 p-8 flex flex-col justify-between gap-6">
+<div>
+<div class="flex items-center justify-between mb-6">
+<div>
+<span class="text-xs text-secondary-fixed-dim block mb-1">02 — الاستكشاف</span>
+<h2 class="text-xl font-ar-heading font-bold text-inverse-on-surface">البحث والتصفية</h2>
+</div>
+<span class="material-symbols-outlined text-secondary-fixed-dim/70">manage_search</span>
+</div>
+<!-- Pill-shaped Search Field -->
+<div class="mb-6">
+<label class="block text-xs text-surface-variant/75 mb-2" for="museum-search">حقل البحث الزجاجي</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute right-4 text-secondary-fixed-dim text-xl pointer-events-none">search</span>
+<input class="w-full h-12 pr-12 pl-12 rounded-full bg-primary/45 border border-secondary-fixed-dim/20 text-sm text-inverse-on-surface placeholder:text-surface-variant/50 focus:outline-none focus:ring-2 focus:ring-secondary-fixed-dim/60 focus:ring-offset-2 focus:ring-offset-primary-container transition-all duration-300" id="museum-search" placeholder="ابحث عن قطعة أو عصر..." type="text" value="ابحث في المجموعة"/>
+<button aria-label="مسح البحث" class="absolute left-2 w-8 h-8 rounded-full flex items-center justify-center text-surface-variant/70 hover:text-inverse-on-surface hover:bg-primary/60 transition-colors" id="clear-search-btn" type="button">
+<span class="material-symbols-outlined text-lg">close</span>
+</button>
+</div>
+</div>
+<!-- Dropdown labeled "الفئة" -->
+<div>
+<label class="block text-xs text-surface-variant/75 mb-2" for="category-select">الفئة</label>
+<div class="relative">
+<select class="w-full h-12 pr-4 pl-10 rounded-2xl bg-primary/45 border border-secondary-fixed-dim/20 text-sm text-inverse-on-surface appearance-none focus:outline-none focus:ring-2 focus:ring-secondary-fixed-dim/60 focus:ring-offset-2 focus:ring-offset-primary-container transition-all duration-300" id="category-select">
+<option class="bg-primary-container text-inverse-on-surface" value="all">جميع الفئات الأثرية</option>
+<option class="bg-primary-container text-inverse-on-surface" value="statues">التماثيل والمنحوتات</option>
+<option class="bg-primary-container text-inverse-on-surface" value="pottery">الأواني الفخارية</option>
+<option class="bg-primary-container text-inverse-on-surface" value="inscriptions">النقوش والبرديات</option>
+</select>
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-secondary-fixed-dim pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<div class="pt-4 border-t border-secondary-fixed-dim/15 flex items-center justify-between text-xs text-surface-variant/70">
+<span>النتائج: —</span>
+<span class="text-secondary-fixed-dim">تصفية نشطة</span>
+</div>
+</section>
+<!-- Card 3: Form (النموذج) -->
+<section class="vitrine-glass rounded-3xl bg-primary-container/50 border border-secondary-fixed-dim/20 p-8 flex flex-col gap-5">
+<div class="flex items-center justify-between mb-1">
+<div>
+<span class="text-xs text-secondary-fixed-dim block mb-1">03 — الإدخال والبيانات</span>
+<h2 class="text-xl font-ar-heading font-bold text-inverse-on-surface">النموذج</h2>
+</div>
+<span class="material-symbols-outlined text-secondary-fixed-dim/70">edit_note</span>
+</div>
+<!-- Standard Text Field with Helper Text -->
+<div>
+<label class="block text-sm font-medium text-inverse-on-surface mb-1.5" for="researcher-name">اسم الباحث أو الزائر</label>
+<input class="w-full h-12 px-4 rounded-xl bg-primary/45 border border-secondary-fixed-dim/20 text-sm text-inverse-on-surface placeholder:text-surface-variant/50 focus:outline-none focus:ring-2 focus:ring-secondary-fixed-dim/60 focus:ring-offset-2 focus:ring-offset-primary-container" id="researcher-name" placeholder="مثال: د. أحمد محمود" type="text"/>
+<p class="mt-1.5 text-xs text-surface-variant/70">يُستخدم الاسم لتوثيق طلبات الاطلاع الأكاديمي.</p>
+</div>
+<!-- Error State Text Field -->
+<div>
+<label class="block text-sm font-medium text-inverse-on-surface mb-1.5" for="archive-id">رقم السجل الأكاديمي</label>
+<input class="w-full h-12 px-4 rounded-xl bg-primary/45 border border-error-container/70 text-sm text-inverse-on-surface focus:outline-none focus:ring-2 focus:ring-error-container" id="archive-id" type="text" value="KFS-00"/>
+<p class="mt-1.5 text-xs text-error-container flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">error</span>
+<span>صيغة الرقم غير مكتملة، يرجى إدخال ٦ أرقام.</span>
+</p>
+</div>
+<!-- Switch Toggle & Checkbox -->
+<div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+<label class="inline-flex items-center gap-3 cursor-pointer select-none">
+<button aria-checked="true" class="toggle-switch relative w-12 h-7 rounded-full bg-secondary-fixed-dim transition-colors duration-300 p-1 flex items-center justify-start" role="switch" type="button">
+<span class="w-5 h-5 rounded-full bg-primary transition-transform duration-300"></span>
+</button>
+<span class="text-sm text-inverse-on-surface">تفعيل الإشعارات البحثية</span>
+</label>
+<label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+<input checked="" class="w-5 h-5 rounded bg-primary/50 border-secondary-fixed-dim/40 text-secondary-fixed-dim focus:ring-secondary-fixed-dim focus:ring-offset-primary-container" type="checkbox"/>
+<span class="text-sm text-surface-variant/85">أوافق على ضوابط العرض</span>
+</label>
+</div>
+<!-- Submit Button -->
+<div class="pt-2">
+<button class="w-full h-12 rounded-2xl bg-secondary-fixed-dim text-primary font-medium text-sm hover:bg-secondary-fixed transition-colors duration-300 active:scale-95" type="button">
+              إرسال الطلب
+            </button>
+</div>
+</section>
+<!-- Card 4: Settings Tiles List (قائمة الإعدادات) -->
+<section class="vitrine-glass rounded-3xl bg-primary-container/50 border border-secondary-fixed-dim/20 p-8 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-6">
+<div>
+<span class="text-xs text-secondary-fixed-dim block mb-1">04 — التفضيلات</span>
+<h2 class="text-xl font-ar-heading font-bold text-inverse-on-surface">قائمة الإعدادات</h2>
+</div>
+<span class="material-symbols-outlined text-secondary-fixed-dim/70">tune</span>
+</div>
+<div class="divide-y divide-secondary-fixed-dim/15">
+<!-- Tile 1: اللغة -->
+<div class="py-4 flex items-center justify-between gap-4">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-primary/50 border border-secondary-fixed-dim/20 flex items-center justify-center text-secondary-fixed-dim">
+<span class="material-symbols-outlined text-xl">language</span>
+</div>
+<div>
+<div class="text-sm font-medium text-inverse-on-surface">اللغة</div>
+<div class="text-xs text-surface-variant/70">لغة واجهة المتحف الرقمي</div>
+</div>
+</div>
+<div class="flex items-center gap-2 text-sm text-secondary-fixed-dim font-medium">
+<span>العربية</span>
+<span class="material-symbols-outlined text-lg">chevron_left</span>
+</div>
+</div>
+<!-- Tile 2: المظهر -->
+<div class="py-4 flex items-center justify-between gap-4">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-primary/50 border border-secondary-fixed-dim/20 flex items-center justify-center text-secondary-fixed-dim">
+<span class="material-symbols-outlined text-xl">dark_mode</span>
+</div>
+<div>
+<div class="text-sm font-medium text-inverse-on-surface">المظهر</div>
+<div class="text-xs text-surface-variant/70">إضاءة القاعة والزجاج</div>
+</div>
+</div>
+<div class="flex items-center gap-2 text-sm text-secondary-fixed-dim font-medium">
+<span>زجاج المتحف الداكن</span>
+<span class="material-symbols-outlined text-lg">chevron_left</span>
+</div>
+</div>
+<!-- Tile 3: تقليل الحركة -->
+<div class="py-4 flex items-center justify-between gap-4">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-primary/50 border border-secondary-fixed-dim/20 flex items-center justify-center text-secondary-fixed-dim">
+<span class="material-symbols-outlined text-xl">motion_photos_off</span>
+</div>
+<div>
+<div class="text-sm font-medium text-inverse-on-surface">تقليل الحركة</div>
+<div class="text-xs text-surface-variant/70">استبدال الانتقالات بتلاشي هادئ</div>
+</div>
+</div>
+<button aria-checked="false" aria-label="تقليل الحركة" class="toggle-switch relative w-12 h-7 rounded-full bg-primary/60 border border-secondary-fixed-dim/25 transition-colors duration-300 p-1 flex items-center justify-end" role="switch" type="button">
+<span class="w-5 h-5 rounded-full bg-surface-variant/80 transition-transform duration-300"></span>
+</button>
+</div>
+</div>
+</div>
+<div class="pt-4 border-t border-secondary-fixed-dim/15 text-xs text-surface-variant/65">
+            تُحفظ التفضيلات تلقائياً على مستوى الجلسة الحالية.
+          </div>
+</section>
+<!-- Card 5: Section Header Sample (نموذج ترويسة القسم) -->
+<section class="vitrine-glass rounded-3xl bg-primary-container/50 border border-secondary-fixed-dim/20 p-8 flex flex-col justify-between gap-6">
+<div>
+<div class="flex items-center justify-between mb-6">
+<div>
+<span class="text-xs text-secondary-fixed-dim block mb-1">05 — البنية البصرية</span>
+<h2 class="text-xl font-ar-heading font-bold text-inverse-on-surface">نموذج ترويسة القسم</h2>
+</div>
+<span class="material-symbols-outlined text-secondary-fixed-dim/70">title</span>
+</div>
+<!-- Sample Section Header inside subtle inner vitrine -->
+<div class="p-6 rounded-2xl bg-primary/40 border border-secondary-fixed-dim/15">
+<span class="text-xs font-medium text-secondary-fixed-dim block mb-3">تصنيف القسم • نص تمهيدي</span>
+<div class="h-px w-full bg-secondary-fixed-dim/25 mb-4"></div>
+<h3 class="text-2xl font-ar-heading font-bold text-inverse-on-surface mb-2">عنوان القسم الرئيسي</h3>
+<p class="text-sm text-surface-variant/75 leading-relaxed">نص وصفي موجز يوضح بنية الترويسة وتدرج الخطوط والمسافات.</p>
+</div>
+</div>
+<div class="text-xs text-surface-variant/70">
+            تستخدم الترويسة نصاً تمهيدياً ذهبياً يليه خط فاصل بسماكة ١ بكسل ثم العنوان الرئيسي.
+          </div>
+</section>
+<!-- Card 6: States (الحالات) -->
+<section class="vitrine-glass rounded-3xl bg-primary-container/50 border border-secondary-fixed-dim/20 p-8 flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<div>
+<span class="text-xs text-secondary-fixed-dim block mb-1">06 — التغذية الراجعة</span>
+<h2 class="text-xl font-ar-heading font-bold text-inverse-on-surface">الحالات</h2>
+</div>
+<span class="material-symbols-outlined text-secondary-fixed-dim/70">notifications_active</span>
+</div>
+<!-- Loading Arc + Skeleton -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="p-4 rounded-2xl bg-primary/40 border border-secondary-fixed-dim/15 flex items-center gap-3.5">
+<div class="w-7 h-7 rounded-full border-2 border-secondary-fixed-dim/20 border-t-secondary-fixed-dim gold-arc shrink-0"></div>
+<span class="text-xs text-surface-variant/85">جارٍ تحميل البيانات...</span>
+</div>
+<div class="p-4 rounded-2xl bg-primary/40 border border-secondary-fixed-dim/15 flex flex-col gap-2">
+<div class="h-3 w-2/3 rounded skeleton-sheen"></div>
+<div class="h-2.5 w-full rounded skeleton-sheen"></div>
+</div>
+</div>
+<!-- Empty State -->
+<div class="p-4 rounded-2xl bg-primary/35 border border-secondary-fixed-dim/15 flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary-fixed-dim/80 text-xl">inventory_2</span>
+<span class="text-sm text-surface-variant/85">لا توجد نتائج</span>
+</div>
+<!-- Error & Success States -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Error State -->
+<div class="p-4 rounded-2xl bg-primary/40 border border-error-container/40 flex items-center justify-between gap-2">
+<div class="flex items-center gap-2 text-error-container text-xs">
+<span class="material-symbols-outlined text-base">error_outline</span>
+<span>تعذر الاتصال</span>
+</div>
+<button class="px-3 py-1.5 rounded-xl bg-error-container/20 text-error-container text-xs font-medium hover:bg-error-container/30 transition-colors" type="button">
+                إعادة المحاولة
+              </button>
+</div>
+<!-- Success State -->
+<div class="p-4 rounded-2xl bg-primary/40 border border-primary-fixed-dim/35 flex items-center gap-2.5 text-primary-fixed-dim text-xs font-medium">
+<span class="material-symbols-outlined text-lg">check_circle</span>
+<span>تم الحفظ بنجاح</span>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<script>
+    // Clear search button interaction
+    const searchInput = document.getElementById('museum-search');
+    const clearBtn = document.getElementById('clear-search-btn');
+    if (searchInput && clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        searchInput.focus();
+      });
+    }
+
+    // Switch toggle micro-interaction
+    document.querySelectorAll('.toggle-switch').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isChecked = btn.getAttribute('aria-checked') === 'true';
+        const nextState = !isChecked;
+        btn.setAttribute('aria-checked', String(nextState));
+
+        const knob = btn.querySelector('span');
+        if (nextState) {
+          btn.classList.remove('bg-primary/60', 'border', 'border-secondary-fixed-dim/25', 'justify-end');
+          btn.classList.add('bg-secondary-fixed-dim', 'justify-start');
+          knob.classList.remove('bg-surface-variant/80');
+          knob.classList.add('bg-primary');
+        } else {
+          btn.classList.remove('bg-secondary-fixed-dim', 'justify-start');
+          btn.classList.add('bg-primary/60', 'border', 'border-secondary-fixed-dim/25', 'justify-end');
+          knob.classList.remove('bg-primary');
+          knob.classList.add('bg-surface-variant/80');
+        }
+      });
+    });
+  </script>
+</body></html>

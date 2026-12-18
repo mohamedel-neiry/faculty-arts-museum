@@ -1,0 +1,156 @@
+
+=== firstVisit
+PASS  first visit opens the splash  — /splash
+PASS  first visit continues to onboarding
+PASS  onboarding step 3 shows the preview-model label
+PASS  finishing onboarding opens the start page  — /
+PASS  onboarding completion is saved
+PASS  browser Back after onboarding does not return to /welcome or /splash  — /qa-blank
+PASS  returning visitor skips onboarding
+PASS  a finished visitor loading /welcome directly is taken home  — /
+
+=== splashes
+PASS  splash shows on a first visit (desktop, dark)
+PASS  splash shows on a first visit (mobile, midnight)
+
+=== skipOnboarding
+PASS  skip completes onboarding (mobile)
+
+=== onboardingMidnightMobile
+PASS  onboarding step 3 shows the full preview disclaimer
+PASS  onboarding: a drag on the 3D model rotates it and stays on step 3
+
+=== deepLink
+PASS  QR deep link opens directly (no splash, no onboarding)
+PASS  unknown design-system section shows not found
+
+=== designSystemPages
+PASS  design system foundations renders (desktop, ar, light)
+PASS  design system foundations renders (desktop, en, dark)
+PASS  design system foundations renders (mobile, ar, midnight)
+PASS  design system components renders (desktop, ar, midnight)
+PASS  design system components renders (tablet, en, light)
+PASS  design system components renders (mobile, ar, dark)
+PASS  design system motion renders (desktop, en, light)
+PASS  design system motion renders (laptop, ar, dark)
+PASS  design system viewer renders (desktop, ar, dark)
+PASS  design system viewer renders (tablet, ar, light)
+PASS  design system viewer renders (mobile, en, midnight)
+
+=== viewerInteractions
+PASS  viewer controls are exposed to assistive technology
+PASS  viewer stage has a descriptive label
+PASS  dragging rotates the model (frame changed)
+PASS  zoom in changes the frame
+PASS  Ctrl + wheel zooms
+PASS  lighting preset switches (frame changed)
+PASS  arrow keys rotate the model
+PASS  full-screen overlay opens
+
+=== overlays
+PASS  confirm dialog opens
+PASS  bottom sheet opens
+
+=== reducedModes
+PASS  browser prefers-reduced-motion reaches the app (device setting On)
+PASS  app reduce-motion setting is effective
+
+=== touchViewer
+PASS  touch: viewer stage found (tablet)
+PASS  touch: one-finger drag rotates the model (tablet)
+PASS  touch: pinch zooms the model (tablet)
+PASS  touch: vertical drag on the stage tilts the model and does not scroll the page (tablet)  — stage moved 0 px
+PASS  touch: a swipe below the stage still scrolls the page (tablet)  — stage moved -200 px
+PASS  touch: viewer stage found (mobile)
+PASS  touch: one-finger drag rotates the model (mobile)
+PASS  touch: pinch zooms the model (mobile)
+PASS  touch: vertical drag on the stage tilts the model and does not scroll the page (mobile)  — stage moved 0 px
+PASS  touch: a swipe below the stage still scrolls the page (mobile)  — stage moved -200 px
+
+=== themes
+PASS  light theme paints a light wall  — #ECE0CC
+PASS  dark theme paints a dark green wall  — #0C2A26
+PASS  midnight is darker than dark  — #051713 < #0C2A26
+PASS  System theme follows OS light  — #ECE0CC
+PASS  System theme follows OS dark  — #0C2A26
+
+=== systemThemeLive
+PASS  System theme starts light with an OS light scheme  — #ECE0CC
+PASS  System theme turns dark live when the OS switches to dark  — #0C2A26
+PASS  System theme turns light again live  — #ECE0CC
+
+=== uiControls
+PASS  controls: start page opens the design system  — /design-system/foundations
+PASS  controls: navigation rail opens Components  — /design-system/components
+PASS  controls: navigation rail opens Motion  — /design-system/motion
+PASS  controls: navigation rail opens 3D viewer  — /design-system/viewer
+PASS  controls: navigation rail opens Foundations  — /design-system/foundations
+PASS  controls: theme control switches to Dark and saves it  — #ECE0CC -> #0C2A26
+PASS  controls: theme control switches to Midnight and saves it  — #051713
+PASS  controls: theme control returns to Light
+PASS  controls: <html lang/dir> follow the language (ar/rtl)  — ar/rtl
+PASS  controls: language button switches to Arabic and saves it
+PASS  controls: <html lang/dir> return to en/ltr  — en/ltr
+PASS  controls: display options sheet opens
+PASS  controls: reduce-motion toggle saves the setting  — true
+PASS  controls: back to start returns home  — /
+PASS  controls: replay the introduction opens onboarding  — /welcome
+PASS  controls: onboarding Continue advances to step 2
+PASS  controls: onboarding Skip returns home  — /
+
+=== mobilePerf
+{
+ "heapViewerLoaded": {
+  "jsHeapUsedMB": 17.3,
+  "nodes": 145
+ },
+ "idle": {
+  "frames": 181,
+  "fps": 60,
+  "p50": 16.7,
+  "p95": 16.8,
+  "over33": 0
+ },
+ "viewerAutoRotate": {
+  "frames": 35,
+  "fps": 7,
+  "p50": 150.1,
+  "p95": 166.7,
+  "over33": 34
+ },
+ "viewerTouchDrag": {
+  "frames": 19,
+  "fps": 8,
+  "p50": 133.5,
+  "p95": 283.4,
+  "over33": 17
+ },
+ "heapBeforeNavigation": {
+  "jsHeapUsedMB": 20.5,
+  "nodes": 145
+ },
+ "heapAfter24Navigations": {
+  "jsHeapUsedMB": 23.5,
+  "nodes": 123
+ },
+ "onboardingTransition": {
+  "frames": 27,
+  "fps": 11,
+  "p50": 16.7,
+  "p95": 333.4,
+  "over33": 11
+ }
+}
+FAIL  perf: viewer auto-rotation keeps ≥ 30 fps median on 4x-throttled CPU  — p50 150.1 ms, p95 166.7 ms
+PASS  perf: no heap growth over 24 section changes (> 15 MB)  — 20.5 -> 23.5 MB
+
+=== responsiveMatrix
+PASS  start page mirrors for LTR (desktop)  — language button x=1304 of 1440
+PASS  start page mirrors for RTL (tablet)  — language button x=112 of 768
+PASS  start page mirrors for LTR (tablet)  — language button x=656 of 768
+PASS  start page mirrors for RTL (mobile)  — language button x=104 of 390
+PASS  start page mirrors for LTR (mobile)  — language button x=286 of 390
+
+=== smallScreens
+
+79/80 checks passed; 79 screenshots; 0 console errors

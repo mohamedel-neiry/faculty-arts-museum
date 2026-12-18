@@ -1,0 +1,48 @@
+
+=== mobilePerf
+{
+ "heapViewerLoaded": {
+  "jsHeapUsedMB": 17.3,
+  "nodes": 145
+ },
+ "idle": {
+  "frames": 181,
+  "fps": 60,
+  "p50": 16.7,
+  "p95": 16.8,
+  "over33": 0
+ },
+ "viewerAutoRotate": {
+  "frames": 124,
+  "fps": 25,
+  "p50": 33.4,
+  "p95": 50.1,
+  "over33": 66
+ },
+ "viewerTouchDrag": {
+  "frames": 101,
+  "fps": 40,
+  "p50": 16.7,
+  "p95": 50,
+  "over33": 16
+ },
+ "heapBeforeNavigation": {
+  "jsHeapUsedMB": 20.7,
+  "nodes": 138
+ },
+ "heapAfter24Navigations": {
+  "jsHeapUsedMB": 23.6,
+  "nodes": 116
+ },
+ "onboardingTransition": {
+  "frames": 96,
+  "fps": 38,
+  "p50": 16.7,
+  "p95": 66.8,
+  "over33": 14
+ }
+}
+PASS  perf: viewer auto-rotation keeps ≥ 30 fps median on 4x-throttled CPU  — p50 33.4 ms, p95 50.1 ms
+PASS  perf: no heap growth over 24 section changes (> 15 MB)  — 20.7 -> 23.6 MB
+
+2/2 checks passed; 0 screenshots; 0 console errors

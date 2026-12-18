@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+
+<html class="light" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>المجموعة — المتحف الرقمي · كلية الآداب</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface": "#fff8f2",
+            "on-primary-fixed": "#00201c",
+            "primary": "#001a16",
+            "outline-variant": "#c1c8c5",
+            "on-error-container": "#93000a",
+            "surface-dim": "#ebd8ba",
+            "on-primary-container": "#759992",
+            "on-secondary-container": "#795a1f",
+            "on-tertiary": "#ffffff",
+            "secondary-fixed": "#ffdea9",
+            "on-surface": "#241a07",
+            "error-container": "#ffdad6",
+            "surface-container-low": "#fff2e0",
+            "inverse-primary": "#a9cec6",
+            "secondary": "#78591e",
+            "tertiary-fixed": "#fcdccc",
+            "on-primary": "#ffffff",
+            "surface-container": "#ffebcd",
+            "primary-container": "#0b302b",
+            "primary-fixed": "#c5eae2",
+            "secondary-fixed-dim": "#e9c07b",
+            "tertiary": "#221209",
+            "on-primary-fixed-variant": "#2a4d47",
+            "secondary-container": "#fed48d",
+            "inverse-on-surface": "#ffefd6",
+            "tertiary-fixed-dim": "#dfc0b1",
+            "tertiary-container": "#39261c",
+            "on-surface-variant": "#414846",
+            "surface-bright": "#fff8f2",
+            "error": "#ba1a1a",
+            "on-error": "#ffffff",
+            "on-secondary-fixed": "#271900",
+            "on-background": "#241a07",
+            "surface-tint": "#42655f",
+            "surface-container-highest": "#f3e0c2",
+            "surface-variant": "#f3e0c2",
+            "on-secondary-fixed-variant": "#5d4206",
+            "on-tertiary-fixed": "#28180e",
+            "primary-fixed-dim": "#a9cec6",
+            "outline": "#717976",
+            "on-tertiary-fixed-variant": "#574237",
+            "surface-container-high": "#f9e6c7",
+            "on-tertiary-container": "#a78c7e",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary": "#ffffff",
+            "background": "#fff8f2",
+            "inverse-surface": "#3a2f1a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Manrope"
+            ],
+            "display": [
+              "Manrope"
+            ],
+            "body": [
+              "Inter"
+            ],
+            "label": [
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+    }
+    h1, h2, h3, .font-arabic-display {
+      font-family: 'Cairo', 'Manrope', sans-serif;
+    }
+    .font-latin {
+      font-family: 'Inter', 'Manrope', sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .vitrine-glass {
+      background: rgba(255, 248, 242, 0.65);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: 0 24px 48px -12px rgba(73, 53, 42, 0.12);
+    }
+    .vitrine-card {
+      background: rgba(255, 248, 242, 0.68);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 18px 40px -14px rgba(73, 53, 42, 0.10);
+      transition: transform 300ms cubic-bezier(0.2, 0, 0, 1), box-shadow 300ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .vitrine-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 26px 52px -14px rgba(73, 53, 42, 0.16);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col antialiased selection:bg-secondary-container selection:text-on-secondary-fixed">
+<div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+<div class="absolute -top-32 right-1/4 w-[680px] h-[680px] rounded-full bg-surface-container-low/70 blur-3xl"></div>
+<div class="absolute top-1/3 -left-24 w-[520px] h-[520px] rounded-full bg-surface-container/50 blur-3xl"></div>
+<div class="absolute bottom-0 right-1/3 w-[600px] h-[400px] rounded-full bg-primary-fixed/15 blur-3xl"></div>
+</div>
+<header class="docked full-width top-0 sticky z-50 bg-surface/70 dark:bg-primary-container/60 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-8 py-4">
+<a class="text-lg font-headline font-bold text-primary dark:text-inverse-on-surface font-arabic-display tracking-tight focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-lg px-1" href="#">
+        المتحف الرقمي · كلية الآداب
+      </a>
+<nav aria-label="التنقل الرئيسي" class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant dark:text-inverse-on-surface/75 hover:text-primary dark:hover:text-secondary-fixed-dim transition-colors duration-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary rounded" href="#">الرئيسية</a>
+<a aria-current="page" class="text-primary dark:text-secondary-fixed-dim font-bold border-b-2 border-primary dark:border-secondary-fixed-dim pb-1 text-sm focus:outline-none focus:ring-2 focus:ring-primary rounded" href="#">المجموعة</a>
+<a class="text-on-surface-variant dark:text-inverse-on-surface/75 hover:text-primary dark:hover:text-secondary-fixed-dim transition-colors duration-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary rounded" href="#">التصنيفات</a>
+<a class="text-on-surface-variant dark:text-inverse-on-surface/75 hover:text-primary dark:hover:text-secondary-fixed-dim transition-colors duration-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary rounded" href="#">البحث</a>
+<a class="text-on-surface-variant dark:text-inverse-on-surface/75 hover:text-primary dark:hover:text-secondary-fixed-dim transition-colors duration-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary rounded" href="#">المفضلة</a>
+<a class="text-on-surface-variant dark:text-inverse-on-surface/75 hover:text-primary dark:hover:text-secondary-fixed-dim transition-colors duration-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary rounded" href="#">عن المتحف</a>
+</nav>
+<div class="flex items-center gap-3">
+<button class="font-latin text-xs font-semibold text-primary hover:bg-surface-container-low px-3.5 py-2 rounded-full border border-outline-variant/40 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 min-h-[40px]" type="button">
+          EN
+        </button>
+<button aria-label="الإعدادات" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-low border border-outline-variant/40 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" type="button">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-1 w-full max-w-7xl mx-auto px-8 py-12 space-y-8">
+<section class="space-y-4">
+<div class="flex items-center gap-3">
+<span class="text-sm font-medium text-secondary">المجموعة</span>
+<span class="h-px w-12 bg-secondary/40"></span>
+</div>
+<div class="flex flex-wrap items-baseline justify-between gap-4">
+<h1 class="text-4xl md:text-5xl font-bold text-primary font-arabic-display leading-tight">
+          مجموعة القطع الأثرية
+        </h1>
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-low border border-outline-variant/40 text-sm font-medium text-on-surface-variant">
+<span class="font-latin font-semibold text-primary">21</span>
+<span>قطعة</span>
+</div>
+</div>
+</section>
+<section class="vitrine-glass rounded-2xl border border-outline-variant/40 p-4 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+<div class="relative flex-1 min-w-[280px]">
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-secondary text-[20px] pointer-events-none">search</span>
+<input class="w-full h-12 pr-12 pl-4 rounded-full bg-surface-container-lowest/80 border border-outline-variant/50 text-sm text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-300" placeholder="ابحث بالاسم أو المتحف أو الرقم المتحفي" type="search"/>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<div class="relative">
+<select aria-label="التصنيف" class="h-12 pr-4 pl-9 rounded-xl bg-surface-container-lowest/80 border border-outline-variant/50 text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer appearance-none">
+<option>التصنيف</option>
+<option>المعبودات والآلهة</option>
+<option>تماثيل الأفراد</option>
+<option>تماثيل ورؤوس ملكية</option>
+<option>آثار جنائزية</option>
+<option>لوحات ونقوش</option>
+</select>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px] pointer-events-none">expand_more</span>
+</div>
+<div class="relative">
+<select aria-label="المتحف" class="h-12 pr-4 pl-9 rounded-xl bg-surface-container-lowest/80 border border-outline-variant/50 text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer appearance-none">
+<option>المتحف</option>
+<option>المتحف المصري بالتحرير</option>
+<option>المتحف المصري الكبير</option>
+<option>المتحف اليوناني الروماني بالإسكندرية</option>
+<option>متحف الاقصر</option>
+<option>المتحف البريطاني</option>
+</select>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px] pointer-events-none">expand_more</span>
+</div>
+<div class="relative">
+<select aria-label="المدينة" class="h-12 pr-4 pl-9 rounded-xl bg-surface-container-lowest/80 border border-outline-variant/50 text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer appearance-none">
+<option>المدينة</option>
+<option>القاهرة</option>
+<option>الجيزة</option>
+<option>الإسكندرية</option>
+<option>الأقصر</option>
+<option>لندن</option>
+</select>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px] pointer-events-none">expand_more</span>
+</div>
+<div class="h-6 w-px bg-outline-variant/40 hidden sm:block mx-1"></div>
+<div class="relative">
+<select aria-label="الترتيب" class="h-12 pr-4 pl-9 rounded-xl bg-surface-container-lowest/80 border border-outline-variant/50 text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer appearance-none">
+<option>ترتيب: حسب الكتالوج</option>
+<option>ترتيب: الأحدث إضافة</option>
+<option>ترتيب: حسب الاسم</option>
+</select>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px] pointer-events-none">expand_more</span>
+</div>
+<div aria-label="طريقة العرض" class="inline-flex items-center p-1 rounded-xl bg-surface-container-low border border-outline-variant/40" role="group">
+<button aria-label="عرض شبكي" aria-pressed="true" class="w-10 h-10 rounded-lg flex items-center justify-center bg-primary-container text-on-primary transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary" id="btn-grid-view" type="button">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+</button>
+<button aria-label="عرض قائمة" aria-pressed="false" class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary" id="btn-list-view" type="button">
+<span class="material-symbols-outlined text-[20px]">view_list</span>
+</button>
+</div>
+</div>
+</section>
+<section aria-label="تصفية حسب التصنيف" class="flex flex-wrap items-center gap-3">
+<button class="category-chip px-5 py-2.5 rounded-full text-sm font-medium bg-primary-container text-on-primary border border-primary-container transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" type="button">
+        الكل (<span class="font-latin">21</span>)
+      </button>
+<button class="category-chip px-5 py-2.5 rounded-full text-sm font-medium bg-surface-container-lowest/70 text-on-surface-variant border border-outline-variant/50 hover:border-primary/40 hover:text-primary transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" type="button">
+        المعبودات والآلهة (<span class="font-latin">8</span>)
+      </button>
+<button class="category-chip px-5 py-2.5 rounded-full text-sm font-medium bg-surface-container-lowest/70 text-on-surface-variant border border-outline-variant/50 hover:border-primary/40 hover:text-primary transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" type="button">
+        تماثيل الأفراد (<span class="font-latin">5</span>)
+      </button>
+<button class="category-chip px-5 py-2.5 rounded-full text-sm font-medium bg-surface-container-lowest/70 text-on-surface-variant border border-outline-variant/50 hover:border-primary/40 hover:text-primary transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" type="button">
+        تماثيل ورؤوس ملكية (<span class="font-latin">4</span>)
+      </button>
+<button class="category-chip px-5 py-2.5 rounded-full text-sm font-medium bg-surface-container-lowest/70 text-on-surface-variant border border-outline-variant/50 hover:border-primary/40 hover:text-primary transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" type="button">
+        آثار جنائزية (<span class="font-latin">2</span>)
+      </button>
+<button class="category-chip px-5 py-2.5 rounded-full text-sm font-medium bg-surface-container-lowest/70 text-on-surface-variant border border-outline-variant/50 hover:border-primary/40 hover:text-primary transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" type="button">
+        لوحات ونقوش (<span class="font-latin">2</span>)
+      </button>
+</section>
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-2" id="artifact-grid">
+<article class="vitrine-card rounded-3xl border border-outline-variant/40 p-4 flex flex-col justify-between relative group">
+<div class="relative rounded-t-full rounded-b-xl bg-gradient-to-b from-surface-container-low via-surface-container/60 to-primary-fixed/20 border border-outline-variant/30 h-64 flex flex-col items-center justify-center px-6 text-center overflow-hidden">
+<button aria-label="إضافة إلى المفضلة" class="fav-btn absolute top-3 left-3 w-10 h-10 rounded-full bg-surface/80 backdrop-blur-md border border-outline-variant/40 flex items-center justify-center text-on-surface-variant hover:text-secondary transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary" type="button">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+<span class="material-symbols-outlined text-[42px] text-secondary/75 mb-3" style="font-variation-settings: 'wght' 200;">person</span>
+<p class="text-xs text-on-surface-variant/80">صورة القطعة قيد الإعداد</p>
+</div>
+<div class="pt-4 px-1 space-y-2">
+<h2 class="text-lg font-bold text-primary font-arabic-display leading-snug">كاعبر (شيخ البلد)</h2>
+<p class="text-sm text-on-surface-variant">المتحف المصري بالتحرير</p>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/30 text-xs">
+<span class="text-secondary font-medium">الدولة القديمة</span>
+<span class="font-latin text-on-surface-variant/80 font-medium">JE30346</span>
+</div>
+</div>
+</article>
+<article class="vitrine-card rounded-3xl border border-outline-variant/40 p-4 flex flex-col justify-between relative group">
+<div class="relative rounded-t-full rounded-b-xl bg-gradient-to-b from-surface-container-low via-surface-container/60 to-primary-fixed/20 border border-outline-variant/30 h-64 flex flex-col items-center justify-center px-6 text-center overflow-hidden">
+<button aria-label="إضافة إلى المفضلة" class="fav-btn absolute top-3 left-3 w-10 h-10 rounded-full bg-surface/80 backdrop-blur-md border border-outline-variant/40 flex items-center justify-center text-on-surface-variant hover:text-secondary transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary" type="button">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+<span class="material-symbols-outlined text-[42px] text-secondary/75 mb-3" style="font-variation-settings: 'wght' 200;">pets</span>
+<p class="text-xs text-on-surface-variant/80">صورة القطعة قيد الإعداد</p>
+</div>
+<div class="pt-4 px-1 space-y-2">
+<h2 class="text-lg font-bold text-primary font-arabic-display leading-snug">مومياء لقطة محنطه</h2>
+<p class="text-sm text-on-surface-variant">المتحف البريطاني</p>
+</div>
+</article>
+<article class="vitrine-card rounded-3xl border border-outline-variant/40 p-4 flex flex-col justify-between relative group">
+<div class="relative rounded-t-full rounded-b-xl bg-gradient-to-b from-surface-container-low via-surface-container/60 to-primary-fixed/20 border border-outline-variant/30 h-64 flex flex-col items-center justify-center px-6 text-center overflow-hidden">
+<button aria-label="إضافة إلى المفضلة" class="fav-btn absolute top-3 left-3 w-10 h-10 rounded-full bg-surface/80 backdrop-blur-md border border-outline-variant/40 flex items-center justify-center text-on-surface-variant hover:text-secondary transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary" type="button">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+<span class="material-symbols-outlined text-[42px] text-secondary/75 mb-3" style="font-variation-settings: 'wght' 200;">account_balance</span>
+<p class="text-xs text-on-surface-variant/80">صورة القطعة قيد الإعداد</p>
+</div>
+<div class="pt-4 px-1 space-y-2">
+<h2 class="text-lg font-bold text-primary font-arabic-display leading-snug">المعبود سيرابيس</h2>
+<p class="text-sm text-on-surface-variant">المتحف اليوناني الروماني بالإسكندرية</p>
+</div>
+</article>
+<article class="vitrine-card rounded-3xl border border-outline-variant/40 p-4 flex flex-col justify-between relative group">
+<div class="relative rounded-t-full rounded-b-xl bg-gradient-to-b from-surface-container-low via-surface-container/60 to-primary-fixed/20 border border-outline-variant/30 h-64 flex flex-col items-center justify-center px-6 text-center overflow-hidden">
+<button aria-label="إضافة إلى المفضلة" class="fav-btn absolute top-3 left-3 w-10 h-10 rounded-full bg-surface/80 backdrop-blur-md border border-outline-variant/40 flex items-center justify-center text-on-surface-variant hover:text-secondary transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary" type="button">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+<span class="material-symbols-outlined text-[42px] text-secondary/75 mb-3" style="font-variation-settings: 'wght' 200;">crown</span>
+<p class="text-xs text-on-surface-variant/80">صورة القطعة قيد الإعداد</p>
+</div>
+<div class="pt-4 px-1 space-y-2">
+<h2 class="text-lg font-bold text-primary font-arabic-display leading-snug">تمثال خشبي مذهب للملك توت عنخ امون</h2>
+<p class="text-sm text-on-surface-variant">المتحف المصري الكبير</p>
+</div>
+</article>
+<article class="vitrine-card rounded-3xl border border-outline-variant/40 p-4 flex flex-col justify-between relative group">
+<div class="relative rounded-t-full rounded-b-xl bg-gradient-to-b from-surface-container-low via-surface-container/60 to-primary-fixed/20 border border-outline-variant/30 h-64 flex flex-col items-center justify-center px-6 text-center overflow-hidden">
+<button aria-label="إضافة إلى المفضلة" class="fav-btn absolute top-3 left-3 w-10 h-10 rounded-full bg-surface/80 backdrop-blur-md border border-outline-variant/40 flex items-center justify-center text-on-surface-variant hover:text-secondary transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary" type="button">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+<span class="material-symbols-outlined text-[42px] text-secondary/75 mb-3" style="font-variation-settings: 'wght' 200;">face</span>
+<p class="text-xs text-on-surface-variant/80">صورة القطعة قيد الإعداد</p>
+</div>
+<div class="pt-4 px-1 space-y-2">
+<h2 class="text-lg font-bold text-primary font-arabic-display leading-snug">رأس تمثال للملك أخناتون</h2>
+<p class="text-sm text-on-surface-variant">متحف الاقصر</p>
+</div>
+</article>
+<article class="vitrine-card rounded-3xl border border-outline-variant/40 p-4 flex flex-col justify-between relative group">
+<div class="relative rounded-t-full rounded-b-xl bg-gradient-to-b from-surface-container-low via-surface-container/60 to-primary-fixed/20 border border-outline-variant/30 h-64 flex flex-col items-center justify-center px-6 text-center overflow-hidden">
+<button aria-label="إضافة إلى المفضلة" class="fav-btn absolute top-3 left-3 w-10 h-10 rounded-full bg-surface/80 backdrop-blur-md border border-outline-variant/40 flex items-center justify-center text-on-surface-variant hover:text-secondary transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary" type="button">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+<span class="material-symbols-outlined text-[42px] text-secondary/75 mb-3" style="font-variation-settings: 'wght' 200;">edit_note</span>
+<p class="text-xs text-on-surface-variant/80">صورة القطعة قيد الإعداد</p>
+</div>
+<div class="pt-4 px-1 space-y-2">
+<h2 class="text-lg font-bold text-primary font-arabic-display leading-snug">الكاتب المصري</h2>
+<p class="text-sm text-on-surface-variant">المتحف المصري بالتحرير</p>
+</div>
+</article>
+<article class="vitrine-card rounded-3xl border border-outline-variant/40 p-4 flex flex-col justify-between relative group">
+<div class="relative rounded-t-full rounded-b-xl bg-gradient-to-b from-surface-container-low via-surface-container/60 to-primary-fixed/20 border border-outline-variant/30 h-64 flex flex-col items-center justify-center px-6 text-center overflow-hidden">
+<button aria-label="إضافة إلى المفضلة" class="fav-btn absolute top-3 left-3 w-10 h-10 rounded-full bg-surface/80 backdrop-blur-md border border-outline-variant/40 flex items-center justify-center text-on-surface-variant hover:text-secondary transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary" type="button">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+<span class="material-symbols-outlined text-[42px] text-secondary/75 mb-3" style="font-variation-settings: 'wght' 200;">museum</span>
+<p class="text-xs text-on-surface-variant/80">صورة القطعة قيد الإعداد</p>
+</div>
+<div class="pt-4 px-1 space-y-2">
+<h2 class="text-lg font-bold text-primary font-arabic-display leading-snug">تمثال للإله أوزيريس</h2>
+</div>
+</article>
+<article class="vitrine-card rounded-3xl border border-outline-variant/40 p-4 flex flex-col justify-between relative group">
+<div class="relative rounded-t-full rounded-b-xl bg-gradient-to-b from-surface-container-low via-surface-container/60 to-primary-fixed/20 border border-outline-variant/30 h-64 flex flex-col items-center justify-center px-6 text-center overflow-hidden">
+<button aria-label="إضافة إلى المفضلة" class="fav-btn absolute top-3 left-3 w-10 h-10 rounded-full bg-surface/80 backdrop-blur-md border border-outline-variant/40 flex items-center justify-center text-on-surface-variant hover:text-secondary transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary" type="button">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+<span class="material-symbols-outlined text-[42px] text-secondary/75 mb-3" style="font-variation-settings: 'wght' 200;">museum</span>
+<p class="text-xs text-on-surface-variant/80">صورة القطعة قيد الإعداد</p>
+</div>
+<div class="pt-4 px-1 space-y-2">
+<h2 class="text-lg font-bold text-primary font-arabic-display leading-snug">تمثال الإلهة ايزيس</h2>
+</div>
+</article>
+</section>
+</main>
+<footer class="docked full-width bg-primary-container dark:bg-primary border-t border-on-primary-container/20 dark:border-secondary-fixed-dim/20 mt-16">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto px-8 py-12 gap-6">
+<div class="text-lg font-headline font-bold text-inverse-on-surface dark:text-secondary-fixed font-arabic-display">
+        كلية الآداب — جامعة كفر الشيخ
+      </div>
+<nav aria-label="روابط التذييل" class="flex flex-wrap items-center justify-center gap-6">
+<a class="text-inverse-on-surface/80 dark:text-inverse-on-surface/75 hover:text-secondary-fixed-dim dark:hover:text-secondary-fixed transition-colors duration-300 text-sm" href="#">الرئيسية</a>
+<a class="text-secondary-fixed-dim dark:text-secondary-fixed font-semibold text-sm" href="#">المجموعة</a>
+<a class="text-inverse-on-surface/80 dark:text-inverse-on-surface/75 hover:text-secondary-fixed-dim dark:hover:text-secondary-fixed transition-colors duration-300 text-sm" href="#">التصنيفات</a>
+<a class="text-inverse-on-surface/80 dark:text-inverse-on-surface/75 hover:text-secondary-fixed-dim dark:hover:text-secondary-fixed transition-colors duration-300 text-sm" href="#">البحث</a>
+<a class="text-inverse-on-surface/80 dark:text-inverse-on-surface/75 hover:text-secondary-fixed-dim dark:hover:text-secondary-fixed transition-colors duration-300 text-sm" href="#">المفضلة</a>
+<a class="text-inverse-on-surface/80 dark:text-inverse-on-surface/75 hover:text-secondary-fixed-dim dark:hover:text-secondary-fixed transition-colors duration-300 text-sm" href="#">عن المتحف</a>
+</nav>
+</div>
+</footer>
+<script>
+    document.querySelectorAll('.category-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.category-chip').forEach(c => {
+          c.classList.remove('bg-primary-container', 'text-on-primary', 'border-primary-container');
+          c.classList.add('bg-surface-container-lowest/70', 'text-on-surface-variant', 'border-outline-variant/50');
+        });
+        chip.classList.remove('bg-surface-container-lowest/70', 'text-on-surface-variant', 'border-outline-variant/50');
+        chip.classList.add('bg-primary-container', 'text-on-primary', 'border-primary-container');
+      });
+    });
+
+    document.querySelectorAll('.fav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const icon = btn.querySelector('.material-symbols-outlined');
+        const isFilled = icon.style.fontVariationSettings.includes("'FILL' 1");
+        if (isFilled) {
+          icon.style.fontVariationSettings = "'FILL' 0";
+          btn.classList.remove('text-secondary');
+          btn.classList.add('text-on-surface-variant');
+        } else {
+          icon.style.fontVariationSettings = "'FILL' 1";
+          btn.classList.remove('text-on-surface-variant');
+          btn.classList.add('text-secondary');
+        }
+      });
+    });
+
+    const gridBtn = document.getElementById('btn-grid-view');
+    const listBtn = document.getElementById('btn-list-view');
+    const grid = document.getElementById('artifact-grid');
+
+    gridBtn.addEventListener('click', () => {
+      grid.classList.remove('grid-cols-1');
+      grid.classList.add('grid-cols-1', 'sm:grid-cols-2', 'lg:grid-cols-4');
+      gridBtn.classList.add('bg-primary-container', 'text-on-primary');
+      gridBtn.classList.remove('text-on-surface-variant');
+      listBtn.classList.remove('bg-primary-container', 'text-on-primary');
+      listBtn.classList.add('text-on-surface-variant');
+    });
+
+    listBtn.addEventListener('click', () => {
+      grid.classList.remove('sm:grid-cols-2', 'lg:grid-cols-4');
+      grid.classList.add('grid-cols-1');
+      listBtn.classList.add('bg-primary-container', 'text-on-primary');
+      listBtn.classList.remove('text-on-surface-variant');
+      gridBtn.classList.remove('bg-primary-container', 'text-on-primary');
+      gridBtn.classList.add('text-on-surface-variant');
+    });
+  </script>
+</body></html>

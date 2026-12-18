@@ -1,0 +1,129 @@
+
+=== routeMatrix
+PASS  / renders (desktop, ar, light)  — path /; marker shown
+PASS  /collection renders (desktop, ar, light)  — path /collection; marker shown
+PASS  /categories renders (desktop, ar, light)  — path /categories; marker shown
+PASS  /search renders (desktop, ar, light)  — path /search; marker shown
+PASS  /artifacts/ART-0001 renders (desktop, ar, light)  — path /artifacts/ART-0001; marker shown
+PASS  /favorites renders (desktop, ar, light)  — path /favorites; marker shown
+PASS  /about renders (desktop, ar, light)  — path /about; marker shown
+PASS  /settings renders (desktop, ar, light)  — path /settings; marker shown
+PASS  / renders (desktop, en, dark)  — path /; marker shown
+PASS  /collection renders (desktop, en, dark)  — path /collection; marker shown
+PASS  /categories renders (desktop, en, dark)  — path /categories; marker shown
+PASS  /search renders (desktop, en, dark)  — path /search; marker shown
+PASS  /artifacts/ART-0001 renders (desktop, en, dark)  — path /artifacts/ART-0001; marker shown
+PASS  /favorites renders (desktop, en, dark)  — path /favorites; marker shown
+PASS  /about renders (desktop, en, dark)  — path /about; marker shown
+PASS  /settings renders (desktop, en, dark)  — path /settings; marker shown
+PASS  / renders (laptop, ar, midnight)  — path /; marker shown
+PASS  /collection renders (laptop, ar, midnight)  — path /collection; marker shown
+PASS  /categories renders (laptop, ar, midnight)  — path /categories; marker shown
+PASS  /search renders (laptop, ar, midnight)  — path /search; marker shown
+PASS  /artifacts/ART-0001 renders (laptop, ar, midnight)  — path /artifacts/ART-0001; marker shown
+PASS  /favorites renders (laptop, ar, midnight)  — path /favorites; marker shown
+PASS  /about renders (laptop, ar, midnight)  — path /about; marker shown
+PASS  /settings renders (laptop, ar, midnight)  — path /settings; marker shown
+PASS  / renders (tablet, ar, light)  — path /; marker shown
+PASS  /collection renders (tablet, ar, light)  — path /collection; marker shown
+PASS  /categories renders (tablet, ar, light)  — path /categories; marker shown
+PASS  /search renders (tablet, ar, light)  — path /search; marker shown
+PASS  /artifacts/ART-0001 renders (tablet, ar, light)  — path /artifacts/ART-0001; marker shown
+PASS  /favorites renders (tablet, ar, light)  — path /favorites; marker shown
+PASS  /about renders (tablet, ar, light)  — path /about; marker shown
+PASS  /settings renders (tablet, ar, light)  — path /settings; marker shown
+PASS  / renders (tablet, en, midnight)  — path /; marker shown
+PASS  /collection renders (tablet, en, midnight)  — path /collection; marker shown
+PASS  /categories renders (tablet, en, midnight)  — path /categories; marker shown
+PASS  /search renders (tablet, en, midnight)  — path /search; marker shown
+PASS  /artifacts/ART-0001 renders (tablet, en, midnight)  — path /artifacts/ART-0001; marker shown
+PASS  /favorites renders (tablet, en, midnight)  — path /favorites; marker shown
+PASS  /about renders (tablet, en, midnight)  — path /about; marker shown
+PASS  /settings renders (tablet, en, midnight)  — path /settings; marker shown
+PASS  / renders (mobile, ar, light)  — path /; marker shown
+PASS  /collection renders (mobile, ar, light)  — path /collection; marker shown
+PASS  /categories renders (mobile, ar, light)  — path /categories; marker shown
+PASS  /search renders (mobile, ar, light)  — path /search; marker shown
+PASS  /artifacts/ART-0001 renders (mobile, ar, light)  — path /artifacts/ART-0001; marker shown
+PASS  /favorites renders (mobile, ar, light)  — path /favorites; marker shown
+PASS  /about renders (mobile, ar, light)  — path /about; marker shown
+PASS  /settings renders (mobile, ar, light)  — path /settings; marker shown
+PASS  / renders (mobile, en, dark)  — path /; marker shown
+PASS  /collection renders (mobile, en, dark)  — path /collection; marker shown
+PASS  /categories renders (mobile, en, dark)  — path /categories; marker shown
+PASS  /search renders (mobile, en, dark)  — path /search; marker shown
+PASS  /artifacts/ART-0001 renders (mobile, en, dark)  — path /artifacts/ART-0001; marker shown
+PASS  /favorites renders (mobile, en, dark)  — path /favorites; marker shown
+PASS  /about renders (mobile, en, dark)  — path /about; marker shown
+PASS  /settings renders (mobile, en, dark)  — path /settings; marker shown
+PASS  / renders (small, ar, midnight)  — path /; marker shown
+PASS  /collection renders (small, ar, midnight)  — path /collection; marker shown
+PASS  /categories renders (small, ar, midnight)  — path /categories; marker shown
+PASS  /search renders (small, ar, midnight)  — path /search; marker shown
+PASS  /artifacts/ART-0001 renders (small, ar, midnight)  — path /artifacts/ART-0001; marker shown
+PASS  /favorites renders (small, ar, midnight)  — path /favorites; marker shown
+PASS  /about renders (small, ar, midnight)  — path /about; marker shown
+PASS  /settings renders (small, ar, midnight)  — path /settings; marker shown
+
+=== scrolledPages
+
+=== homeActions
+PASS  home hero "Explore the collection" opens /collection  — /collection
+PASS  home hero "Search the artifacts" opens /search  — /search
+PASS  top-bar language switch turns the page English
+PASS  the document follows: <html lang="en" dir="ltr">
+PASS  language choice is saved
+
+=== collectionFlow
+PASS  ?category=deities shows deities only  — Serapis true, Thutmose false
+PASS  typing a museum number narrows to ART-0001
+PASS  the search is kept in the URL  — ?q=JE30346
+PASS  no results shows the empty state with "Clear filters"
+PASS  clearing filters restores the collection (21 artifacts, clean URL)  — no query
+PASS  mobile filter sheet opens
+
+=== searchFlow
+PASS  search without hamza finds "رأس تمثال للملك أخناتون"
+PASS  search with diacritics finds Thutmose III
+PASS  search suggestions are offered
+PASS  typing puts the query in the URL  — ?q=سيرابيس
+PASS  typing does not add a history entry per pause  — 7 → 7
+PASS  a search result opened right after typing opens at its own address  — /artifacts/ART-0003
+PASS  collection: a card opened after searching opens at its own address  — /artifacts/ART-0001
+PASS  reloading that address shows the same artifact  — /artifacts/ART-0001
+PASS  English UI searches the Arabic catalogue (المتروبوليتان)
+
+=== artifactFlow
+PASS  deep link /artifacts/ART-0005 opens the artifact
+PASS  the museum number is shown verbatim
+PASS  the photo is marked as pending (no invented image)
+PASS  favorite is saved in local storage  — ["ART-0005"]
+PASS  favorites page lists it after a reload
+PASS  share gives visible feedback  — copied
+PASS  the copied link is the permanent artifact address  — http://127.0.0.1:8766/artifacts/ART-0005
+PASS  3D tab says no scan is available
+PASS  preview viewer is labelled as a preview model
+PASS  ART-0020 shows «غير متوفر» for its missing provenance and description
+PASS  the QR panel shows the permanent address
+PASS  the QR code is announced with its address
+PASS  unknown ID ART-0999 shows "artifact not found"
+PASS  malformed ID shows the not-found page
+PASS  English UI keeps the Arabic source and says the translation is pending
+
+=== mobileNavigation
+PASS  bottom bar opens favorites  — /favorites
+PASS  "More" opens the sheet with categories, about and settings
+PASS  the sheet opens categories  — /categories
+PASS  a category panel opens its filtered collection  — /collection?category=deities
+
+=== settingsPage
+PASS  developer credit is shown in Settings
+PASS  no developer credit on /
+PASS  no developer credit on /about
+PASS  no developer credit on /collection
+
+=== favoritesEmptyAndClear
+PASS  empty favorites shows the empty vitrine
+PASS  stored favorites are listed
+
+109/109 checks passed; 154 screenshots; 0 console errors

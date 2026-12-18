@@ -1,0 +1,40 @@
+{
+  "note": "Google Stitch mockups produced for Phase 3 with generate_screen_from_text in project projects/14399101758680967020 using design system assets/12549786240044492591. DESIGN REFERENCES ONLY, not implementation evidence. Prompts supplied only real catalogue data; Stitch-invented navigation items and footer links (virtual tour, privacy policy, terms, contact, copyright line) are NOT adopted.",
+  "screens": [
+    {
+      "label": "p01_home_desktop",
+      "screenId": "bdc59b6c100d4ce79a41d6176f042cf1",
+      "stitchTool": "generate_screen_from_text",
+      "screenshot": "screens/p01_home_desktop.png",
+      "html": "html/p01_home_desktop.html"
+    },
+    {
+      "label": "p02_home_mobile",
+      "screenId": "16ab002221784841bec9803770b1dc1e",
+      "stitchTool": "generate_screen_from_text",
+      "screenshot": "screens/p02_home_mobile.png",
+      "html": "html/p02_home_mobile.html"
+    },
+    {
+      "label": "p03_collection_desktop",
+      "screenId": "b25165464dba4d00bb5c5feb6d5412e0",
+      "stitchTool": "generate_screen_from_text",
+      "screenshot": "screens/p03_collection_desktop.png",
+      "html": "html/p03_collection_desktop.html"
+    },
+    {
+      "label": "p04_artifact_desktop",
+      "screenId": "8a5274b3d03549bb950ccef30197a57c",
+      "stitchTool": "generate_screen_from_text",
+      "screenshot": "screens/p04_artifact_desktop.png",
+      "html": "html/p04_artifact_desktop.html"
+    },
+    {
+      "label": "p05_categories_about",
+      "screenId": "22c5a9060a82480c9b070d60bd7041e2",
+      "stitchTool": "generate_screen_from_text",
+      "screenshot": "screens/p05_categories_about.png",
+      "html": "html/p05_categories_about.html"
+    }
+  ]
+}

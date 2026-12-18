@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>المتحف الرقمي — متحف كلية الآداب الرقمي</title>
+<!-- Fonts: Cairo, IBM Plex Sans Arabic, Manrope, Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=Inter:wght@400;500&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined (Literal Transcription) -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Exact Tailwind Theme Configuration -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed": "#271900",
+            "inverse-on-surface": "#ffefd6",
+            "on-primary": "#ffffff",
+            "surface-variant": "#f3e0c2",
+            "on-secondary": "#ffffff",
+            "surface-bright": "#fff8f2",
+            "on-error": "#ffffff",
+            "on-tertiary-container": "#a78c7e",
+            "primary-fixed-dim": "#a9cec6",
+            "surface-container-lowest": "#ffffff",
+            "primary-fixed": "#c5eae2",
+            "on-error-container": "#93000a",
+            "secondary-container": "#fed48d",
+            "error": "#ba1a1a",
+            "on-surface": "#241a07",
+            "secondary-fixed": "#ffdea9",
+            "on-primary-fixed": "#00201c",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed-variant": "#574237",
+            "surface-tint": "#42655f",
+            "inverse-surface": "#3a2f1a",
+            "surface-container-low": "#fff2e0",
+            "outline-variant": "#c1c8c5",
+            "on-surface-variant": "#414846",
+            "inverse-primary": "#a9cec6",
+            "surface": "#fff8f2",
+            "background": "#fff8f2",
+            "on-primary-fixed-variant": "#2a4d47",
+            "primary": "#001a16",
+            "tertiary-container": "#39261c",
+            "tertiary": "#221209",
+            "tertiary-fixed-dim": "#dfc0b1",
+            "primary-container": "#0b302b",
+            "outline": "#717976",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#5d4206",
+            "secondary-fixed-dim": "#e9c07b",
+            "surface-container-high": "#f9e6c7",
+            "surface-container": "#ffebcd",
+            "secondary": "#78591e",
+            "tertiary-fixed": "#fcdccc",
+            "on-secondary-container": "#795a1f",
+            "on-tertiary-fixed": "#28180e",
+            "on-background": "#241a07",
+            "surface-container-highest": "#f3e0c2",
+            "on-primary-container": "#759992",
+            "surface-dim": "#ebd8ba"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Cairo",
+              "Manrope"
+            ],
+            "display": [
+              "Cairo",
+              "Manrope"
+            ],
+            "body": [
+              "IBM Plex Sans Arabic",
+              "Inter"
+            ],
+            "label": [
+              "IBM Plex Sans Arabic",
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    /* Typography & Language Rules */
+    html {
+      font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+    h1, h2, h3, .font-headline, .font-display {
+      font-family: 'Cairo', 'Manrope', sans-serif;
+    }
+    .latin-num {
+      font-family: 'Inter', 'Manrope', sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* Hide scrollbar for horizontal snap carousel */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Dark Museum Glass — Vitrine Surface */
+    .vitrine-glass {
+      background: rgba(11, 48, 43, 0.48);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      box-shadow: 0 24px 48px -12px rgba(4, 15, 13, 0.55);
+    }
+
+    .vitrine-glass-subtle {
+      background: rgba(11, 48, 43, 0.34);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 16px 32px -10px rgba(4, 15, 13, 0.42);
+    }
+
+    /* Subtle gallery entrance */
+    @keyframes galleryReveal {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .reveal-1 { animation: galleryReveal 0.7s cubic-bezier(0.05, 0.7, 0.1, 1) forwards; }
+    .reveal-2 { animation: galleryReveal 0.7s cubic-bezier(0.05, 0.7, 0.1, 1) 0.08s forwards; opacity: 0; }
+    .reveal-3 { animation: galleryReveal 0.7s cubic-bezier(0.05, 0.7, 0.1, 1) 0.16s forwards; opacity: 0; }
+    .reveal-4 { animation: galleryReveal 0.7s cubic-bezier(0.05, 0.7, 0.1, 1) 0.24s forwards; opacity: 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-1, .reveal-2, .reveal-3, .reveal-4 {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-primary text-surface-bright antialiased min-h-screen flex justify-center selection:bg-secondary-fixed-dim/30 selection:text-surface-bright">
+<!-- Mobile 390px Gallery Canvas -->
+<div class="relative w-full max-w-[390px] min-h-screen bg-gradient-to-b from-primary via-primary-container to-primary overflow-x-hidden pb-32">
+<!-- Faint Warm Light Pool (≤ 10% opacity, natural gallery lighting) -->
+<div aria-hidden="true" class="pointer-events-none fixed top-[-80px] left-1/2 -translate-x-1/2 w-[360px] h-[360px] rounded-full bg-secondary-fixed-dim/10 blur-[90px] z-0"></div>
+<!-- 1. Compact Glass TopAppBar (Shared Component: TopAppBar) -->
+<header class="sticky top-0 docked full-width top-0 bg-primary-container/50 dark:bg-primary/60 backdrop-blur-xl shadow-lg shadow-primary/20 flex justify-between items-center w-full px-4 py-3 z-40">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-secondary-fixed-dim dark:text-secondary-fixed-dim text-[22px]" data-icon="account_balance" style="font-variation-settings: 'wght' 300;">account_balance</span>
+<span class="text-lg font-bold font-headline text-on-primary dark:text-surface-bright tracking-tight">المتحف الرقمي</span>
+</div>
+<button aria-label="Switch language to English" class="min-w-[44px] min-h-[36px] px-3 py-1 rounded-full border border-secondary-fixed-dim/25 text-xs font-medium font-body text-surface-container-highest hover:bg-primary-container/70 dark:hover:bg-primary/80 transition-colors duration-300 active:scale-95 transition-transform duration-150 latin-num" type="button">
+        EN
+      </button>
+</header>
+<!-- Main Gallery Content -->
+<main class="relative z-10 px-4 pt-6 space-y-10">
+<!-- 2. Editorial Hero with Architectural Arch Composition -->
+<section class="relative pt-6 pb-2 reveal-1">
+<!-- Architectural Arch Composition Behind Heading (low-contrast, palette-derived) -->
+<div aria-hidden="true" class="pointer-events-none absolute inset-x-4 top-0 h-[240px] flex justify-center">
+<div class="w-[260px] h-full rounded-t-full border border-secondary-fixed-dim/15 bg-gradient-to-b from-surface-container-highest/[0.04] to-transparent"></div>
+</div>
+<div aria-hidden="true" class="pointer-events-none absolute inset-x-10 top-5 h-[210px] flex justify-center">
+<div class="w-[210px] h-full rounded-t-full border border-secondary-fixed-dim/10"></div>
+</div>
+<div class="relative text-center px-3 pt-10">
+<!-- Restrained Gold Eyebrow -->
+<div class="flex items-center justify-center gap-2 mb-3">
+<span class="h-px w-6 bg-secondary-fixed-dim/40"></span>
+<span class="text-xs font-medium text-secondary-fixed-dim">المقتنيات الأثرية</span>
+<span class="h-px w-6 bg-secondary-fixed-dim/40"></span>
+</div>
+<h1 class="font-headline font-bold text-[32px] leading-[1.38] text-surface-bright mb-2">
+            متحف كلية الآداب الرقمي
+          </h1>
+<p class="font-body text-base text-surface-container-highest/80 leading-[1.7] mb-7">
+            جامعة كفر الشيخ
+          </p>
+<!-- Full-width Muted Antique Gold Primary Button -->
+<a class="w-full min-h-[48px] rounded-2xl bg-secondary-fixed-dim text-primary font-headline font-bold text-base flex items-center justify-center gap-2 shadow-xl shadow-primary/40 hover:bg-secondary-fixed transition-colors duration-300 active:scale-[0.98]" href="#featured-collection">
+<span>استكشف المجموعة</span>
+<span class="material-symbols-outlined text-[20px]" data-icon="arrow_back" style="font-variation-settings: 'wght' 400;">arrow_back</span>
+</a>
+</div>
+</section>
+<!-- 3. Statistics Row -->
+<section aria-label="إحصائيات المتحف" class="reveal-2">
+<div class="vitrine-glass-subtle rounded-2xl border border-secondary-fixed-dim/15 px-4 py-3.5 flex items-center justify-center text-center">
+<p class="font-body text-sm text-surface-container-highest/90 tracking-normal">
+<span class="latin-num font-semibold text-surface-bright">21</span> قطعة
+            <span class="mx-2 text-secondary-fixed-dim/60">·</span>
+<span class="latin-num font-semibold text-surface-bright">8</span> متاحف
+            <span class="mx-2 text-secondary-fixed-dim/60">·</span>
+<span class="latin-num font-semibold text-surface-bright">5</span> تصنيفات
+          </p>
+</div>
+</section>
+<!-- 4. "قطع مختارة" Horizontal Snap Carousel -->
+<section class="space-y-4 reveal-3" id="featured-collection">
+<!-- Section Header (Gold eyebrow + hairline + title) -->
+<div class="flex items-end justify-between">
+<div>
+<span class="block text-xs font-medium text-secondary-fixed-dim mb-1">العرض الدائم</span>
+<h2 class="font-headline font-bold text-[22px] leading-[1.4] text-surface-bright">قطع مختارة</h2>
+</div>
+<div class="h-px flex-1 mx-4 mb-2.5 bg-secondary-fixed-dim/20"></div>
+</div>
+<!-- Horizontal Snap Carousel -->
+<div class="flex gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-4 px-4 pb-2">
+<!-- Vitrine Card 1: كاعبر (شيخ البلد) -->
+<article class="snap-center shrink-0 w-[264px] vitrine-glass rounded-3xl border border-secondary-fixed-dim/20 p-3.5 flex flex-col">
+<!-- Empty Vitrine Placeholder: soft arched niche -->
+<div class="relative h-[260px] w-full rounded-t-full rounded-b-2xl border border-secondary-fixed-dim/15 bg-gradient-to-b from-surface-container-highest/[0.06] via-primary-container/30 to-primary/50 flex flex-col items-center justify-center px-4 text-center overflow-hidden">
+<span class="material-symbols-outlined text-secondary-fixed-dim/65 text-[40px] mb-3" data-icon="accessibility_new" style="font-variation-settings: 'wght' 200;">accessibility_new</span>
+<span class="font-body text-[11px] text-surface-container-highest/65 leading-relaxed">صورة القطعة قيد الإعداد</span>
+</div>
+<div class="pt-4 pb-1 px-1">
+<span class="block text-[11px] text-secondary-fixed-dim/90 mb-1">تماثيل وأفراد</span>
+<h3 class="font-headline font-bold text-lg text-surface-bright leading-[1.4]">كاعبر (شيخ البلد)</h3>
+</div>
+</article>
+<!-- Vitrine Card 2: لوحة حجر رشيد -->
+<article class="snap-center shrink-0 w-[264px] vitrine-glass rounded-3xl border border-secondary-fixed-dim/20 p-3.5 flex flex-col">
+<!-- Empty Vitrine Placeholder: soft arched niche -->
+<div class="relative h-[260px] w-full rounded-t-full rounded-b-2xl border border-secondary-fixed-dim/15 bg-gradient-to-b from-surface-container-highest/[0.06] via-primary-container/30 to-primary/50 flex flex-col items-center justify-center px-4 text-center overflow-hidden">
+<span class="material-symbols-outlined text-secondary-fixed-dim/65 text-[40px] mb-3" data-icon="tablet" style="font-variation-settings: 'wght' 200;">tablet</span>
+<span class="font-body text-[11px] text-surface-container-highest/65 leading-relaxed">صورة القطعة قيد الإعداد</span>
+</div>
+<div class="pt-4 pb-1 px-1">
+<span class="block text-[11px] text-secondary-fixed-dim/90 mb-1">لوحات ونقوش</span>
+<h3 class="font-headline font-bold text-lg text-surface-bright leading-[1.4]">لوحة حجر رشيد</h3>
+</div>
+</article>
+</div>
+</section>
+<!-- 5. Category Chips List -->
+<section aria-label="التصنيفات" class="space-y-3 reveal-4">
+<div class="flex items-center gap-2">
+<span class="text-xs font-medium text-secondary-fixed-dim">التصنيفات</span>
+<span class="h-px flex-1 bg-secondary-fixed-dim/15"></span>
+</div>
+<div class="flex flex-wrap gap-2.5">
+<button class="min-h-[40px] px-4 py-2 rounded-xl bg-secondary-fixed-dim/20 border border-secondary-fixed-dim/35 text-secondary-fixed-dim font-body text-sm font-medium transition-colors duration-300 active:scale-95" type="button">
+            الكل
+          </button>
+<button class="min-h-[40px] px-4 py-2 rounded-xl vitrine-glass-subtle border border-secondary-fixed-dim/15 text-surface-container-highest/85 font-body text-sm hover:text-surface-bright transition-colors duration-300 active:scale-95" type="button">
+            تماثيل وأفراد
+          </button>
+<button class="min-h-[40px] px-4 py-2 rounded-xl vitrine-glass-subtle border border-secondary-fixed-dim/15 text-surface-container-highest/85 font-body text-sm hover:text-surface-bright transition-colors duration-300 active:scale-95" type="button">
+            لوحات ونقوش
+          </button>
+<button class="min-h-[40px] px-4 py-2 rounded-xl vitrine-glass-subtle border border-secondary-fixed-dim/15 text-surface-container-highest/85 font-body text-sm hover:text-surface-bright transition-colors duration-300 active:scale-95" type="button">
+            المعبودات والآلهة
+          </button>
+</div>
+</section>
+</main>
+<!-- 6. Floating Glass BottomNavBar (Shared Component: BottomNavBar) -->
+<nav aria-label="التنقل الرئيسي" class="fixed bottom-0 left-0 right-0 z-50 flex justify-around items-center px-2 py-2 bg-primary-container/55 dark:bg-primary/65 backdrop-blur-xl rounded-full mx-4 mb-4 border border-secondary-fixed-dim/20 dark:border-secondary-fixed-dim/20 shadow-2xl shadow-primary/30 max-w-[358px] mx-auto">
+<!-- Active: الرئيسية -->
+<a aria-current="page" class="flex flex-col items-center justify-center bg-secondary-fixed-dim/20 text-secondary-fixed-dim rounded-full px-3 py-1.5 font-medium active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="home" data-weight="fill" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-body text-xs mt-0.5">الرئيسية</span>
+</a>
+<!-- Inactive: المجموعة -->
+<a class="flex flex-col items-center justify-center text-surface-container-highest/75 dark:text-surface-container-highest/75 px-3 py-1.5 hover:text-on-primary dark:hover:text-surface-bright transition-colors duration-300 active:scale-95 transition-transform duration-150" href="#featured-collection">
+<span class="material-symbols-outlined text-[20px]" data-icon="collections_bookmark">collections_bookmark</span>
+<span class="font-body text-xs mt-0.5">المجموعة</span>
+</a>
+<!-- Inactive: البحث -->
+<a class="flex flex-col items-center justify-center text-surface-container-highest/75 dark:text-surface-container-highest/75 px-3 py-1.5 hover:text-on-primary dark:hover:text-surface-bright transition-colors duration-300 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="search">search</span>
+<span class="font-body text-xs mt-0.5">البحث</span>
+</a>
+<!-- Inactive: المفضلة -->
+<a class="flex flex-col items-center justify-center text-surface-container-highest/75 dark:text-surface-container-highest/75 px-3 py-1.5 hover:text-on-primary dark:hover:text-surface-bright transition-colors duration-300 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="favorite">favorite</span>
+<span class="font-body text-xs mt-0.5">المفضلة</span>
+</a>
+<!-- Inactive: المزيد -->
+<a class="flex flex-col items-center justify-center text-surface-container-highest/75 dark:text-surface-container-highest/75 px-3 py-1.5 hover:text-on-primary dark:hover:text-surface-bright transition-colors duration-300 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="menu">menu</span>
+<span class="font-body text-xs mt-0.5">المزيد</span>
+</a>
+</nav>
+</div>
+</body></html>

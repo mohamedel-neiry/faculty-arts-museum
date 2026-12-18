@@ -1,0 +1,417 @@
+{
+  "adminCheckingAccess": {
+    "en": "Checking administrator access…",
+    "ar": "جارٍ التحقق من صلاحية الإدارة…",
+    "description": "Admin guard: shown while sign-in or the admins/{uid} check is in progress."
+  },
+  "adminAccessError": {
+    "en": "Could not verify administrator access. Check your connection and try again.",
+    "ar": "تعذّر التحقق من صلاحية الإدارة. تحقق من اتصالك وحاول مرة أخرى.",
+    "description": "Admin guard: shown when sign-in state or the admins/{uid} check fails."
+  },
+  "adminAccessUnauthenticated": {
+    "en": "Sign in with an administrator account to continue.",
+    "ar": "سجّل الدخول بحساب مدير للمتابعة.",
+    "description": "Admin guard: shown when no one is signed in."
+  },
+  "adminAccessDenied": {
+    "en": "This account does not have administrator access.",
+    "ar": "هذا الحساب لا يملك صلاحية الإدارة.",
+    "description": "Admin guard: shown when signed in but admins/{uid} does not exist."
+  },
+  "adminSignInAction": {
+    "en": "Sign in",
+    "ar": "تسجيل الدخول",
+    "description": "Admin guard: button shown alongside the unauthenticated message, opens the sign-in screen."
+  },
+  "adminSignInTitle": {
+    "en": "Administrator sign-in",
+    "ar": "تسجيل دخول المدير",
+    "description": "Sign-in screen title."
+  },
+  "adminSignInSubtitle": {
+    "en": "Sign in with the administrator account created in the Firebase console.",
+    "ar": "سجّل الدخول بحساب المدير الذي تم إنشاؤه في وحدة تحكم Firebase.",
+    "description": "Sign-in screen subtitle."
+  },
+  "adminSignInEmailLabel": {
+    "en": "Email",
+    "ar": "البريد الإلكتروني",
+    "description": "Sign-in form: email field label."
+  },
+  "adminSignInPasswordLabel": {
+    "en": "Password",
+    "ar": "كلمة المرور",
+    "description": "Sign-in form: password field label."
+  },
+  "adminSignInEmailRequired": {
+    "en": "Enter your email.",
+    "ar": "أدخل بريدك الإلكتروني.",
+    "description": "Sign-in form: email field validation message."
+  },
+  "adminSignInPasswordRequired": {
+    "en": "Enter your password.",
+    "ar": "أدخل كلمة المرور.",
+    "description": "Sign-in form: password field validation message."
+  },
+  "adminSignInSubmit": {
+    "en": "Sign in",
+    "ar": "تسجيل الدخول",
+    "description": "Sign-in form: submit button."
+  },
+  "adminSignInInvalidEmail": {
+    "en": "That email address is not valid.",
+    "ar": "عنوان البريد الإلكتروني غير صحيح.",
+    "description": "Sign-in error: Firebase invalid-email."
+  },
+  "adminSignInWrongCredentials": {
+    "en": "Incorrect email or password.",
+    "ar": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+    "description": "Sign-in error: Firebase user-not-found/wrong-password/invalid-credential."
+  },
+  "adminSignInTooManyRequests": {
+    "en": "Too many attempts. Wait a moment and try again.",
+    "ar": "عدد كبير من المحاولات. انتظر لحظة ثم حاول مرة أخرى.",
+    "description": "Sign-in error: Firebase too-many-requests."
+  },
+  "adminSignInUserDisabled": {
+    "en": "This account has been disabled.",
+    "ar": "تم تعطيل هذا الحساب.",
+    "description": "Sign-in error: Firebase user-disabled."
+  },
+  "adminSignInGenericError": {
+    "en": "Sign-in failed. Check your connection and try again.",
+    "ar": "تعذّر تسجيل الدخول. تحقق من اتصالك وحاول مرة أخرى.",
+    "description": "Sign-in error: any other failure, never shows the raw Firebase message."
+  },
+  "adminSignOut": {
+    "en": "Sign out",
+    "ar": "تسجيل الخروج",
+    "description": "Dashboard: sign-out button tooltip."
+  },
+  "adminDashboardTitle": {
+    "en": "Dashboard",
+    "ar": "لوحة التحكم",
+    "description": "Dashboard screen title."
+  },
+  "adminDashboardSubtitle": {
+    "en": "An overview of the catalog and quick shortcuts.",
+    "ar": "نظرة عامة على الكتالوج واختصارات سريعة.",
+    "description": "Dashboard screen subtitle."
+  },
+  "adminDashboardStatsError": {
+    "en": "Could not load the catalog. Check your connection and try again.",
+    "ar": "تعذّر تحميل الكتالوج. تحقق من اتصالك وحاول مرة أخرى.",
+    "description": "Dashboard/list: shown when the Firestore stream fails."
+  },
+  "adminStatsTotal": {
+    "en": "Total artifacts",
+    "ar": "إجمالي القطع",
+    "description": "Dashboard stat card label."
+  },
+  "adminStatsPublished": {
+    "en": "Published",
+    "ar": "المنشورة",
+    "description": "Dashboard stat card label."
+  },
+  "adminStatsDrafts": {
+    "en": "Drafts",
+    "ar": "المسودات",
+    "description": "Dashboard stat card label."
+  },
+  "adminStatsNeedsAttention": {
+    "en": "Missing content or audio",
+    "ar": "ينقصها محتوى أو صوت",
+    "description": "Dashboard stat card label: artifacts with no description or no audio in either language."
+  },
+  "adminAddArtifact": {
+    "en": "Add artifact",
+    "ar": "إضافة قطعة",
+    "description": "Shortcut/button: opens the new-artifact form."
+  },
+  "adminManageArtifacts": {
+    "en": "Manage artifacts",
+    "ar": "إدارة القطع",
+    "description": "Shortcut/button and list-screen title: opens the artifact list."
+  },
+  "adminRecentlyUpdated": {
+    "en": "Recently added or modified",
+    "ar": "آخر الإضافات أو التعديلات",
+    "description": "Dashboard section heading."
+  },
+  "adminNoArtifactsYet": {
+    "en": "No artifacts yet",
+    "ar": "لا توجد قطع بعد",
+    "description": "Dashboard/list empty state title."
+  },
+  "adminNoArtifactsYetMessage": {
+    "en": "Add the first artifact to the catalog to see it here.",
+    "ar": "أضف أول قطعة إلى الكتالوج لتظهر هنا.",
+    "description": "Dashboard/list empty state message."
+  },
+  "adminSearchArtifacts": {
+    "en": "Search by name, category or period",
+    "ar": "ابحث بالاسم أو التصنيف أو الفترة التاريخية",
+    "description": "Artifact list: search field hint."
+  },
+  "adminFilterAll": {
+    "en": "All",
+    "ar": "الكل",
+    "description": "Artifact list: publish-state filter chip."
+  },
+  "adminFilterPublished": {
+    "en": "Published",
+    "ar": "منشورة",
+    "description": "Artifact list: publish-state filter chip, and the publish-toggle chip's label when published."
+  },
+  "adminFilterDrafts": {
+    "en": "Draft",
+    "ar": "مسودة",
+    "description": "Artifact list: publish-state filter chip, and the publish-toggle chip's label when a draft."
+  },
+  "adminDeleteConfirmTitle": {
+    "en": "Delete this artifact?",
+    "ar": "حذف هذه القطعة؟",
+    "description": "Delete confirmation dialog title."
+  },
+  "adminDeleteConfirmMessage": {
+    "en": "\"{name}\" will be permanently deleted. This cannot be undone.",
+    "ar": "سيتم حذف \"{name}\" نهائيًا. لا يمكن التراجع عن هذا الإجراء.",
+    "description": "Delete confirmation dialog message.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminDeleteConfirmAction": {
+    "en": "Delete",
+    "ar": "حذف",
+    "description": "Delete confirmation dialog confirm button, and the row's delete-icon tooltip."
+  },
+  "adminEditArtifact": {
+    "en": "Edit artifact",
+    "ar": "تعديل القطعة",
+    "description": "Editor screen title when editing."
+  },
+  "adminArtifactNotFound": {
+    "en": "This artifact could not be found.",
+    "ar": "تعذّر العثور على هذه القطعة.",
+    "description": "Editor screen: shown when the artifact id does not exist."
+  },
+  "adminArtifactSaveError": {
+    "en": "Could not save. Check your connection and try again.",
+    "ar": "تعذّر الحفظ. تحقق من اتصالك وحاول مرة أخرى.",
+    "description": "Editor screen: shown when create/update fails."
+  },
+  "adminArtifactFormFields": {
+    "en": "Artifact details",
+    "ar": "بيانات القطعة",
+    "description": "Editor screen: form section heading."
+  },
+  "adminLanguageArabic": {
+    "en": "Arabic",
+    "ar": "العربية",
+    "description": "Editor screen: language segment."
+  },
+  "adminLanguageEnglish": {
+    "en": "English",
+    "ar": "الإنجليزية",
+    "description": "Editor screen: language segment."
+  },
+  "adminCategoryLabel": {
+    "en": "Category",
+    "ar": "التصنيف",
+    "description": "Editor screen: category field label."
+  },
+  "adminCategoryHint": {
+    "en": "e.g. deities, pharaohs, daily life",
+    "ar": "مثال: آلهة، ملوك، الحياة اليومية",
+    "description": "Editor screen: category field hint."
+  },
+  "adminArtifactPreview": {
+    "en": "Preview",
+    "ar": "معاينة",
+    "description": "Editor screen: preview section heading."
+  },
+  "adminArtifactPreviewEmptyName": {
+    "en": "Untitled artifact",
+    "ar": "قطعة بلا اسم",
+    "description": "Editor screen: preview placeholder when the Arabic name is still empty."
+  },
+  "adminArtifactNameRequired": {
+    "en": "Enter the Arabic name.",
+    "ar": "أدخل الاسم بالعربية.",
+    "description": "Editor screen: validation message, the one required field."
+  },
+  "adminSaveDraft": {
+    "en": "Save as draft",
+    "ar": "حفظ كمسودة",
+    "description": "Editor screen: save-as-draft button."
+  },
+  "adminPublish": {
+    "en": "Publish",
+    "ar": "نشر",
+    "description": "Editor screen: publish button."
+  },
+  "adminFieldName": {
+    "en": "Name",
+    "ar": "الاسم",
+    "description": "Artifact field label (editor form)."
+  },
+  "adminFieldCurrentCity": {
+    "en": "Current city",
+    "ar": "المدينة الحالية",
+    "description": "Artifact field label (editor form)."
+  },
+  "adminFieldMuseum": {
+    "en": "Museum",
+    "ar": "المتحف",
+    "description": "Artifact field label (editor form)."
+  },
+  "adminFieldDate": {
+    "en": "Date",
+    "ar": "التاريخ",
+    "description": "Artifact field label (editor form)."
+  },
+  "adminFieldMuseumNumber": {
+    "en": "Museum number",
+    "ar": "رقم المتحف",
+    "description": "Artifact field label (editor form)."
+  },
+  "adminFieldMaterialsTechniques": {
+    "en": "Materials and techniques",
+    "ar": "الخامات والتقنيات",
+    "description": "Artifact field label (editor form)."
+  },
+  "adminFieldDimensions": {
+    "en": "Dimensions",
+    "ar": "الأبعاد",
+    "description": "Artifact field label (editor form)."
+  },
+  "adminFieldPeriodDynasty": {
+    "en": "Period / dynasty",
+    "ar": "الفترة / الأسرة",
+    "description": "Artifact field label (editor form)."
+  },
+  "adminFieldProvenance": {
+    "en": "Provenance",
+    "ar": "مصدر القطعة",
+    "description": "Artifact field label (editor form)."
+  },
+  "adminFieldDescription": {
+    "en": "Description",
+    "ar": "الوصف",
+    "description": "Artifact field label (editor form)."
+  },
+  "adminAudioSectionTitle": {
+    "en": "Audio guide",
+    "ar": "الدليل الصوتي",
+    "description": "Editor form: heading of the audio-attachment section."
+  },
+  "adminAudioUnavailableBeforeSave": {
+    "en": "Save this artifact first to attach audio recordings.",
+    "ar": "احفظ هذه القطعة أولاً لإضافة التسجيلات الصوتية.",
+    "description": "Editor form: shown instead of the audio controls while adding a brand-new artifact that has not been saved yet."
+  },
+  "adminAudioAttached": {
+    "en": "A recording is attached.",
+    "ar": "يوجد تسجيل مرفق.",
+    "description": "Audio editor: shown when this language already has an attached recording."
+  },
+  "adminAudioDelete": {
+    "en": "Delete",
+    "ar": "حذف",
+    "description": "Audio editor: delete the attached recording (after confirmation)."
+  },
+  "adminAudioDeleteConfirmTitle": {
+    "en": "Delete this recording?",
+    "ar": "هل تريد حذف هذا التسجيل؟",
+    "description": "Audio editor: confirmation dialog title before deleting an attached recording."
+  },
+  "adminAudioDeleteConfirmMessage": {
+    "en": "This cannot be undone. The audio guide for this language will be removed from the artifact.",
+    "ar": "لا يمكن التراجع عن هذا الإجراء. سيُحذف الدليل الصوتي لهذه اللغة من القطعة.",
+    "description": "Audio editor: confirmation dialog body before deleting an attached recording."
+  },
+  "adminAudioRecordStart": {
+    "en": "Record",
+    "ar": "تسجيل",
+    "description": "Audio editor: start recording from the microphone."
+  },
+  "adminAudioRecordPause": {
+    "en": "Pause recording",
+    "ar": "إيقاف التسجيل مؤقتًا",
+    "description": "Audio editor: pause an in-progress recording."
+  },
+  "adminAudioRecordResume": {
+    "en": "Resume recording",
+    "ar": "استكمال التسجيل",
+    "description": "Audio editor: resume a paused recording."
+  },
+  "adminAudioRecordStop": {
+    "en": "Stop recording",
+    "ar": "إنهاء التسجيل",
+    "description": "Audio editor: stop and finalize the recording."
+  },
+  "adminAudioRecording": {
+    "en": "Recording…",
+    "ar": "جارٍ التسجيل…",
+    "description": "Audio editor: status label shown while recording is in progress."
+  },
+  "adminAudioRecordedClip": {
+    "en": "New recording",
+    "ar": "تسجيل جديد",
+    "description": "Audio editor: label of a just-recorded, not-yet-saved clip."
+  },
+  "adminAudioRetake": {
+    "en": "Retake",
+    "ar": "إعادة التسجيل",
+    "description": "Audio editor: discard the staged clip and record again."
+  },
+  "adminAudioPreview": {
+    "en": "Preview",
+    "ar": "معاينة",
+    "description": "Audio editor: play/pause the staged (not-yet-saved) clip."
+  },
+  "adminAudioSave": {
+    "en": "Save audio",
+    "ar": "حفظ الصوت",
+    "description": "Audio editor: attach the staged clip to the artifact."
+  },
+  "adminAudioUploadFile": {
+    "en": "Upload file",
+    "ar": "رفع ملف",
+    "description": "Audio editor: pick an existing MP3/M4A/WAV file instead of recording."
+  },
+  "adminAudioMicPermissionDenied": {
+    "en": "Microphone access was denied. Allow microphone access to record.",
+    "ar": "تم رفض الوصول إلى الميكروفون. اسمح بالوصول إلى الميكروفون للتسجيل.",
+    "description": "Audio editor: microphone permission error."
+  },
+  "adminAudioRecordingFailed": {
+    "en": "Something went wrong with the recording. Please try again.",
+    "ar": "حدث خطأ أثناء التسجيل. حاول مرة أخرى.",
+    "description": "Audio editor: generic recording/save failure."
+  },
+  "adminAudioPreviewFailed": {
+    "en": "Could not play this clip.",
+    "ar": "تعذّر تشغيل هذا المقطع.",
+    "description": "Audio editor: preview playback failure."
+  },
+  "adminAudioFileTooLarge": {
+    "en": "This file is too large (max 20 MB).",
+    "ar": "حجم الملف كبير جدًا (الحد الأقصى 20 ميغابايت).",
+    "description": "Audio editor: file-picker size validation error."
+  },
+  "adminAudioUnsupportedFormat": {
+    "en": "Unsupported file format. Use MP3, M4A or WAV.",
+    "ar": "صيغة الملف غير مدعومة. استخدم MP3 أو M4A أو WAV.",
+    "description": "Audio editor: file-picker format validation error."
+  },
+  "adminAudioStorageNotConfigured": {
+    "en": "Audio storage is not set up yet. This will work once a storage provider is approved.",
+    "ar": "تخزين الصوتيات غير مُفعّل بعد. سيعمل هذا بمجرد اعتماد مزوّد تخزين.",
+    "description": "Audio editor: shown when AudioStorageService has no real provider configured yet."
+  }
+}

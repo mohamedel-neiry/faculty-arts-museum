@@ -1,0 +1,36 @@
+PASS  first visit opens the splash  — /splash
+PASS  first visit continues to onboarding
+PASS  onboarding step 3 shows the preview-model label
+PASS  finishing onboarding opens the start page  — /
+PASS  onboarding completion is saved
+PASS  browser Back after onboarding does not return to /welcome or /splash  — /qa-blank
+PASS  returning visitor skips onboarding
+PASS  a finished visitor loading /welcome directly is taken home  — /
+PASS  touch: viewer stage found (tablet)
+PASS  touch: one-finger drag rotates the model (tablet)
+PASS  touch: pinch zooms the model (tablet)
+PASS  touch: vertical drag on the stage tilts the model and does not scroll the page (tablet)  — stage moved 0 px
+PASS  touch: a swipe below the stage still scrolls the page (tablet)  — stage moved -200 px
+PASS  touch: viewer stage found (mobile)
+PASS  touch: one-finger drag rotates the model (mobile)
+PASS  touch: pinch zooms the model (mobile)
+PASS  touch: vertical drag on the stage tilts the model and does not scroll the page (mobile)  — stage moved 0 px
+PASS  touch: a swipe below the stage still scrolls the page (mobile)  — stage moved -200 px
+PASS  controls: start page opens the design system  — /design-system/foundations
+PASS  controls: navigation rail opens Components  — /design-system/components
+PASS  controls: navigation rail opens Motion  — /design-system/motion
+PASS  controls: navigation rail opens 3D viewer  — /design-system/viewer
+PASS  controls: navigation rail opens Foundations  — /design-system/foundations
+PASS  controls: theme control switches to Dark and saves it  — #ECE0CC -> #0C2A26
+PASS  controls: theme control switches to Midnight and saves it  — #051713
+PASS  controls: theme control returns to Light
+PASS  controls: <html lang/dir> follow the language (ar/rtl)  — ar/rtl
+PASS  controls: language button switches to Arabic and saves it
+PASS  controls: <html lang/dir> return to en/ltr  — en/ltr
+PASS  controls: display options sheet opens
+PASS  controls: reduce-motion toggle saves the setting  — true
+PASS  controls: back to start returns home  — /
+PASS  controls: replay the introduction opens onboarding  — /welcome
+PASS  controls: onboarding Continue advances to step 2
+PASS  controls: onboarding Skip returns home  — /
+35/35 checks passed; 16 screenshots; 0 console errors

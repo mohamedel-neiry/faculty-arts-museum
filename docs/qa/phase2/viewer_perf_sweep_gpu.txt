@@ -1,0 +1,48 @@
+# Auto-rotation frame rate, 390x844 phone viewport, EN, Midnight, real GPU
+# 'after' = release build as shipped (stage without backdrop blur)
+# 'before' = same source with the stage blur switched back on, built to a temporary folder
+
+== run 1 after
+auto node {"x":220,"y":579,"w":48,"h":48}
+webgl ANGLE (Intel, Intel(R) UHD Graphics (0x00009BC4) Direct3D11 vs_5_0 ps_5_0, D3D11)
+rate 1 idle {"fps":60,"p50":16.7,"p95":16.8}
+rate 4 idle {"fps":60,"p50":16.7,"p95":16.8}
+auto-rotate visibly running true
+rate 1 auto-rotate {"fps":60,"p50":16.7,"p95":16.8}
+rate 2 auto-rotate {"fps":60,"p50":16.7,"p95":16.8}
+rate 4 auto-rotate {"fps":33,"p50":33.3,"p95":49.9}
+rate 6 auto-rotate {"fps":21,"p50":50,"p95":66.7}
+stat null
+
+== run 1 before
+auto node {"x":220,"y":579,"w":48,"h":48}
+webgl ANGLE (Intel, Intel(R) UHD Graphics (0x00009BC4) Direct3D11 vs_5_0 ps_5_0, D3D11)
+rate 1 idle {"fps":60,"p50":16.7,"p95":16.8}
+rate 4 idle {"fps":60,"p50":16.7,"p95":16.8}
+auto-rotate visibly running true
+rate 1 auto-rotate {"fps":60,"p50":16.7,"p95":16.8}
+rate 2 auto-rotate {"fps":58,"p50":16.7,"p95":16.8}
+rate 4 auto-rotate {"fps":26,"p50":33.4,"p95":83.3}
+rate 6 auto-rotate {"fps":12,"p50":83.2,"p95":166.7}
+stat null
+
+== run 2 before (blur on)
+rate 1 auto-rotate {"fps":60,"p50":16.7,"p95":16.8}
+rate 2 auto-rotate {"fps":60,"p50":16.7,"p95":16.8}
+rate 4 auto-rotate {"fps":29,"p50":33.4,"p95":50.1}
+rate 6 auto-rotate {"fps":17,"p50":50.1,"p95":83.4}
+== run 2 after (no stage blur)
+rate 1 auto-rotate {"fps":60,"p50":16.7,"p95":16.8}
+rate 2 auto-rotate {"fps":60,"p50":16.7,"p95":16.8}
+rate 4 auto-rotate {"fps":31,"p50":33.3,"p95":50}
+rate 6 auto-rotate {"fps":20,"p50":50,"p95":66.8}
+== run 3 before (blur on)
+rate 1 auto-rotate {"fps":60,"p50":16.7,"p95":16.8}
+rate 2 auto-rotate {"fps":60,"p50":16.7,"p95":16.8}
+rate 4 auto-rotate {"fps":32,"p50":33.3,"p95":50}
+rate 6 auto-rotate {"fps":20,"p50":50,"p95":66.7}
+== run 3 after (no stage blur)
+rate 1 auto-rotate {"fps":60,"p50":16.7,"p95":16.8}
+rate 2 auto-rotate {"fps":60,"p50":16.7,"p95":16.8}
+rate 4 auto-rotate {"fps":30,"p50":33.3,"p95":50}
+rate 6 auto-rotate {"fps":19,"p50":50,"p95":83.3}

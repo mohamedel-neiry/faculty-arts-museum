@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>المتحف الرقمي — خيارات العرض</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500&amp;family=Inter:wght@400;500&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed": "#271900",
+            "on-primary-fixed": "#00201c",
+            "error": "#ba1a1a",
+            "on-primary-container": "#759992",
+            "on-background": "#241a07",
+            "on-tertiary-container": "#a78c7e",
+            "secondary": "#78591e",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-high": "#f9e6c7",
+            "primary-fixed": "#c5eae2",
+            "on-error": "#ffffff",
+            "surface-variant": "#f3e0c2",
+            "secondary-fixed-dim": "#e9c07b",
+            "background": "#fff8f2",
+            "outline-variant": "#c1c8c5",
+            "surface-container-low": "#fff2e0",
+            "primary-fixed-dim": "#a9cec6",
+            "on-primary-fixed-variant": "#2a4d47",
+            "surface-bright": "#fff8f2",
+            "on-surface": "#241a07",
+            "on-tertiary-fixed": "#28180e",
+            "surface-container": "#ffebcd",
+            "secondary-fixed": "#ffdea9",
+            "outline": "#717976",
+            "on-error-container": "#93000a",
+            "surface-container-highest": "#f3e0c2",
+            "on-primary": "#ffffff",
+            "on-secondary-container": "#795a1f",
+            "on-secondary": "#ffffff",
+            "inverse-primary": "#a9cec6",
+            "surface-dim": "#ebd8ba",
+            "tertiary-fixed": "#fcdccc",
+            "inverse-surface": "#3a2f1a",
+            "on-tertiary": "#ffffff",
+            "error-container": "#ffdad6",
+            "surface-tint": "#42655f",
+            "on-tertiary-fixed-variant": "#574237",
+            "primary": "#001a16",
+            "secondary-container": "#fed48d",
+            "tertiary-fixed-dim": "#dfc0b1",
+            "on-surface-variant": "#414846",
+            "on-secondary-fixed-variant": "#5d4206",
+            "inverse-on-surface": "#ffefd6",
+            "surface": "#fff8f2",
+            "primary-container": "#0b302b",
+            "tertiary-container": "#39261c",
+            "tertiary": "#221209"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": ["Cairo", "Manrope", "sans-serif"],
+            "display": ["Cairo", "Manrope", "sans-serif"],
+            "body": ["IBM Plex Sans Arabic", "Inter", "sans-serif"],
+            "label": ["IBM Plex Sans Arabic", "Inter", "sans-serif"]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    :root {
+      --museum-dark-green: #09231F;
+      --museum-deep-green: #0B302B;
+      --museum-gold: #C6A05E;
+      --museum-sand: #EAD7B9;
+      --museum-ivory: #FAF3E8;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+      background-color: #051412;
+      color: var(--museum-ivory);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-heading {
+      font-family: 'Cairo', 'Manrope', sans-serif;
+      line-height: 1.45;
+    }
+
+    .latin-num {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* Dark Museum Glass Surface */
+    .museum-glass {
+      background: rgba(11, 48, 43, 0.50);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid rgba(198, 160, 94, 0.18);
+      box-shadow: 0 24px 48px -12px rgba(4, 15, 13, 0.65);
+    }
+
+    .museum-glass-subtle {
+      background: rgba(11, 48, 43, 0.42);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(198, 160, 94, 0.14);
+    }
+
+    .museum-bg {
+      background: linear-gradient(165deg, #09231F 0%, #0B302B 100%);
+    }
+
+    .gold-light-pool {
+      background: radial-gradient(circle at 50% 18%, rgba(198, 160, 94, 0.09) 0%, rgba(198, 160, 94, 0.02) 45%, transparent 72%);
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen flex items-center justify-center p-0 sm:p-6">
+<!-- Mobile 390px Frame -->
+<main class="relative w-full max-w-[390px] h-[844px] museum-bg overflow-hidden sm:rounded-[40px] shadow-2xl border border-secondary-fixed-dim/10 flex flex-col justify-between">
+<!-- Faint Warm Gold Light Pool (<= 10% opacity) -->
+<div class="pointer-events-none absolute inset-0 gold-light-pool"></div>
+<!-- 1. BACKGROUND LAYER: Dimmed, blurred design-system reference page -->
+<div aria-hidden="true" class="absolute inset-0 p-6 pt-12 flex flex-col gap-6 opacity-40 blur-[4px] scale-[0.98] pointer-events-none select-none">
+<!-- Eyebrow + Title Specimen -->
+<div class="space-y-2">
+<div class="flex items-center gap-2">
+<span class="text-xs font-medium" style="color: #C6A05E;">نظام التصميم</span>
+<span class="h-px flex-1" style="background: rgba(198, 160, 94, 0.25);"></span>
+</div>
+<h1 class="font-heading text-2xl font-bold" style="color: #FAF3E8;">المتحف الرقمي — كلية الآداب</h1>
+<p class="text-sm" style="color: rgba(234, 215, 185, 0.75);">
+          مرجع الهوية البصرية والزجاج المعماري لقاعات العرض الرقمية.
+        </p>
+</div>
+<!-- Color Swatches Specimen -->
+<div class="grid grid-cols-3 gap-3">
+<div class="museum-glass-subtle rounded-2xl p-3 space-y-2">
+<div class="h-10 rounded-xl" style="background-color: #0B302B; border: 1px solid rgba(198,160,94,0.2);"></div>
+<span class="block text-[11px] latin-num" style="color: #EAD7B9;">#0B302B</span>
+</div>
+<div class="museum-glass-subtle rounded-2xl p-3 space-y-2">
+<div class="h-10 rounded-xl" style="background-color: #C6A05E;"></div>
+<span class="block text-[11px] latin-num" style="color: #EAD7B9;">#C6A05E</span>
+</div>
+<div class="museum-glass-subtle rounded-2xl p-3 space-y-2">
+<div class="h-10 rounded-xl" style="background-color: #FAF3E8;"></div>
+<span class="block text-[11px] latin-num" style="color: #EAD7B9;">#FAF3E8</span>
+</div>
+</div>
+<!-- Typography & Card Specimen -->
+<div class="museum-glass-subtle rounded-3xl p-5 space-y-3">
+<span class="text-xs" style="color: #C6A05E;">نموذج البطاقة الزجاجية</span>
+<div class="h-24 rounded-2xl flex items-center justify-center" style="background: rgba(250, 243, 232, 0.04); border: 1px solid rgba(234, 215, 185, 0.12);">
+<span class="material-symbols-outlined text-3xl" style="color: rgba(198, 160, 94, 0.5);">museum</span>
+</div>
+<div class="h-3 w-3/4 rounded-full" style="background: rgba(250, 243, 232, 0.15);"></div>
+<div class="h-3 w-1/2 rounded-full" style="background: rgba(234, 215, 185, 0.12);"></div>
+</div>
+</div>
+<!-- Dimmed Barrier (not pure black) -->
+<div class="absolute inset-0" style="background: rgba(9, 35, 31, 0.52); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);"></div>
+<!-- 2. FOREGROUND LAYER 1: Centered Glass Confirm Dialog (above bottom sheet, partially visible) -->
+<section aria-labelledby="confirm-title" class="relative z-20 px-6 pt-16 flex-1 flex flex-col justify-start">
+<div class="museum-glass rounded-3xl p-6 space-y-4 transition-all duration-300" id="confirm-dialog">
+<div class="space-y-2">
+<h2 class="font-heading text-lg font-bold" id="confirm-title" style="color: #FAF3E8;">
+            إعادة ضبط الإعدادات؟
+          </h2>
+<p class="text-sm leading-relaxed" style="color: rgba(234, 215, 185, 0.75);">
+            ستعود تفضيلات العرض والمظهر والحركة إلى القيم الافتراضية للمتحف.
+          </p>
+</div>
+<div class="flex items-center justify-end gap-3 pt-2">
+<button class="min-h-[48px] px-5 rounded-2xl text-sm font-medium transition-colors duration-200 hover:bg-white/5 focus:outline-none focus:ring-2 focus:ring-[#C6A05E] focus:ring-offset-2 focus:ring-offset-[#09231F]" onclick="dismissDialog()" style="color: #EAD7B9;" type="button">
+            إلغاء
+          </button>
+<button class="min-h-[48px] px-5 rounded-2xl text-sm font-semibold transition-transform duration-150 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#C6A05E] focus:ring-offset-2 focus:ring-offset-[#09231F]" onclick="resetSettings()" style="background-color: #C6A05E; color: #09231F;" type="button">
+            إعادة الضبط
+          </button>
+</div>
+</div>
+</section>
+<!-- 3. FOREGROUND LAYER 2: Modal Glass Bottom Sheet -->
+<section aria-labelledby="sheet-title" class="relative z-30 mt-auto">
+<div class="museum-glass rounded-t-[32px] border-b-0 px-6 pt-3 pb-8 space-y-5">
+<!-- Subtle Grabber Handle -->
+<div class="flex justify-center pt-1 pb-1">
+<div class="w-10 h-1 rounded-full" style="background-color: rgba(234, 215, 185, 0.28);"></div>
+</div>
+<!-- Sheet Header -->
+<div class="flex items-center justify-between">
+<h2 class="font-heading text-xl font-bold" id="sheet-title" style="color: #FAF3E8;">
+            خيارات العرض
+          </h2>
+<span class="text-xs font-medium" style="color: #C6A05E;">المتحف الرقمي</span>
+</div>
+<!-- Three Glass Settings Rows -->
+<div class="space-y-3">
+<!-- Row 1: Theme (المظهر) -->
+<button class="w-full museum-glass-subtle rounded-2xl px-4 py-3.5 min-h-[56px] flex items-center justify-between transition-colors duration-200 hover:bg-[#0B302B]/70 focus:outline-none focus:ring-2 focus:ring-[#C6A05E]" type="button">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[22px]" style="color: #C6A05E;">dark_mode</span>
+<span class="text-sm font-medium" style="color: #FAF3E8;">المظهر</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs" style="color: rgba(234, 215, 185, 0.75);">زجاج المتحف الداكن</span>
+<span class="material-symbols-outlined text-[18px]" style="color: rgba(234, 215, 185, 0.6);">chevron_left</span>
+</div>
+</button>
+<!-- Row 2: Language (اللغة) -->
+<button class="w-full museum-glass-subtle rounded-2xl px-4 py-3.5 min-h-[56px] flex items-center justify-between transition-colors duration-200 hover:bg-[#0B302B]/70 focus:outline-none focus:ring-2 focus:ring-[#C6A05E]" type="button">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[22px]" style="color: #C6A05E;">language</span>
+<span class="text-sm font-medium" style="color: #FAF3E8;">اللغة</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs" style="color: rgba(234, 215, 185, 0.75);">العربية</span>
+<span class="material-symbols-outlined text-[18px]" style="color: rgba(234, 215, 185, 0.6);">chevron_left</span>
+</div>
+</button>
+<!-- Row 3: Reduce motion switch (تقليل الحركة) -->
+<div class="w-full museum-glass-subtle rounded-2xl px-4 py-3.5 min-h-[56px] flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[22px]" style="color: #C6A05E;">motion_photos_paused</span>
+<span class="text-sm font-medium" id="reduce-motion-label" style="color: #FAF3E8;">تقليل الحركة</span>
+</div>
+<button aria-checked="false" aria-labelledby="reduce-motion-label" class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-[#C6A05E] focus:ring-offset-2 focus:ring-offset-[#09231F]" id="reduce-motion-toggle" onclick="toggleMotion(this)" role="switch" style="background-color: rgba(234, 215, 185, 0.16); border-color: rgba(198, 160, 94, 0.25);" type="button">
+<span class="pointer-events-none inline-block h-5 w-5 transform rounded-full shadow transition duration-300 ease-in-out translate-y-0.5 -translate-x-1" id="reduce-motion-knob" style="background-color: #EAD7B9;"></span>
+</button>
+</div>
+</div>
+<!-- Full-Width Primary Button -->
+<div class="pt-2">
+<button class="w-full min-h-[48px] rounded-2xl text-sm font-semibold transition-transform duration-150 active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-[#C6A05E] focus:ring-offset-2 focus:ring-offset-[#09231F]" style="background-color: #C6A05E; color: #09231F;" type="button">
+            تم
+          </button>
+</div>
+</div>
+</section>
+</main>
+<script>
+    function toggleMotion(btn) {
+      const isChecked = btn.getAttribute('aria-checked') === 'true';
+      const nextState = !isChecked;
+      btn.setAttribute('aria-checked', String(nextState));
+      const knob = document.getElementById('reduce-motion-knob');
+
+      if (nextState) {
+        btn.style.backgroundColor = '#C6A05E';
+        btn.style.borderColor = '#C6A05E';
+        knob.style.backgroundColor = '#09231F';
+        knob.classList.remove('-translate-x-1');
+        knob.classList.add('-translate-x-6');
+      } else {
+        btn.style.backgroundColor = 'rgba(234, 215, 185, 0.16)';
+        btn.style.borderColor = 'rgba(198, 160, 94, 0.25)';
+        knob.style.backgroundColor = '#EAD7B9';
+        knob.classList.remove('-translate-x-6');
+        knob.classList.add('-translate-x-1');
+      }
+    }
+
+    function dismissDialog() {
+      const dialog = document.getElementById('confirm-dialog');
+      dialog.style.opacity = '0.35';
+      setTimeout(() => {
+        dialog.style.opacity = '1';
+      }, 300);
+    }
+
+    function resetSettings() {
+      const btn = document.getElementById('reduce-motion-toggle');
+      if (btn.getAttribute('aria-checked') === 'true') {
+        toggleMotion(btn);
+      }
+      dismissDialog();
+    }
+  </script>
+</body></html>

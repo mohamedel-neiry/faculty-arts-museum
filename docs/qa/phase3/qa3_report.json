@@ -1,0 +1,708 @@
+{
+  "started": "2026-12-14T15:27:21.129Z",
+  "checks": [
+    {
+      "name": "/ renders (desktop, ar, light)",
+      "ok": true,
+      "detail": "path /; marker shown"
+    },
+    {
+      "name": "/collection renders (desktop, ar, light)",
+      "ok": true,
+      "detail": "path /collection; marker shown"
+    },
+    {
+      "name": "/categories renders (desktop, ar, light)",
+      "ok": true,
+      "detail": "path /categories; marker shown"
+    },
+    {
+      "name": "/search renders (desktop, ar, light)",
+      "ok": true,
+      "detail": "path /search; marker shown"
+    },
+    {
+      "name": "/artifacts/ART-0001 renders (desktop, ar, light)",
+      "ok": true,
+      "detail": "path /artifacts/ART-0001; marker shown"
+    },
+    {
+      "name": "/favorites renders (desktop, ar, light)",
+      "ok": true,
+      "detail": "path /favorites; marker shown"
+    },
+    {
+      "name": "/about renders (desktop, ar, light)",
+      "ok": true,
+      "detail": "path /about; marker shown"
+    },
+    {
+      "name": "/settings renders (desktop, ar, light)",
+      "ok": true,
+      "detail": "path /settings; marker shown"
+    },
+    {
+      "name": "/ renders (desktop, en, dark)",
+      "ok": true,
+      "detail": "path /; marker shown"
+    },
+    {
+      "name": "/collection renders (desktop, en, dark)",
+      "ok": true,
+      "detail": "path /collection; marker shown"
+    },
+    {
+      "name": "/categories renders (desktop, en, dark)",
+      "ok": true,
+      "detail": "path /categories; marker shown"
+    },
+    {
+      "name": "/search renders (desktop, en, dark)",
+      "ok": true,
+      "detail": "path /search; marker shown"
+    },
+    {
+      "name": "/artifacts/ART-0001 renders (desktop, en, dark)",
+      "ok": true,
+      "detail": "path /artifacts/ART-0001; marker shown"
+    },
+    {
+      "name": "/favorites renders (desktop, en, dark)",
+      "ok": true,
+      "detail": "path /favorites; marker shown"
+    },
+    {
+      "name": "/about renders (desktop, en, dark)",
+      "ok": true,
+      "detail": "path /about; marker shown"
+    },
+    {
+      "name": "/settings renders (desktop, en, dark)",
+      "ok": true,
+      "detail": "path /settings; marker shown"
+    },
+    {
+      "name": "/ renders (laptop, ar, midnight)",
+      "ok": true,
+      "detail": "path /; marker shown"
+    },
+    {
+      "name": "/collection renders (laptop, ar, midnight)",
+      "ok": true,
+      "detail": "path /collection; marker shown"
+    },
+    {
+      "name": "/categories renders (laptop, ar, midnight)",
+      "ok": true,
+      "detail": "path /categories; marker shown"
+    },
+    {
+      "name": "/search renders (laptop, ar, midnight)",
+      "ok": true,
+      "detail": "path /search; marker shown"
+    },
+    {
+      "name": "/artifacts/ART-0001 renders (laptop, ar, midnight)",
+      "ok": true,
+      "detail": "path /artifacts/ART-0001; marker shown"
+    },
+    {
+      "name": "/favorites renders (laptop, ar, midnight)",
+      "ok": true,
+      "detail": "path /favorites; marker shown"
+    },
+    {
+      "name": "/about renders (laptop, ar, midnight)",
+      "ok": true,
+      "detail": "path /about; marker shown"
+    },
+    {
+      "name": "/settings renders (laptop, ar, midnight)",
+      "ok": true,
+      "detail": "path /settings; marker shown"
+    },
+    {
+      "name": "/ renders (tablet, ar, light)",
+      "ok": true,
+      "detail": "path /; marker shown"
+    },
+    {
+      "name": "/collection renders (tablet, ar, light)",
+      "ok": true,
+      "detail": "path /collection; marker shown"
+    },
+    {
+      "name": "/categories renders (tablet, ar, light)",
+      "ok": true,
+      "detail": "path /categories; marker shown"
+    },
+    {
+      "name": "/search renders (tablet, ar, light)",
+      "ok": true,
+      "detail": "path /search; marker shown"
+    },
+    {
+      "name": "/artifacts/ART-0001 renders (tablet, ar, light)",
+      "ok": true,
+      "detail": "path /artifacts/ART-0001; marker shown"
+    },
+    {
+      "name": "/favorites renders (tablet, ar, light)",
+      "ok": true,
+      "detail": "path /favorites; marker shown"
+    },
+    {
+      "name": "/about renders (tablet, ar, light)",
+      "ok": true,
+      "detail": "path /about; marker shown"
+    },
+    {
+      "name": "/settings renders (tablet, ar, light)",
+      "ok": true,
+      "detail": "path /settings; marker shown"
+    },
+    {
+      "name": "/ renders (tablet, en, midnight)",
+      "ok": true,
+      "detail": "path /; marker shown"
+    },
+    {
+      "name": "/collection renders (tablet, en, midnight)",
+      "ok": true,
+      "detail": "path /collection; marker shown"
+    },
+    {
+      "name": "/categories renders (tablet, en, midnight)",
+      "ok": true,
+      "detail": "path /categories; marker shown"
+    },
+    {
+      "name": "/search renders (tablet, en, midnight)",
+      "ok": true,
+      "detail": "path /search; marker shown"
+    },
+    {
+      "name": "/artifacts/ART-0001 renders (tablet, en, midnight)",
+      "ok": true,
+      "detail": "path /artifacts/ART-0001; marker shown"
+    },
+    {
+      "name": "/favorites renders (tablet, en, midnight)",
+      "ok": true,
+      "detail": "path /favorites; marker shown"
+    },
+    {
+      "name": "/about renders (tablet, en, midnight)",
+      "ok": true,
+      "detail": "path /about; marker shown"
+    },
+    {
+      "name": "/settings renders (tablet, en, midnight)",
+      "ok": true,
+      "detail": "path /settings; marker shown"
+    },
+    {
+      "name": "/ renders (mobile, ar, light)",
+      "ok": true,
+      "detail": "path /; marker shown"
+    },
+    {
+      "name": "/collection renders (mobile, ar, light)",
+      "ok": true,
+      "detail": "path /collection; marker shown"
+    },
+    {
+      "name": "/categories renders (mobile, ar, light)",
+      "ok": true,
+      "detail": "path /categories; marker shown"
+    },
+    {
+      "name": "/search renders (mobile, ar, light)",
+      "ok": true,
+      "detail": "path /search; marker shown"
+    },
+    {
+      "name": "/artifacts/ART-0001 renders (mobile, ar, light)",
+      "ok": true,
+      "detail": "path /artifacts/ART-0001; marker shown"
+    },
+    {
+      "name": "/favorites renders (mobile, ar, light)",
+      "ok": true,
+      "detail": "path /favorites; marker shown"
+    },
+    {
+      "name": "/about renders (mobile, ar, light)",
+      "ok": true,
+      "detail": "path /about; marker shown"
+    },
+    {
+      "name": "/settings renders (mobile, ar, light)",
+      "ok": true,
+      "detail": "path /settings; marker shown"
+    },
+    {
+      "name": "/ renders (mobile, en, dark)",
+      "ok": true,
+      "detail": "path /; marker shown"
+    },
+    {
+      "name": "/collection renders (mobile, en, dark)",
+      "ok": true,
+      "detail": "path /collection; marker shown"
+    },
+    {
+      "name": "/categories renders (mobile, en, dark)",
+      "ok": true,
+      "detail": "path /categories; marker shown"
+    },
+    {
+      "name": "/search renders (mobile, en, dark)",
+      "ok": true,
+      "detail": "path /search; marker shown"
+    },
+    {
+      "name": "/artifacts/ART-0001 renders (mobile, en, dark)",
+      "ok": true,
+      "detail": "path /artifacts/ART-0001; marker shown"
+    },
+    {
+      "name": "/favorites renders (mobile, en, dark)",
+      "ok": true,
+      "detail": "path /favorites; marker shown"
+    },
+    {
+      "name": "/about renders (mobile, en, dark)",
+      "ok": true,
+      "detail": "path /about; marker shown"
+    },
+    {
+      "name": "/settings renders (mobile, en, dark)",
+      "ok": true,
+      "detail": "path /settings; marker shown"
+    },
+    {
+      "name": "/ renders (small, ar, midnight)",
+      "ok": true,
+      "detail": "path /; marker shown"
+    },
+    {
+      "name": "/collection renders (small, ar, midnight)",
+      "ok": true,
+      "detail": "path /collection; marker shown"
+    },
+    {
+      "name": "/categories renders (small, ar, midnight)",
+      "ok": true,
+      "detail": "path /categories; marker shown"
+    },
+    {
+      "name": "/search renders (small, ar, midnight)",
+      "ok": true,
+      "detail": "path /search; marker shown"
+    },
+    {
+      "name": "/artifacts/ART-0001 renders (small, ar, midnight)",
+      "ok": true,
+      "detail": "path /artifacts/ART-0001; marker shown"
+    },
+    {
+      "name": "/favorites renders (small, ar, midnight)",
+      "ok": true,
+      "detail": "path /favorites; marker shown"
+    },
+    {
+      "name": "/about renders (small, ar, midnight)",
+      "ok": true,
+      "detail": "path /about; marker shown"
+    },
+    {
+      "name": "/settings renders (small, ar, midnight)",
+      "ok": true,
+      "detail": "path /settings; marker shown"
+    },
+    {
+      "name": "home hero \"Explore the collection\" opens /collection",
+      "ok": true,
+      "detail": "/collection"
+    },
+    {
+      "name": "home hero \"Search the artifacts\" opens /search",
+      "ok": true,
+      "detail": "/search"
+    },
+    {
+      "name": "top-bar language switch turns the page English",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the document follows: <html lang=\"en\" dir=\"ltr\">",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "language choice is saved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "?category=deities shows deities only",
+      "ok": true,
+      "detail": "Serapis true, Thutmose false"
+    },
+    {
+      "name": "typing a museum number narrows to ART-0001",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the search is kept in the URL",
+      "ok": true,
+      "detail": "?q=JE30346"
+    },
+    {
+      "name": "no results shows the empty state with \"Clear filters\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "clearing filters restores the collection (21 artifacts, clean URL)",
+      "ok": true,
+      "detail": "no query"
+    },
+    {
+      "name": "mobile filter sheet opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "search without hamza finds \"رأس تمثال للملك أخناتون\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "search with diacritics finds Thutmose III",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "search suggestions are offered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "typing puts the query in the URL",
+      "ok": true,
+      "detail": "?q=سيرابيس"
+    },
+    {
+      "name": "typing does not add a history entry per pause",
+      "ok": true,
+      "detail": "7 → 7"
+    },
+    {
+      "name": "a search result opened right after typing opens at its own address",
+      "ok": true,
+      "detail": "/artifacts/ART-0003"
+    },
+    {
+      "name": "collection: a card opened after searching opens at its own address",
+      "ok": true,
+      "detail": "/artifacts/ART-0001"
+    },
+    {
+      "name": "reloading that address shows the same artifact",
+      "ok": true,
+      "detail": "/artifacts/ART-0001"
+    },
+    {
+      "name": "English UI searches the Arabic catalogue (المتروبوليتان)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "deep link /artifacts/ART-0005 opens the artifact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the museum number is shown verbatim",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the photo is marked as pending (no invented image)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "favorite is saved in local storage",
+      "ok": true,
+      "detail": "[\"ART-0005\"]"
+    },
+    {
+      "name": "favorites page lists it after a reload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "share gives visible feedback",
+      "ok": true,
+      "detail": "copied"
+    },
+    {
+      "name": "the copied link is the permanent artifact address",
+      "ok": true,
+      "detail": "http://127.0.0.1:8766/artifacts/ART-0005"
+    },
+    {
+      "name": "3D tab says no scan is available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "preview viewer is labelled as a preview model",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ART-0020 shows «غير متوفر» for its missing provenance and description",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the QR panel shows the permanent address",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the QR code is announced with its address",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "unknown ID ART-0999 shows \"artifact not found\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "malformed ID shows the not-found page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "English UI keeps the Arabic source and says the translation is pending",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "bottom bar opens favorites",
+      "ok": true,
+      "detail": "/favorites"
+    },
+    {
+      "name": "\"More\" opens the sheet with categories, about and settings",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the sheet opens categories",
+      "ok": true,
+      "detail": "/categories"
+    },
+    {
+      "name": "a category panel opens its filtered collection",
+      "ok": true,
+      "detail": "/collection?category=deities"
+    },
+    {
+      "name": "developer credit is shown in Settings",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no developer credit on /",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no developer credit on /about",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no developer credit on /collection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "empty favorites shows the empty vitrine",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "stored favorites are listed",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "screenshots": [
+    "m-home-desktop-ar-light.png",
+    "m-collection-desktop-ar-light.png",
+    "m-categories-desktop-ar-light.png",
+    "m-search-desktop-ar-light.png",
+    "m-artifact-desktop-ar-light.png",
+    "m-favorites-desktop-ar-light.png",
+    "m-about-desktop-ar-light.png",
+    "m-settings-desktop-ar-light.png",
+    "m-home-desktop-en-dark.png",
+    "m-collection-desktop-en-dark.png",
+    "m-categories-desktop-en-dark.png",
+    "m-search-desktop-en-dark.png",
+    "m-artifact-desktop-en-dark.png",
+    "m-favorites-desktop-en-dark.png",
+    "m-about-desktop-en-dark.png",
+    "m-settings-desktop-en-dark.png",
+    "m-home-laptop-ar-midnight.png",
+    "m-collection-laptop-ar-midnight.png",
+    "m-categories-laptop-ar-midnight.png",
+    "m-search-laptop-ar-midnight.png",
+    "m-artifact-laptop-ar-midnight.png",
+    "m-favorites-laptop-ar-midnight.png",
+    "m-about-laptop-ar-midnight.png",
+    "m-settings-laptop-ar-midnight.png",
+    "m-home-tablet-ar-light.png",
+    "m-collection-tablet-ar-light.png",
+    "m-categories-tablet-ar-light.png",
+    "m-search-tablet-ar-light.png",
+    "m-artifact-tablet-ar-light.png",
+    "m-favorites-tablet-ar-light.png",
+    "m-about-tablet-ar-light.png",
+    "m-settings-tablet-ar-light.png",
+    "m-home-tablet-en-midnight.png",
+    "m-collection-tablet-en-midnight.png",
+    "m-categories-tablet-en-midnight.png",
+    "m-search-tablet-en-midnight.png",
+    "m-artifact-tablet-en-midnight.png",
+    "m-favorites-tablet-en-midnight.png",
+    "m-about-tablet-en-midnight.png",
+    "m-settings-tablet-en-midnight.png",
+    "m-home-mobile-ar-light.png",
+    "m-collection-mobile-ar-light.png",
+    "m-categories-mobile-ar-light.png",
+    "m-search-mobile-ar-light.png",
+    "m-artifact-mobile-ar-light.png",
+    "m-favorites-mobile-ar-light.png",
+    "m-about-mobile-ar-light.png",
+    "m-settings-mobile-ar-light.png",
+    "m-home-mobile-en-dark.png",
+    "m-collection-mobile-en-dark.png",
+    "m-categories-mobile-en-dark.png",
+    "m-search-mobile-en-dark.png",
+    "m-artifact-mobile-en-dark.png",
+    "m-favorites-mobile-en-dark.png",
+    "m-about-mobile-en-dark.png",
+    "m-settings-mobile-en-dark.png",
+    "m-home-small-ar-midnight.png",
+    "m-collection-small-ar-midnight.png",
+    "m-categories-small-ar-midnight.png",
+    "m-search-small-ar-midnight.png",
+    "m-artifact-small-ar-midnight.png",
+    "m-favorites-small-ar-midnight.png",
+    "m-about-small-ar-midnight.png",
+    "m-settings-small-ar-midnight.png",
+    "s-home-desktop-ar-light-1.png",
+    "s-home-desktop-ar-light-2.png",
+    "s-home-desktop-ar-light-3.png",
+    "s-home-desktop-ar-light-4.png",
+    "s-home-desktop-ar-light-5.png",
+    "s-home-desktop-ar-light-6.png",
+    "s-artifact-desktop-ar-light-1.png",
+    "s-artifact-desktop-ar-light-2.png",
+    "s-artifact-desktop-ar-light-3.png",
+    "s-artifact-desktop-ar-light-4.png",
+    "s-artifact-desktop-ar-light-5.png",
+    "s-about-desktop-ar-light-1.png",
+    "s-about-desktop-ar-light-2.png",
+    "s-about-desktop-ar-light-3.png",
+    "s-about-desktop-ar-light-4.png",
+    "s-about-desktop-ar-light-5.png",
+    "s-categories-desktop-ar-light-1.png",
+    "s-categories-desktop-ar-light-2.png",
+    "s-categories-desktop-ar-light-3.png",
+    "s-settings-desktop-ar-light-1.png",
+    "s-settings-desktop-ar-light-2.png",
+    "s-settings-desktop-ar-light-3.png",
+    "s-settings-desktop-ar-light-4.png",
+    "s-home-mobile-ar-light-1.png",
+    "s-home-mobile-ar-light-2.png",
+    "s-home-mobile-ar-light-3.png",
+    "s-home-mobile-ar-light-4.png",
+    "s-home-mobile-ar-light-5.png",
+    "s-home-mobile-ar-light-6.png",
+    "s-artifact-mobile-ar-light-1.png",
+    "s-artifact-mobile-ar-light-2.png",
+    "s-artifact-mobile-ar-light-3.png",
+    "s-artifact-mobile-ar-light-4.png",
+    "s-artifact-mobile-ar-light-5.png",
+    "s-about-mobile-ar-light-1.png",
+    "s-about-mobile-ar-light-2.png",
+    "s-about-mobile-ar-light-3.png",
+    "s-about-mobile-ar-light-4.png",
+    "s-about-mobile-ar-light-5.png",
+    "s-categories-mobile-ar-light-1.png",
+    "s-categories-mobile-ar-light-2.png",
+    "s-categories-mobile-ar-light-3.png",
+    "s-settings-mobile-ar-light-1.png",
+    "s-settings-mobile-ar-light-2.png",
+    "s-settings-mobile-ar-light-3.png",
+    "s-settings-mobile-ar-light-4.png",
+    "s-home-desktop-en-midnight-1.png",
+    "s-home-desktop-en-midnight-2.png",
+    "s-home-desktop-en-midnight-3.png",
+    "s-home-desktop-en-midnight-4.png",
+    "s-home-desktop-en-midnight-5.png",
+    "s-home-desktop-en-midnight-6.png",
+    "s-artifact-desktop-en-midnight-1.png",
+    "s-artifact-desktop-en-midnight-2.png",
+    "s-artifact-desktop-en-midnight-3.png",
+    "s-artifact-desktop-en-midnight-4.png",
+    "s-artifact-desktop-en-midnight-5.png",
+    "s-about-desktop-en-midnight-1.png",
+    "s-about-desktop-en-midnight-2.png",
+    "s-about-desktop-en-midnight-3.png",
+    "s-about-desktop-en-midnight-4.png",
+    "s-about-desktop-en-midnight-5.png",
+    "s-categories-desktop-en-midnight-1.png",
+    "s-categories-desktop-en-midnight-2.png",
+    "s-categories-desktop-en-midnight-3.png",
+    "s-settings-desktop-en-midnight-1.png",
+    "s-settings-desktop-en-midnight-2.png",
+    "s-settings-desktop-en-midnight-3.png",
+    "s-settings-desktop-en-midnight-4.png",
+    "f-collection-deities-desktop-ar.png",
+    "f-collection-search-desktop-ar.png",
+    "f-collection-empty-desktop-ar.png",
+    "f-collection-filter-sheet-mobile-ar.png",
+    "f-search-akhenaten-desktop-ar.png",
+    "f-search-empty-query-desktop-ar.png",
+    "f-search-met-mobile-en-midnight.png",
+    "f-artifact-favorited-desktop-ar.png",
+    "f-favorites-one-desktop-ar.png",
+    "f-artifact-share-desktop-ar.png",
+    "f-artifact-3d-tab-desktop-ar.png",
+    "f-artifact-3d-preview-desktop-ar.png",
+    "f-artifact-0020-not-provided-desktop-ar.png",
+    "f-artifact-qr-desktop-ar.png",
+    "f-artifact-not-found-desktop-ar.png",
+    "f-artifact-en-dark-desktop.png",
+    "f-more-sheet-mobile-ar.png",
+    "f-settings-credit-desktop-ar.png",
+    "f-favorites-empty-desktop-ar.png",
+    "f-favorites-three-desktop-ar.png",
+    "f-favorites-clear-confirm-desktop-ar.png"
+  ],
+  "errors": [],
+  "finished": "2026-12-14T15:39:57.821Z"
+}

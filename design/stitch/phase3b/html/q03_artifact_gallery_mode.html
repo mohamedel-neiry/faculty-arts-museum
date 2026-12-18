@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>المتحف الرقمي — كاعبر (شيخ البلد)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500&amp;family=Inter:wght@400;500&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed-dim": "#dfc0b1",
+            "surface-dim": "#ebd8ba",
+            "surface": "#fff8f2",
+            "on-primary-fixed": "#00201c",
+            "surface-container-low": "#fff2e0",
+            "on-secondary": "#ffffff",
+            "on-tertiary-container": "#a78c7e",
+            "on-primary-container": "#759992",
+            "on-primary-fixed-variant": "#2a4d47",
+            "secondary-fixed-dim": "#e9c07b",
+            "background": "#fff8f2",
+            "on-surface-variant": "#414846",
+            "on-tertiary-fixed-variant": "#574237",
+            "inverse-primary": "#a9cec6",
+            "surface-variant": "#f3e0c2",
+            "outline-variant": "#c1c8c5",
+            "surface-bright": "#fff8f2",
+            "on-tertiary": "#ffffff",
+            "on-error": "#ffffff",
+            "surface-container-high": "#f9e6c7",
+            "surface-container-lowest": "#ffffff",
+            "inverse-on-surface": "#ffefd6",
+            "secondary-fixed": "#ffdea9",
+            "secondary": "#78591e",
+            "on-secondary-fixed-variant": "#5d4206",
+            "on-tertiary-fixed": "#28180e",
+            "tertiary-container": "#39261c",
+            "error": "#ba1a1a",
+            "primary": "#001a16",
+            "primary-fixed": "#c5eae2",
+            "primary-fixed-dim": "#a9cec6",
+            "outline": "#717976",
+            "tertiary-fixed": "#fcdccc",
+            "primary-container": "#0b302b",
+            "surface-container-highest": "#f3e0c2",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed": "#271900",
+            "surface-tint": "#42655f",
+            "on-secondary-container": "#795a1f",
+            "on-surface": "#241a07",
+            "inverse-surface": "#3a2f1a",
+            "error-container": "#ffdad6",
+            "on-background": "#241a07",
+            "on-primary": "#ffffff",
+            "tertiary": "#221209",
+            "surface-container": "#ffebcd",
+            "secondary-container": "#fed48d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Cairo",
+              "Manrope"
+            ],
+            "display": [
+              "Cairo",
+              "Manrope"
+            ],
+            "body": [
+              "IBM Plex Sans Arabic",
+              "Inter"
+            ],
+            "label": [
+              "IBM Plex Sans Arabic",
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .liquid-glass {
+      background: rgba(11, 48, 43, 0.22);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 239, 214, 0.12);
+      border-top-color: rgba(255, 239, 214, 0.28);
+      box-shadow: 0 24px 48px -12px rgba(0, 15, 13, 0.45);
+    }
+    .liquid-glass-pill {
+      background: rgba(11, 48, 43, 0.34);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 239, 214, 0.14);
+      border-top-color: rgba(255, 239, 214, 0.32);
+      box-shadow: 0 16px 32px -8px rgba(0, 15, 13, 0.5);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-primary-container via-primary to-on-primary-fixed text-inverse-on-surface font-body antialiased selection:bg-secondary-fixed-dim/30 selection:text-inverse-on-surface overflow-x-hidden">
+<!-- Subtle architectural gallery light pool -->
+<div class="fixed inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_50%_38%,rgba(233,192,123,0.06),transparent_65%)]"></div>
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 w-full bg-surface/60 dark:bg-primary-container/50 backdrop-blur-xl shadow-lg dark:shadow-2xl">
+<nav aria-label="التنقل الرئيسي" class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 py-4">
+<a class="text-xl font-headline font-bold text-primary dark:text-inverse-on-surface tracking-tight" href="#">المتحف الرقمي</a>
+<ul class="flex items-center gap-8 text-sm font-body">
+<li>
+<a class="text-on-surface-variant dark:text-inverse-on-surface/75 hover:text-primary dark:hover:text-secondary-fixed-dim transition-colors duration-300" href="#">الرئيسية</a>
+</li>
+<li>
+<a aria-current="page" class="text-primary dark:text-secondary-fixed-dim font-bold border-b-2 border-primary dark:border-secondary-fixed-dim pb-1 transition-colors duration-300" href="#">المجموعة</a>
+</li>
+<li>
+<a class="text-on-surface-variant dark:text-inverse-on-surface/75 hover:text-primary dark:hover:text-secondary-fixed-dim transition-colors duration-300" href="#">المفضلة</a>
+</li>
+</ul>
+</nav>
+</header>
+<!-- Main Cinematic Gallery Layout -->
+<main class="relative z-10 max-w-[1440px] mx-auto px-8 py-8 min-h-[calc(100vh-72px)] flex items-center">
+<div class="w-full grid grid-cols-12 gap-8 items-center">
+<!-- Start Side (Right in RTL): Narrow Liquid-Glass Information Column -->
+<aside class="col-span-12 lg:col-span-3 liquid-glass rounded-3xl p-7 flex flex-col justify-between gap-8 transition-all duration-300" id="info-panel">
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<span class="text-xs font-label font-medium tracking-widest text-secondary-fixed-dim" dir="ltr">ART-0001</span>
+<span class="h-px flex-1 bg-inverse-on-surface/15"></span>
+</div>
+<h1 class="text-2xl xl:text-3xl font-headline font-bold text-inverse-on-surface leading-[1.45]">
+            كاعبر (شيخ البلد)
+          </h1>
+<div class="space-y-2 pt-2 text-sm text-inverse-on-surface/75 leading-[1.7]">
+<p class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-base text-secondary-fixed-dim">history_edu</span>
+<span>الدولة القديمة، الأسرة الخامسة</span>
+</p>
+<p class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-base text-secondary-fixed-dim">account_balance</span>
+<span>المتحف المصري بالتحرير</span>
+</p>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="grid grid-cols-2 gap-2.5 pt-4 border-t border-inverse-on-surface/10">
+<button class="min-h-[44px] px-3 py-2 rounded-xl bg-inverse-on-surface/5 hover:bg-inverse-on-surface/12 border border-inverse-on-surface/10 text-xs font-medium text-inverse-on-surface flex items-center justify-center gap-2 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-secondary-fixed-dim" id="btn-reading" type="button">
+<span class="material-symbols-outlined text-base">menu_book</span>
+<span>وضع القراءة</span>
+</button>
+<button class="min-h-[44px] px-3 py-2 rounded-xl bg-inverse-on-surface/5 hover:bg-inverse-on-surface/12 border border-inverse-on-surface/10 text-xs font-medium text-inverse-on-surface flex items-center justify-center gap-2 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-secondary-fixed-dim" id="btn-compare" type="button">
+<span class="material-symbols-outlined text-base">compare</span>
+<span>قارن</span>
+</button>
+<button aria-pressed="false" class="min-h-[44px] px-3 py-2 rounded-xl bg-inverse-on-surface/5 hover:bg-inverse-on-surface/12 border border-inverse-on-surface/10 text-xs font-medium text-inverse-on-surface flex items-center justify-center gap-2 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-secondary-fixed-dim" id="btn-favorite" type="button">
+<span class="material-symbols-outlined text-base" id="icon-favorite">favorite</span>
+<span>المفضلة</span>
+</button>
+<button class="min-h-[44px] px-3 py-2 rounded-xl bg-inverse-on-surface/5 hover:bg-inverse-on-surface/12 border border-inverse-on-surface/10 text-xs font-medium text-inverse-on-surface flex items-center justify-center gap-2 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-secondary-fixed-dim" id="btn-share" type="button">
+<span class="material-symbols-outlined text-base">share</span>
+<span>مشاركة</span>
+</button>
+</div>
+</aside>
+<!-- Dominant Artifact Display Niche (~70% viewport height, centred) -->
+<section class="col-span-12 lg:col-span-9 flex flex-col items-center justify-center relative" id="niche-stage">
+<div class="relative w-full h-[716px] min-h-[520px] max-h-[760px] liquid-glass rounded-[32px] flex items-center justify-center overflow-hidden p-8 transition-all duration-300" id="vitrine-frame">
+<!-- Subtle inner architectural light -->
+<div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_30%,rgba(255,239,214,0.05),transparent_60%)]"></div>
+<!-- Empty Arch-Shaped Architectural Niche -->
+<div class="relative w-full max-w-[420px] h-[82%] rounded-t-[220px] rounded-b-2xl border border-inverse-on-surface/15 bg-primary/40 flex flex-col items-center justify-center gap-4 transition-transform duration-300 ease-out" id="arch-niche">
+<div class="w-12 h-12 rounded-full border border-inverse-on-surface/15 flex items-center justify-center text-secondary-fixed-dim/80">
+<span class="material-symbols-outlined text-2xl">museum</span>
+</div>
+<p class="text-sm font-body text-inverse-on-surface/70 tracking-wide">صورة القطعة قيد الإعداد</p>
+</div>
+<!-- Floating Crystal-Glass Controls over the lower edge of the niche -->
+<div class="absolute bottom-5 left-1/2 -translate-x-1/2 liquid-glass-pill rounded-full px-3 py-1.5 flex items-center gap-1.5">
+<button aria-label="السابق" class="w-10 h-10 rounded-full flex items-center justify-center text-inverse-on-surface/80 hover:text-inverse-on-surface hover:bg-inverse-on-surface/10 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-secondary-fixed-dim" type="button">
+<span class="material-symbols-outlined text-xl">chevron_right</span>
+</button>
+<button aria-label="التالي" class="w-10 h-10 rounded-full flex items-center justify-center text-inverse-on-surface/80 hover:text-inverse-on-surface hover:bg-inverse-on-surface/10 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-secondary-fixed-dim" type="button">
+<span class="material-symbols-outlined text-xl">chevron_left</span>
+</button>
+<span class="h-5 w-px bg-inverse-on-surface/15 mx-1"></span>
+<button aria-label="تكبير" class="w-10 h-10 rounded-full flex items-center justify-center text-inverse-on-surface/80 hover:text-inverse-on-surface hover:bg-inverse-on-surface/10 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-secondary-fixed-dim" id="btn-zoom-in" type="button">
+<span class="material-symbols-outlined text-xl">zoom_in</span>
+</button>
+<button aria-label="تصغير" class="w-10 h-10 rounded-full flex items-center justify-center text-inverse-on-surface/80 hover:text-inverse-on-surface hover:bg-inverse-on-surface/10 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-secondary-fixed-dim" id="btn-zoom-out" type="button">
+<span class="material-symbols-outlined text-xl">zoom_out</span>
+</button>
+<button aria-label="ملء الشاشة" class="w-10 h-10 rounded-full flex items-center justify-center text-inverse-on-surface/80 hover:text-inverse-on-surface hover:bg-inverse-on-surface/10 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-secondary-fixed-dim" id="btn-fullscreen" type="button">
+<span class="material-symbols-outlined text-xl">fullscreen</span>
+</button>
+<span class="h-5 w-px bg-inverse-on-surface/15 mx-1"></span>
+<span class="px-3 text-xs font-label font-medium text-inverse-on-surface/80 tabular-nums" dir="ltr">01 / 01</span>
+</div>
+</div>
+</section>
+</div>
+</main>
+<script>
+    (function () {
+      const archNiche = document.getElementById('arch-niche');
+      const zoomInBtn = document.getElementById('btn-zoom-in');
+      const zoomOutBtn = document.getElementById('btn-zoom-out');
+      const fullscreenBtn = document.getElementById('btn-fullscreen');
+      const vitrineFrame = document.getElementById('vitrine-frame');
+      const favoriteBtn = document.getElementById('btn-favorite');
+      const favoriteIcon = document.getElementById('icon-favorite');
+
+      let scale = 1;
+
+      zoomInBtn.addEventListener('click', () => {
+        scale = Math.min(1.25, +(scale + 0.1).toFixed(2));
+        archNiche.style.transform = `scale(${scale})`;
+      });
+
+      zoomOutBtn.addEventListener('click', () => {
+        scale = Math.max(0.85, +(scale - 0.1).toFixed(2));
+        archNiche.style.transform = `scale(${scale})`;
+      });
+
+      fullscreenBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          vitrineFrame.requestFullscreen?.();
+        } else {
+          document.exitFullscreen?.();
+        }
+      });
+
+      favoriteBtn.addEventListener('click', () => {
+        const isPressed = favoriteBtn.getAttribute('aria-pressed') === 'true';
+        favoriteBtn.setAttribute('aria-pressed', String(!isPressed));
+        favoriteIcon.style.fontVariationSettings = !isPressed ? "'FILL' 1, 'wght' 300" : "'FILL' 0, 'wght' 300";
+        favoriteIcon.classList.toggle('text-secondary-fixed-dim', !isPressed);
+      });
+    })();
+  </script>
+</body></html>

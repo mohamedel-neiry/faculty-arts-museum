@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>المتحف الرقمي — اكتشف التراث المصري</title>
+<!-- Google Fonts: Cairo, IBM Plex Sans Arabic, Manrope, Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500&amp;family=Inter:wght@400;500&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-container": "#fed48d",
+            "on-secondary-container": "#795a1f",
+            "on-background": "#241a07",
+            "outline-variant": "#c1c8c5",
+            "on-tertiary": "#ffffff",
+            "surface-container": "#ffebcd",
+            "primary-fixed": "#c5eae2",
+            "secondary-fixed": "#ffdea9",
+            "secondary-fixed-dim": "#e9c07b",
+            "on-secondary-fixed": "#271900",
+            "on-error-container": "#93000a",
+            "on-primary-fixed": "#00201c",
+            "surface-bright": "#fff8f2",
+            "surface-dim": "#ebd8ba",
+            "surface-container-high": "#f9e6c7",
+            "on-secondary": "#ffffff",
+            "tertiary": "#221209",
+            "on-primary-container": "#759992",
+            "primary-fixed-dim": "#a9cec6",
+            "background": "#fff8f2",
+            "error": "#ba1a1a",
+            "on-secondary-fixed-variant": "#5d4206",
+            "inverse-primary": "#a9cec6",
+            "secondary": "#78591e",
+            "primary-container": "#0b302b",
+            "primary": "#001a16",
+            "on-tertiary-container": "#a78c7e",
+            "on-tertiary-fixed-variant": "#574237",
+            "surface-tint": "#42655f",
+            "error-container": "#ffdad6",
+            "on-surface-variant": "#414846",
+            "surface-container-low": "#fff2e0",
+            "surface-container-highest": "#f3e0c2",
+            "on-primary-fixed-variant": "#2a4d47",
+            "surface-container-lowest": "#ffffff",
+            "surface-variant": "#f3e0c2",
+            "inverse-surface": "#3a2f1a",
+            "outline": "#717976",
+            "on-surface": "#241a07",
+            "tertiary-fixed": "#fcdccc",
+            "on-error": "#ffffff",
+            "tertiary-fixed-dim": "#dfc0b1",
+            "on-primary": "#ffffff",
+            "surface": "#fff8f2",
+            "tertiary-container": "#39261c",
+            "inverse-on-surface": "#ffefd6",
+            "on-tertiary-fixed": "#28180e"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Manrope"
+            ],
+            "display": [
+              "Manrope"
+            ],
+            "body": [
+              "Inter"
+            ],
+            "label": [
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    :root {
+      --font-ar-heading: 'Cairo', 'Manrope', sans-serif;
+      --font-ar-body: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-ar-body);
+      background-color: #FAF3E8;
+      color: #09231F;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, .font-ar-heading {
+      font-family: var(--font-ar-heading);
+    }
+
+    /* Light Museum Glass Canvas: Ivory #FAF3E8 + soft warm-sand #EAD7B9 light pool + faint deep-green vignette */
+    .museum-canvas {
+      background-color: #FAF3E8;
+      background-image:
+        radial-gradient(circle at 22% 38%, rgba(234, 215, 185, 0.72) 0%, rgba(234, 215, 185, 0) 58%),
+        radial-gradient(ellipse at 50% 50%, rgba(250, 243, 232, 0) 55%, rgba(11, 48, 43, 0.045) 100%);
+    }
+
+    /* Natural Architectural Glass (Vitrine) */
+    .vitrine-frame {
+      background: rgba(250, 243, 232, 0.60);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(73, 53, 42, 0.10);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.55),
+        0 24px 48px -12px rgba(73, 53, 42, 0.14);
+    }
+
+    /* Subtle entrance animation: calm, emphasized decelerate */
+    @keyframes calmRise {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-calm-rise {
+      animation: calmRise 900ms cubic-bezier(0.05, 0.7, 0.1, 1) forwards;
+    }
+
+    .animate-calm-rise-delay-1 {
+      opacity: 0;
+      animation: calmRise 900ms cubic-bezier(0.05, 0.7, 0.1, 1) 80ms forwards;
+    }
+
+    .animate-calm-rise-delay-2 {
+      opacity: 0;
+      animation: calmRise 900ms cubic-bezier(0.05, 0.7, 0.1, 1) 160ms forwards;
+    }
+
+    .animate-calm-rise-delay-3 {
+      opacity: 0;
+      animation: calmRise 900ms cubic-bezier(0.05, 0.7, 0.1, 1) 240ms forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-calm-rise,
+      .animate-calm-rise-delay-1,
+      .animate-calm-rise-delay-2,
+      .animate-calm-rise-delay-3 {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .parallax-layer {
+      transition: transform 600ms cubic-bezier(0.05, 0.7, 0.1, 1);
+      will-change: transform;
+    }
+  </style>
+</head>
+<body class="museum-canvas min-h-screen w-full flex items-center justify-center overflow-x-hidden selection:bg-secondary-container selection:text-primary">
+<main class="w-full max-w-[1440px] mx-auto px-8 md:px-16 lg:px-20 py-10 lg:py-12 min-h-screen flex items-center">
+<div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+<!-- Start Half (Right side in RTL): Editorial Content Column -->
+<section class="lg:col-span-5 flex flex-col justify-between min-h-[540px] lg:min-h-[620px] py-2">
+<!-- 1. Top: Minimal Museum Arch Emblem + Wordmark -->
+<header class="flex items-center gap-3.5 animate-calm-rise">
+<div class="w-10 h-10 rounded-xl bg-surface-container-low/80 border border-outline-variant/40 flex items-center justify-center text-primary">
+<svg aria-hidden="true" fill="none" height="20" viewbox="0 0 24 24" width="20">
+<path d="M5 20V11C5 7.13401 8.13401 4 12 4C15.866 4 19 7.13401 19 11V20" stroke="#09231F" stroke-linecap="round" stroke-width="1.5"></path>
+<path d="M3 20H21" stroke="#C6A05E" stroke-linecap="round" stroke-width="1.5"></path>
+<circle cx="12" cy="11" r="2.25" stroke="#09231F" stroke-width="1.5"></circle>
+</svg>
+</div>
+<span class="font-ar-heading font-bold text-lg text-primary tracking-normal">
+            المتحف الرقمي
+          </span>
+</header>
+<!-- Middle Editorial Block -->
+<div class="my-auto py-12 space-y-6">
+<!-- 2. Eyebrow -->
+<div class="flex items-center gap-3 animate-calm-rise-delay-1">
+<span class="font-label text-xs font-medium tracking-[0.08em] text-secondary" dir="ltr">
+              01 / 03
+            </span>
+<span aria-hidden="true" class="h-px w-8 bg-secondary/40"></span>
+</div>
+<!-- 3. Large Title -->
+<h1 class="font-ar-heading text-4xl lg:text-[48px] font-bold leading-[1.3] text-primary animate-calm-rise-delay-1">
+            اكتشف التراث المصري
+          </h1>
+<!-- 4. Body Paragraph (constrained to max 60 chars per line) -->
+<p class="text-base lg:text-[17px] leading-[1.7] text-on-tertiary-fixed-variant max-w-[44ch] animate-calm-rise-delay-2">
+            مجموعة مختارة من القطع الأثرية المصرية، موثّقة كما وردت في مصادرها، ومعروضة بعناية أكاديمية.
+          </p>
+<!-- 5. Page Indicator (3 minimal indicators, first active) -->
+<div aria-label="خطوات التعريف" class="pt-4 flex items-center gap-2.5 animate-calm-rise-delay-2" role="tablist">
+<span aria-current="step" aria-label="الخطوة الأولى" class="h-1.5 w-8 rounded-full bg-secondary transition-all duration-300"></span>
+<span aria-label="الخطوة الثانية" class="h-1.5 w-2 rounded-full bg-outline-variant/50 transition-all duration-300"></span>
+<span aria-label="الخطوة الثالثة" class="h-1.5 w-2 rounded-full bg-outline-variant/50 transition-all duration-300"></span>
+</div>
+</div>
+<!-- 6. Actions -->
+<div class="flex items-center gap-4 animate-calm-rise-delay-3">
+<button class="min-h-[48px] px-8 rounded-2xl bg-primary-container text-surface font-ar-heading font-semibold text-base hover:bg-primary active:scale-[0.98] transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-surface flex items-center gap-2.5" type="button">
+<span>متابعة</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] leading-none">arrow_back</span>
+</button>
+<button class="min-h-[48px] px-6 rounded-2xl text-on-tertiary-fixed-variant hover:text-primary hover:bg-surface-container-low/60 active:scale-[0.98] font-medium text-base transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-surface" type="button">
+            تخطي
+          </button>
+</div>
+</section>
+<!-- Other Half (Left side in RTL): Large Rounded Glass Frame with Abstract Architectural Composition -->
+<section aria-label="تكوين معماري تجريدي يرمز إلى نافذة الضوء والبردي" class="lg:col-span-7 flex items-center justify-center animate-calm-rise-delay-2">
+<div class="vitrine-frame relative w-full h-[500px] lg:h-[640px] rounded-[32px] overflow-hidden flex items-center justify-center" id="vitrine-stage">
+<!-- Subtle internal ambient light pool -->
+<div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 50% 34%, rgba(234, 215, 185, 0.55) 0%, rgba(250, 243, 232, 0) 65%);"></div>
+<!-- Architectural Composition SVG (Strictly palette colors: #FAF3E8, #EAD7B9, #0B302B, #09231F, #49352A, #C6A05E) -->
+<svg aria-label="نافذة مقوسة من الضوء وقرص الشمس وخطوط البردي فوق مصاطب من الحجر الرملي" class="w-full h-full max-w-[640px] max-h-[600px] select-none" fill="none" role="img" viewbox="0 0 640 600" xmlns="http://www.w3.org/2000/svg">
+<!-- Layer 1: Far Background Stepped Sandstone Silhouette -->
+<g class="parallax-layer" data-depth="0.4">
+<path d="M110 510H530V470H485V435H435V405H205V435H155V470H110V510Z" fill="#EAD7B9" fill-opacity="0.48"></path>
+</g>
+<!-- Layer 2: Large Soft Sun-Disk -->
+<g class="parallax-layer" data-depth="0.8">
+<circle cx="320" cy="215" fill="#EAD7B9" fill-opacity="0.72" r="108"></circle>
+<circle cx="320" cy="215" r="108" stroke="#C6A05E" stroke-opacity="0.38" stroke-width="1"></circle>
+<circle cx="320" cy="215" fill="#FAF3E8" fill-opacity="0.65" r="74"></circle>
+</g>
+<!-- Layer 3: Tall Arched Window of Light -->
+<g class="parallax-layer" data-depth="1.1">
+<!-- Outer Arch Frame -->
+<path d="M212 465V235C212 175.353 260.353 127 320 127C379.647 127 428 175.353 428 235V465" stroke="#0B302B" stroke-opacity="0.22" stroke-width="1.25"></path>
+<!-- Inner Arch Light Opening -->
+<path d="M236 465V238C236 191.608 273.608 154 320 154C366.392 154 404 191.608 404 238V465H236Z" fill="#FAF3E8" fill-opacity="0.52" stroke="#C6A05E" stroke-opacity="0.45" stroke-width="1"></path>
+<!-- Fine Vertical Mullion -->
+<line stroke="#49352A" stroke-opacity="0.14" stroke-width="1" x1="320" x2="320" y1="154" y2="465"></line>
+</g>
+<!-- Layer 4: Papyrus-Stem Hairlines -->
+<g class="parallax-layer" data-depth="1.5">
+<!-- Left Papyrus Stems -->
+<line stroke="#0B302B" stroke-opacity="0.32" stroke-width="1.2" x1="168" x2="168" y1="490" y2="255"></line>
+<path d="M168 255C154 242 146 232 144 220" stroke="#0B302B" stroke-linecap="round" stroke-opacity="0.32" stroke-width="1.1"></path>
+<path d="M168 255C182 242 190 232 192 220" stroke="#0B302B" stroke-linecap="round" stroke-opacity="0.32" stroke-width="1.1"></path>
+<path d="M168 255V216" stroke="#C6A05E" stroke-linecap="round" stroke-opacity="0.6" stroke-width="1.1"></path>
+<line stroke="#49352A" stroke-opacity="0.24" stroke-width="1" x1="190" x2="190" y1="490" y2="305"></line>
+<path d="M190 305C180 296 175 289 174 280" stroke="#49352A" stroke-linecap="round" stroke-opacity="0.24" stroke-width="1"></path>
+<path d="M190 305C200 296 205 289 206 280" stroke="#49352A" stroke-linecap="round" stroke-opacity="0.24" stroke-width="1"></path>
+<!-- Right Papyrus Stems -->
+<line stroke="#0B302B" stroke-opacity="0.32" stroke-width="1.2" x1="472" x2="472" y1="490" y2="270"></line>
+<path d="M472 270C458 257 450 247 448 235" stroke="#0B302B" stroke-linecap="round" stroke-opacity="0.32" stroke-width="1.1"></path>
+<path d="M472 270C486 257 494 247 496 235" stroke="#0B302B" stroke-linecap="round" stroke-opacity="0.32" stroke-width="1.1"></path>
+<path d="M472 270V231" stroke="#C6A05E" stroke-linecap="round" stroke-opacity="0.6" stroke-width="1.1"></path>
+<line stroke="#49352A" stroke-opacity="0.24" stroke-width="1" x1="450" x2="450" y1="490" y2="320"></line>
+<path d="M450 320C440 311 435 304 434 295" stroke="#49352A" stroke-linecap="round" stroke-opacity="0.24" stroke-width="1"></path>
+<path d="M450 320C460 311 465 304 466 295" stroke="#49352A" stroke-linecap="round" stroke-opacity="0.24" stroke-width="1"></path>
+</g>
+<!-- Layer 5: Foreground Stepped Sandstone Plinth -->
+<g class="parallax-layer" data-depth="1.8">
+<rect fill="#EAD7B9" fill-opacity="0.85" height="22" rx="2" stroke="#49352A" stroke-opacity="0.16" stroke-width="1" width="288" x="176" y="465"></rect>
+<rect fill="#0B302B" fill-opacity="0.90" height="24" rx="2" width="356" x="142" y="487"></rect>
+<line stroke="#C6A05E" stroke-opacity="0.55" stroke-width="1" x1="142" x2="498" y1="487" y2="487"></line>
+</g>
+</svg>
+</div>
+</section>
+</div>
+</main>
+<!-- Subtle, calm parallax interaction (≤ 12px) respecting reduced motion -->
+<script>
+    (function () {
+      const stage = document.getElementById('vitrine-stage');
+      if (!stage) return;
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedMotion) return;
+
+      const layers = stage.querySelectorAll('.parallax-layer');
+
+      stage.addEventListener('mousemove', (e) => {
+        const rect = stage.getBoundingClientRect();
+        const relX = (e.clientX - rect.left) / rect.width - 0.5;
+        const relY = (e.clientY - rect.top) / rect.height - 0.5;
+
+        layers.forEach((layer) => {
+          const depth = parseFloat(layer.getAttribute('data-depth') || '1');
+          const moveX = relX * depth * 6;
+          const moveY = relY * depth * 6;
+          layer.style.transform = `translate3d(${moveX}px, ${moveY}px, 0)`;
+        });
+      });
+
+      stage.addEventListener('mouseleave', () => {
+        layers.forEach((layer) => {
+          layer.style.transform = 'translate3d(0, 0, 0)';
+        });
+      });
+    })();
+  </script>
+</body></html>

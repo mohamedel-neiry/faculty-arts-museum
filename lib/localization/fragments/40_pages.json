@@ -1,0 +1,397 @@
+{
+  "favoritesEyebrow": {
+    "en": "Your personal vitrine",
+    "ar": "خزانتك الخاصة",
+    "description": "Favorites page: eyebrow above the title."
+  },
+  "favoritesLead": {
+    "en": "The artifacts you have saved, the most recently saved first.",
+    "ar": "القطع التي حفظتها، مرتبةً من الأحدث حفظًا.",
+    "description": "Favorites page: lead paragraph under the title."
+  },
+  "favoritesCount": {
+    "en": "{count, plural, =0{No saved artifacts} =1{1 saved artifact} other{{count} saved artifacts}}",
+    "ar": "{count, plural, =0{لا توجد قطع محفوظة} =1{قطعة محفوظة واحدة} =2{قطعتان محفوظتان} few{{count} قطع محفوظة} many{{count} قطعة محفوظة} other{{count} قطعة محفوظة}}",
+    "description": "Favorites page: number of saved artifacts shown.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "favoritesClearAll": {
+    "en": "Clear all",
+    "ar": "مسح الكل",
+    "description": "Favorites page: button that removes every saved artifact (after confirmation)."
+  },
+  "favoritesClearTitle": {
+    "en": "Clear all favorites?",
+    "ar": "هل تريد مسح جميع المفضلة؟",
+    "description": "Favorites page: title of the clear-all confirmation dialog."
+  },
+  "favoritesClearMessage": {
+    "en": "Every saved artifact will be removed from this browser. This cannot be undone.",
+    "ar": "ستُزال جميع القطع المحفوظة من هذا المتصفح، ولا يمكن التراجع عن ذلك.",
+    "description": "Favorites page: message of the clear-all confirmation dialog."
+  },
+  "favoritesCleared": {
+    "en": "Favorites cleared",
+    "ar": "تم مسح المفضلة",
+    "description": "Favorites page: confirmation after clearing all favorites."
+  },
+  "favoritesEmptyTitle": {
+    "en": "Your vitrine is still empty",
+    "ar": "خزانتك لا تزال فارغة",
+    "description": "Favorites page: empty state title."
+  },
+  "favoritesEmptyBody": {
+    "en": "Tap the heart on any artifact to keep it here for your next visit.",
+    "ar": "اضغط على أيقونة القلب في أي قطعة لتحتفظ بها هنا لزيارتك القادمة.",
+    "description": "Favorites page: empty state message."
+  },
+  "favoritesLocalNote": {
+    "en": "Favorites are stored only in this browser on this device. They are not linked to an account and are not synced.",
+    "ar": "تُحفظ المفضلة في هذا المتصفح على هذا الجهاز فقط، ولا ترتبط بأي حساب ولا تُزامَن.",
+    "description": "Favorites page: note that favorites are local to the browser."
+  },
+  "favoritesUnavailableNote": {
+    "en": "Some saved items are no longer part of the collection, so they are not shown.",
+    "ar": "بعض العناصر المحفوظة لم تعد ضمن المجموعة، لذلك لا تُعرض.",
+    "description": "Favorites page: shown when stored IDs do not match any artifact."
+  },
+  "aboutEyebrow": {
+    "en": "About the museum",
+    "ar": "عن المتحف",
+    "description": "About page: hero eyebrow."
+  },
+  "aboutHeroLead": {
+    "en": "This website presents the artifacts of the Faculty of Arts catalogue file, exactly as they are written in it.",
+    "ar": "يعرض هذا الموقع قطع ملف كتالوج كلية الآداب كما وردت فيه تمامًا.",
+    "description": "About page: hero lead. States only a verifiable fact about the website."
+  },
+  "aboutPlaceholderTag": {
+    "en": "Placeholder",
+    "ar": "نص مؤقت",
+    "description": "About page: tag marking a block whose official text has not been supplied."
+  },
+  "aboutPlaceholderBody": {
+    "en": "Text to be supplied by the Faculty of Arts.",
+    "ar": "تُقدِّم كلية الآداب هذا النص لاحقًا.",
+    "description": "About page: body of a placeholder chapter (spec R11: the text comes from the owner)."
+  },
+  "aboutPlaceholderNote": {
+    "en": "This section is waiting for the official text. Nothing has been written in its place.",
+    "ar": "هذا القسم في انتظار النص الرسمي، ولم يُكتب أي نص بديل عنه.",
+    "description": "About page: explanation under a placeholder chapter."
+  },
+  "aboutQuotePlaceholder": {
+    "en": "A quotation chosen by the Faculty of Arts will appear here.",
+    "ar": "سيظهر هنا اقتباس تختاره كلية الآداب.",
+    "description": "About page: placeholder for the large pull quote (no quotation is invented)."
+  },
+  "aboutChaptersEyebrow": {
+    "en": "The museum's story",
+    "ar": "حكاية المتحف",
+    "description": "About page: eyebrow of the chapters section."
+  },
+  "aboutChaptersTitle": {
+    "en": "Four chapters awaiting their text",
+    "ar": "أربعة فصول في انتظار نصوصها",
+    "description": "About page: title of the chapters section."
+  },
+  "aboutChaptersLead": {
+    "en": "The Faculty of Arts will supply the official texts. Until then, every chapter is clearly marked as a placeholder.",
+    "ar": "ستقدّم كلية الآداب النصوص الرسمية، وإلى ذلك الحين يحمل كل فصل علامة واضحة بأنه نص مؤقت.",
+    "description": "About page: lead of the chapters section."
+  },
+  "aboutChapterNumber": {
+    "en": "Chapter {number}",
+    "ar": "الفصل {number}",
+    "description": "About page: chapter eyebrow.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "aboutChapterIntroduction": {
+    "en": "Introduction",
+    "ar": "مقدمة",
+    "description": "About page: chapter title."
+  },
+  "aboutChapterMission": {
+    "en": "Mission",
+    "ar": "الرسالة",
+    "description": "About page: chapter title."
+  },
+  "aboutChapterEducation": {
+    "en": "Educational importance",
+    "ar": "الأهمية التعليمية",
+    "description": "About page: chapter title."
+  },
+  "aboutChapterFaculty": {
+    "en": "Faculty and university",
+    "ar": "الكلية والجامعة",
+    "description": "About page: chapter title."
+  },
+  "aboutFactsEyebrow": {
+    "en": "This website in figures",
+    "ar": "الموقع بالأرقام",
+    "description": "About page: eyebrow of the computed facts section."
+  },
+  "aboutFactsTitle": {
+    "en": "What the catalogue contains",
+    "ar": "ما يضمّه الكتالوج",
+    "description": "About page: title of the computed facts section."
+  },
+  "aboutFactsLead": {
+    "en": "Counted from the catalogue file loaded on this page.",
+    "ar": "أرقام محسوبة من ملف الكتالوج المحمَّل في هذه الصفحة.",
+    "description": "About page: lead of the computed facts section."
+  },
+  "aboutStatArtifacts": {
+    "en": "Artifacts",
+    "ar": "القطع الأثرية",
+    "description": "About page: label of the artifact count."
+  },
+  "aboutStatMuseums": {
+    "en": "Museums",
+    "ar": "المتاحف",
+    "description": "About page: label of the museum count."
+  },
+  "aboutStatCities": {
+    "en": "Cities",
+    "ar": "المدن",
+    "description": "About page: label of the city count."
+  },
+  "aboutStatCategories": {
+    "en": "Proposed categories",
+    "ar": "التصنيفات المقترحة",
+    "description": "About page: label of the category count."
+  },
+  "aboutPrinciplesEyebrow": {
+    "en": "How the content is presented",
+    "ar": "كيف يُعرض المحتوى",
+    "description": "About page: eyebrow of the content principles section."
+  },
+  "aboutPrinciplesTitle": {
+    "en": "Faithful to the source",
+    "ar": "أمانة في النقل عن المصدر",
+    "description": "About page: title of the content principles section."
+  },
+  "aboutFactVerbatimTitle": {
+    "en": "Shown exactly as written",
+    "ar": "تُعرض كما وردت",
+    "description": "About page: principle title."
+  },
+  "aboutFactVerbatimBody": {
+    "en": "Every artifact text is shown verbatim from the Faculty of Arts catalogue file, without editing, correction or summarising.",
+    "ar": "تُعرض نصوص كل قطعة حرفيًا كما وردت في ملف كتالوج كلية الآداب، دون تحرير أو تصحيح أو تلخيص.",
+    "description": "About page: principle body."
+  },
+  "aboutFactCategoriesTitle": {
+    "en": "Proposed categories",
+    "ar": "تصنيفات مقترحة",
+    "description": "About page: principle title."
+  },
+  "aboutFactCategoriesBody": {
+    "en": "The categories used for browsing are an initial proposal to help visitors find their way. They are subject to review.",
+    "ar": "التصنيفات المستخدمة في التصفح اقتراح أولي لتيسير الوصول إلى القطع، وهي خاضعة للمراجعة.",
+    "description": "About page: principle body."
+  },
+  "aboutFactMediaTitle": {
+    "en": "Photographs and audio",
+    "ar": "الصور والتسجيلات الصوتية",
+    "description": "About page: principle title."
+  },
+  "aboutFactMediaBody": {
+    "en": "Photographs and Arabic and English audio guides will be added gradually. Until then, each artifact shows a clearly marked placeholder instead.",
+    "ar": "ستُضاف الصور والأدلة الصوتية بالعربية والإنجليزية تدريجيًا، وحتى ذلك الحين تُعرض لكل قطعة صورة بديلة تحمل علامة واضحة.",
+    "description": "About page: principle body."
+  },
+  "aboutFactEnglishTitle": {
+    "en": "English text",
+    "ar": "النص الإنجليزي",
+    "description": "About page: principle title."
+  },
+  "aboutFactEnglishBody": {
+    "en": "English text appears only when a reviewed translation exists. Nothing is machine-translated; until then the Arabic original is shown.",
+    "ar": "لا يظهر النص الإنجليزي إلا عند توفر ترجمة مراجَعة، ولا تُستخدم الترجمة الآلية؛ وإلى ذلك الحين يُعرض النص العربي الأصلي.",
+    "description": "About page: principle body."
+  },
+  "aboutHowEyebrow": {
+    "en": "Visiting guide",
+    "ar": "دليل الزيارة",
+    "description": "About page: eyebrow of the how-to section."
+  },
+  "aboutHowTitle": {
+    "en": "How to use this museum",
+    "ar": "كيف تستخدم هذا المتحف",
+    "description": "About page: title of the how-to section."
+  },
+  "aboutHowBrowseTitle": {
+    "en": "Browse the collection",
+    "ar": "تصفّح المجموعة",
+    "description": "About page: how-to step title."
+  },
+  "aboutHowBrowseBody": {
+    "en": "See every artifact in catalogue order, or browse by proposed category.",
+    "ar": "شاهد جميع القطع بترتيب الكتالوج، أو تصفّحها حسب التصنيف المقترح.",
+    "description": "About page: how-to step body."
+  },
+  "aboutHowSearchTitle": {
+    "en": "Search",
+    "ar": "ابحث",
+    "description": "About page: how-to step title."
+  },
+  "aboutHowSearchBody": {
+    "en": "Search the Arabic catalogue texts and narrow the results with filters.",
+    "ar": "ابحث في نصوص الكتالوج العربية وضيّق النتائج باستخدام عوامل التصفية.",
+    "description": "About page: how-to step body."
+  },
+  "aboutHowFavoritesTitle": {
+    "en": "Save favorites",
+    "ar": "احفظ المفضلة",
+    "description": "About page: how-to step title."
+  },
+  "aboutHowFavoritesBody": {
+    "en": "Tap the heart to keep artifacts in this browser for a later visit.",
+    "ar": "اضغط على أيقونة القلب لتحتفظ بالقطع في هذا المتصفح لزيارة لاحقة.",
+    "description": "About page: how-to step body."
+  },
+  "aboutHowLinksTitle": {
+    "en": "Permanent links and QR codes",
+    "ar": "روابط دائمة ورموز QR",
+    "description": "About page: how-to step title."
+  },
+  "aboutHowLinksBody": {
+    "en": "Every artifact has a permanent ID, such as {example}, and its own address that a QR code can open directly.",
+    "ar": "لكل قطعة معرّف دائم، مثل {example}، وعنوان خاص بها يمكن لرمز QR أن يفتحه مباشرة.",
+    "description": "About page: how-to step body. The example ID is taken from the collection.",
+    "placeholders": {
+      "example": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutBrowseCategories": {
+    "en": "Browse by category",
+    "ar": "تصفّح حسب التصنيف",
+    "description": "About page: link to the categories page."
+  },
+  "aboutOpenSearch": {
+    "en": "Open search",
+    "ar": "افتح البحث",
+    "description": "About page: link to the search page."
+  },
+  "aboutOpenFavorites": {
+    "en": "Open favorites",
+    "ar": "افتح المفضلة",
+    "description": "About page: link to the favorites page."
+  },
+  "aboutClosingTitle": {
+    "en": "Begin your visit",
+    "ar": "ابدأ زيارتك",
+    "description": "About page: title of the closing call to action."
+  },
+  "settingsEyebrow": {
+    "en": "Preferences",
+    "ar": "التفضيلات",
+    "description": "Settings page: eyebrow above the title."
+  },
+  "settingsLead": {
+    "en": "Choose how the museum looks and reads in this browser. Changes are saved on this device.",
+    "ar": "اختر طريقة عرض المتحف وقراءته في هذا المتصفح، وتُحفظ التغييرات على هذا الجهاز.",
+    "description": "Settings page: lead paragraph."
+  },
+  "settingsDisplaySection": {
+    "en": "Language and appearance",
+    "ar": "اللغة والمظهر",
+    "description": "Settings page: section title."
+  },
+  "settingsLanguageHint": {
+    "en": "Artifact texts stay in their original Arabic in both languages.",
+    "ar": "تبقى نصوص القطع بالعربية الأصلية في كلتا اللغتين.",
+    "description": "Settings page: hint under the language selector."
+  },
+  "settingsThemeHint": {
+    "en": "System follows the light or dark setting of your device.",
+    "ar": "خيار «النظام» يتبع إعداد الوضع الفاتح أو الداكن في جهازك.",
+    "description": "Settings page: hint under the theme selector."
+  },
+  "settingsComfortSection": {
+    "en": "Comfort and accessibility",
+    "ar": "الراحة وإمكانية الوصول",
+    "description": "Settings page: section title."
+  },
+  "settingsAccountSection": {
+    "en": "Account",
+    "ar": "الحساب",
+    "description": "Settings page: section title."
+  },
+  "settingsAccountTitle": {
+    "en": "Sign-in is not available yet",
+    "ar": "تسجيل الدخول غير متاح بعد",
+    "description": "Settings page: honest note that sign-in does not exist yet."
+  },
+  "settingsAccountBody": {
+    "en": "Sign-in arrives in a later phase. You do not need an account to visit the museum; your preferences and favorites are kept in this browser.",
+    "ar": "سيُتاح تسجيل الدخول في مرحلة لاحقة. لا تحتاج إلى حساب لزيارة المتحف، وتُحفظ تفضيلاتك ومفضلتك في هذا المتصفح.",
+    "description": "Settings page: account note body."
+  },
+  "settingsAppInfoSection": {
+    "en": "Application information",
+    "ar": "معلومات التطبيق",
+    "description": "Settings page: section title."
+  },
+  "settingsAppNameLabel": {
+    "en": "Application",
+    "ar": "التطبيق",
+    "description": "Settings page: application name row label."
+  },
+  "settingsVersionLabel": {
+    "en": "Version",
+    "ar": "الإصدار",
+    "description": "Settings page: version row label."
+  },
+  "settingsModeLabel": {
+    "en": "Mode",
+    "ar": "وضع التشغيل",
+    "description": "Settings page: runtime mode row label."
+  },
+  "settingsModeValue": {
+    "en": "Local preview — Firebase is not configured",
+    "ar": "معاينة محلية — Firebase غير مُهيَّأ",
+    "description": "Settings page: runtime mode value."
+  },
+  "settingsModeValueConnected": {
+    "en": "Connected — Firebase project configured",
+    "ar": "متصل — مشروع Firebase مُهيَّأ",
+    "description": "Settings page: runtime mode value once Firebase is configured (Phase 4)."
+  },
+  "settingsDataSourceLabel": {
+    "en": "Data source",
+    "ar": "مصدر البيانات",
+    "description": "Settings page: data source row label."
+  },
+  "settingsDataSourceValue": {
+    "en": "Catalogue file (integrity-checked; preliminary, under review)",
+    "ar": "ملف الكتالوج (مُتحقَّق من سلامته؛ نسخة أولية قيد المراجعة)",
+    "description": "Settings page: data source value."
+  },
+  "settingsCatalogueLabel": {
+    "en": "Catalogue",
+    "ar": "الكتالوج",
+    "description": "Settings page: row with the number of artifacts loaded."
+  },
+  "settingsCreditRole": {
+    "en": "برمجة و تطوير",
+    "ar": "برمجة و تطوير",
+    "description": "Settings page only: developer credit, first line. Fixed Arabic in both languages; must not be translated or altered."
+  },
+  "settingsCreditName": {
+    "en": "م. محمد النعيري",
+    "ar": "م. محمد النعيري",
+    "description": "Settings page only: developer credit, second line. Fixed Arabic in both languages; must not be translated or altered."
+  }
+}

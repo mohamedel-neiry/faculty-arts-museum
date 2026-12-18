@@ -1,0 +1,108 @@
+name: kfs_digital_museum
+description: "Archaeology Department Educational Museum - Faculty of Arts, Kafr El-Sheikh University"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.2
+
+# Phase 1 dependencies only. Each later phase adds what it needs
+# (dio, Firebase, QR, audio, file picking) - see PROJECT_ARCHITECTURE.md §2.
+dependencies:
+  flutter:
+    sdk: flutter
+  # Material components. In Flutter 3.47+ package:flutter/material.dart is
+  # deprecated in favour of the material_ui package.
+  material_ui: ^1.13.0
+  # Required by gen-l10n (localisation code generation fails without it).
+  flutter_localizations:
+    sdk: flutter
+  # Path-based URL strategy (permanent artifact URLs without '#').
+  flutter_web_plugins:
+    sdk: flutter
+  flutter_riverpod: ^3.5.0
+  # SHA-256 check of the bundled seed before it is shown (Phase 3).
+  crypto: ^3.0.6
+  go_router: ^18.2.0
+  intl: ^0.20.3
+  shared_preferences: ^2.5.6
+  qr: ^4.0.1
+  firebase_core: ^5.3.0
+  firebase_auth: ^7.2.0
+  cloud_firestore: ^7.3.0
+  audioplayers: ^6.8.1
+  record: ^7.2.0
+  file_picker: ^13.6.3
+  cross_file: ^0.3.5+5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  shared_preferences_platform_interface: ^2.4.2
+  firebase_auth_mocks: ^0.16.0
+  audioplayers_platform_interface: ^7.2.0
+
+flutter:
+  uses-material-design: true
+  # Generates lib/localization/generated/ from the ARB files (see l10n.yaml).
+  generate: true
+
+  assets:
+    # The verified seed collection, bundled unchanged (hash checked at load).
+    - data/artifacts.draft.json
+    # Real artifact photographs extracted from صور قطع متحف الكليه.pdf
+    # (that PDF is kept unmodified; see data/artifact_media.json for how
+    # each page was matched to its artifact) and a manifest overlaying them
+    # onto the seed collection without altering the protected seed file.
+    - assets/images/artifacts/
+    - data/artifact_media.json
+    # The splash screen's hero photographs (mobile portrait / larger-screen
+    # landscape), supplied unmodified.
+    - assets/images/brand/splash_hero_mobile.jpg
+    - assets/images/brand/splash_hero_desktop.jpg
+    # Faculty of Arts building photograph (home hero) and the onboarding
+    # "Discover Egyptian Heritage" photograph, both supplied unmodified.
+    - assets/images/brand/faculty_building.jpg
+    - assets/images/onboarding/egyptian_heritage.jpg
+    # WebP versions of the four images above, generated from the originals
+    # (resized to the longest side actually needed on screen, unchanged
+    # content otherwise) for a much smaller download/decode; the widgets
+    # that render them fall back to the original .jpg if a .webp ever fails
+    # to decode on some platform.
+    - assets/images/brand/splash_hero_mobile.webp
+    - assets/images/brand/splash_hero_desktop.webp
+    - assets/images/brand/faculty_building.webp
+    - assets/images/onboarding/egyptian_heritage.webp
+    # Arabic/English audio guide recordings, copied unrenamed-content from
+    # museum_media/audio (kept as supplied) to stable per-artifact asset
+    # paths; see data/artifact_audio.json for how each file was matched.
+    - assets/audio/artifacts/
+    - data/artifact_audio.json
+
+  # Bundled fonts (SIL Open Font License; licence files next to each font).
+  # Cairo, Inter and Manrope are variable fonts: weights are applied through
+  # the 'wght' axis in lib/theme/app_typography.dart.
+  fonts:
+    - family: Cairo
+      fonts:
+        - asset: assets/fonts/cairo/Cairo-Variable.ttf
+    - family: IBMPlexSansArabic
+      fonts:
+        - asset: assets/fonts/ibm_plex_sans_arabic/IBMPlexSansArabic-Light.ttf
+          weight: 300
+        - asset: assets/fonts/ibm_plex_sans_arabic/IBMPlexSansArabic-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/ibm_plex_sans_arabic/IBMPlexSansArabic-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/ibm_plex_sans_arabic/IBMPlexSansArabic-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/ibm_plex_sans_arabic/IBMPlexSansArabic-Bold.ttf
+          weight: 700
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/inter/Inter-Variable.ttf
+    - family: Manrope
+      fonts:
+        - asset: assets/fonts/manrope/Manrope-Variable.ttf

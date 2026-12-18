@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!-- The app sets its own direction per language; Arabic is the default. -->
+<html lang="ar" dir="rtl">
+<head>
+  <!--
+    Replaced by the value of `flutter build web --base-href`. Must start and
+    end with "/". The default "/" is correct for hosting at the domain root.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="المتحف التعليمي لقسم الآثار — كلية الآداب — جامعة كفر الشيخ · Archaeology Department Educational Museum — Faculty of Arts, Kafr El-Sheikh University">
+  <meta name="theme-color" content="#0B302B">
+
+  <!-- iOS meta tags & icons (icons are Flutter placeholders until the museum logo is supplied) -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="المتحف التعليمي لقسم الآثار">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>المتحف التعليمي لقسم الآثار · Archaeology Educational Museum</title>
+  <link rel="manifest" href="manifest.json">
+
+  <!--
+    Pre-boot loader, shown only until Flutter paints its first frame.
+    It uses the saved theme and language (same browser storage the app uses)
+    so there is no flash of the wrong colour or direction. Colours mirror
+    lib/theme/app_palette.dart: ivory #FAF3E8, dark green #09231F,
+    midnight #040F0D, gold #C6A05E.
+  -->
+  <style>
+    html, body { margin: 0; height: 100%; background: #FAF3E8; }
+    html.museum-dark, html.museum-dark body { background: #09231F; }
+    html.museum-midnight, html.museum-midnight body { background: #040F0D; }
+    /* Flutter lays out its own direction. Its accessibility and text-input
+       elements are absolutely positioned for a left-to-right containing
+       block; the page's dir="rtl" would otherwise shift every one of them
+       by its own width (screen-reader focus boxes in the wrong place). */
+    flutter-view { direction: ltr; }
+    #museum-preboot {
+      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+      transition: opacity 260ms ease; z-index: 10;
+    }
+    #museum-preboot.done { opacity: 0; pointer-events: none; }
+    #museum-preboot .track {
+      position: relative; width: 168px; height: 2px; overflow: hidden;
+      background: rgba(73, 53, 42, 0.18);
+    }
+    html.museum-dark #museum-preboot .track,
+    html.museum-midnight #museum-preboot .track { background: rgba(234, 215, 185, 0.16); }
+    #museum-preboot .bar {
+      position: absolute; top: 0; bottom: 0; width: 40%; background: #C6A05E;
+      animation: museum-preboot 1.4s cubic-bezier(0.2, 0, 0, 1) infinite;
+    }
+    html[dir="rtl"] #museum-preboot .bar { animation-name: museum-preboot-rtl; }
+    @keyframes museum-preboot { from { left: -40%; } to { left: 100%; } }
+    @keyframes museum-preboot-rtl { from { right: -40%; } to { right: 100%; } }
+    @media (prefers-reduced-motion: reduce) {
+      #museum-preboot .bar { animation: none; left: 30%; right: auto; opacity: 0.8; }
+      #museum-preboot { transition: none; }
+    }
+  </style>
+  <script>
+    (function () {
+      function read(key) {
+        try { return JSON.parse(window.localStorage.getItem(key)); } catch (e) { return null; }
+      }
+      var root = document.documentElement;
+      var theme = read('settings.themePreference');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (theme === 'midnight') root.classList.add('museum-midnight');
+      else if (theme === 'dark' || (theme !== 'light' && prefersDark)) root.classList.add('museum-dark');
+      if (read('settings.language') === 'en') { root.lang = 'en'; root.dir = 'ltr'; }
+    })();
+  </script>
+</head>
+<body>
+  <div id="museum-preboot" role="progressbar" aria-busy="true">
+    <div class="track"><div class="bar"></div></div>
+  </div>
+  <script>
+    (function () {
+      var loader = document.getElementById('museum-preboot');
+      loader.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Loading' : 'جارٍ التحميل');
+      window.addEventListener('flutter-first-frame', function () {
+        loader.classList.add('done');
+        window.setTimeout(function () { loader.remove(); }, 400);
+      }, { once: true });
+    })();
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "artifact-data-model.preliminary",
+  "title": "Museum artifact data - PRELIMINARY model (derived from the 'داتة متحف الكليه.pdf' template)",
+  "description": "Three layers per artifact: `ar` = verbatim source text, `derived` = mechanical parse of `ar`, `proposed` = analyst classification awaiting approval. `issues` are flags only. Not approved.",
+  "type": "object",
+  "required": ["_meta", "field_template", "categories_proposed", "museums", "cities", "artifacts"],
+  "additionalProperties": false,
+  "properties": {
+    "_meta": { "type": "object" },
+    "field_template": {
+      "description": "The 10 labelled fields of the PDF template, in the order of the PDF rows.",
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["key", "label_ar"],
+        "additionalProperties": false,
+        "properties": { "key": { "$ref": "#/$defs/fieldKey" }, "label_ar": { "type": "string" } }
+      }
+    },
+    "categories_proposed": { "type": "array", "items": { "$ref": "#/$defs/category" } },
+    "museums": { "type": "array", "items": { "$ref": "#/$defs/museum" } },
+    "cities": { "type": "array", "items": { "$ref": "#/$defs/city" } },
+    "artifacts": { "type": "array", "items": { "$ref": "#/$defs/artifact" } }
+  },
+  "$defs": {
+    "fieldKey": {
+      "enum": ["name", "current_city", "museum", "date", "museum_number", "materials_techniques", "dimensions", "period_dynasty", "provenance", "description"]
+    },
+    "variant": {
+      "type": "object",
+      "required": ["text", "count"],
+      "additionalProperties": false,
+      "properties": { "text": { "type": "string", "minLength": 1 }, "count": { "type": "integer", "minimum": 1 } }
+    },
+    "category": {
+      "type": "object",
+      "required": ["id", "key", "name_ar_proposed", "basis"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^cat\\d{2}$" },
+        "key": { "type": "string" },
+        "name_ar_proposed": { "type": "string" },
+        "basis": { "type": "string" }
+      }
+    },
+    "museum": {
+      "description": "Grouping of spelling variants into one museum is a proposal; every variant is kept exactly as written.",
+      "type": "object",
+      "required": ["id", "name_ar_variants", "canonical_ar_proposed", "city_id", "artifact_ids"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^m\\d{2}$" },
+        "name_ar_variants": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/variant" } },
+        "canonical_ar_proposed": { "type": "string" },
+        "city_id": { "type": "string", "pattern": "^c\\d{2}$" },
+        "artifact_ids": { "type": "array", "items": { "type": "string", "pattern": "^a\\d{2}$" } }
+      }
+    },
+    "city": {
+      "type": "object",
+      "required": ["id", "name_ar_variants", "country_ar_as_written", "museum_ids", "artifact_ids"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^c\\d{2}$" },
+        "name_ar_variants": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/variant" } },
+        "country_ar_as_written": { "type": ["string", "null"], "description": "Only present where the PDF wrote it after the city (New York, Berlin)." },
+        "museum_ids": { "type": "array", "items": { "type": "string", "pattern": "^m\\d{2}$" } },
+        "artifact_ids": { "type": "array", "items": { "type": "string", "pattern": "^a\\d{2}$" } }
+      }
+    },
+    "arText": {
+      "description": "Verbatim cell text (whitespace collapsed). null = the cell is empty in the PDF.",
+      "type": ["string", "null"]
+    },
+    "artifact": {
+      "type": "object",
+      "required": ["id", "source", "ar", "derived", "refs", "proposed", "issues", "review_status"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^a\\d{2}$", "description": "Sequential in PDF order (a01 = PDF page 2). Proposed identifier; museum numbers are not unique across museums." },
+        "source": {
+          "type": "object",
+          "required": ["pdf_page", "sequence"],
+          "additionalProperties": false,
+          "properties": { "pdf_page": { "type": "integer", "minimum": 2 }, "sequence": { "type": "integer", "minimum": 1 } }
+        },
+        "ar": {
+          "type": "object",
+          "required": ["name", "current_city", "museum", "date", "museum_number", "materials_techniques", "dimensions", "period_dynasty", "provenance", "description"],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "$ref": "#/$defs/arText" },
+            "current_city": { "$ref": "#/$defs/arText" },
+            "museum": { "$ref": "#/$defs/arText" },
+            "date": { "$ref": "#/$defs/arText" },
+            "museum_number": { "$ref": "#/$defs/arText" },
+            "materials_techniques": { "$ref": "#/$defs/arText" },
+            "dimensions": { "$ref": "#/$defs/arText" },
+            "period_dynasty": { "$ref": "#/$defs/arText" },
+            "provenance": { "$ref": "#/$defs/arText" },
+            "description": { "$ref": "#/$defs/arText" }
+          }
+        },
+        "derived": {
+          "type": "object",
+          "required": ["museum_number", "date", "dimensions", "period_key_as_written", "dynasties", "ruler_ar", "discovery_year"],
+          "additionalProperties": false,
+          "properties": {
+            "museum_number": {
+              "type": "object",
+              "required": ["prefix", "number", "space_after_prefix"],
+              "additionalProperties": false,
+              "properties": {
+                "prefix": { "type": ["string", "null"], "description": "Letters before the number as written (JE, CG, EA, GRM, ÄM, J, j.). null when the number has no prefix." },
+                "number": { "type": "string" },
+                "space_after_prefix": { "type": "boolean" }
+              }
+            },
+            "date": {
+              "type": "object",
+              "required": ["numbers_as_written", "range_min", "range_max", "era", "era_marker_ar", "era_stated", "century"],
+              "additionalProperties": false,
+              "properties": {
+                "numbers_as_written": { "type": "array", "items": { "type": "integer" }, "description": "Numbers in the logical (typed) order of the Arabic string. Order of the two ends is NOT consistent across the document, so do not infer start/end from it." },
+                "range_min": { "type": ["integer", "null"], "description": "Smaller of the written numbers, as a plain number (before applying the era)." },
+                "range_max": { "type": ["integer", "null"] },
+                "era": { "enum": ["BCE", "CE", null], "description": "BCE when the cell says قبل الميلاد / ق.م / قبل ميلادي; CE for الميلادي; null when no marker is written." },
+                "era_marker_ar": { "type": ["string", "null"] },
+                "era_stated": { "type": "boolean" },
+                "century": { "type": ["integer", "null"], "description": "Only when the cell gives a century instead of years." }
+              }
+            },
+            "dimensions": {
+              "type": "object",
+              "required": ["height_cm", "width_cm", "unlabeled_cm", "approximate", "unit_ar"],
+              "additionalProperties": false,
+              "properties": {
+                "height_cm": { "type": ["number", "null"], "description": "From الارتفاع / ارتفاع." },
+                "width_cm": { "type": ["number", "null"], "description": "From العرض." },
+                "unlabeled_cm": { "type": ["number", "null"], "description": "A bare measurement with no label (PDF page 19)." },
+                "approximate": { "type": "boolean", "description": "True when the cell says حوالي or التقريبي." },
+                "unit_ar": { "const": "سم" }
+              }
+            },
+            "period_key_as_written": { "enum": ["old_kingdom", "new_kingdom", "late_period", "ptolemaic", "roman", null], "description": "Read directly from the period words in the cell, even where they contradict the dynasty (see issues)." },
+            "dynasties": { "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 31 } },
+            "ruler_ar": { "type": ["string", "null"], "description": "Ruler named in the period cell (3 records)." },
+            "discovery_year": { "type": ["integer", "null"], "description": "Year after عام in the find-place cell, digits normalised to Western." }
+          }
+        },
+        "refs": {
+          "type": "object",
+          "required": ["museum_id", "city_id"],
+          "additionalProperties": false,
+          "properties": {
+            "museum_id": { "type": "string", "pattern": "^m\\d{2}$" },
+            "city_id": { "type": "string", "pattern": "^c\\d{2}$" }
+          }
+        },
+        "proposed": {
+          "type": "object",
+          "required": ["category_id", "category_confidence", "object_type", "object_type_basis"],
+          "additionalProperties": false,
+          "properties": {
+            "category_id": { "type": "string", "pattern": "^cat\\d{2}$" },
+            "category_confidence": { "enum": ["high", "medium"] },
+            "object_type": { "enum": ["statue", "head", "bust", "block_statue", "stela", "mummy", "papyrus"] },
+            "object_type_basis": {
+              "type": "object",
+              "required": ["field", "quote"],
+              "additionalProperties": false,
+              "properties": { "field": { "enum": ["name", "description"] }, "quote": { "type": "string" } }
+            }
+          }
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["code", "severity", "field", "quote", "note"],
+            "additionalProperties": false,
+            "properties": {
+              "code": { "type": "string" },
+              "severity": { "enum": ["conflict", "suspected_typo", "missing", "inconsistent", "ambiguous", "info"] },
+              "field": { "oneOf": [{ "$ref": "#/$defs/fieldKey" }, { "type": "null" }] },
+              "quote": { "type": ["string", "null"], "description": "Exact substring of ar[field] the note refers to." },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        "review_status": { "enum": ["unreviewed", "approved", "needs_owner_input"] }
+      }
+    }
+  }
+}

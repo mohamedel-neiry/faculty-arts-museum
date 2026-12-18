@@ -1,0 +1,271 @@
+{
+  "apStudioEyebrow": {
+    "en": "Visitor preferences",
+    "ar": "تفضيلات الزائر",
+    "description": "Appearance Studio: eyebrow above the title."
+  },
+  "apStudioLead": {
+    "en": "Try a look and watch it in the live preview. The museum keeps your saved appearance until you choose Apply.",
+    "ar": "جرّب مظهرًا وشاهده في المعاينة المباشرة. يحتفظ المتحف بمظهرك المحفوظ حتى تختار «تطبيق».",
+    "description": "Appearance Studio: lead paragraph (draft and Apply)."
+  },
+  "apStudioPreviewTitle": {
+    "en": "Live preview",
+    "ar": "معاينة مباشرة",
+    "description": "Appearance Studio: title of the live preview panel."
+  },
+  "apStudioPreviewHint": {
+    "en": "Real museum components drawn with the appearance you are trying.",
+    "ar": "مكوّنات حقيقية من المتحف مرسومة بالمظهر الذي تجرّبه.",
+    "description": "Appearance Studio: explains that the preview uses the real components."
+  },
+  "apStudioPreviewSemantics": {
+    "en": "Live preview of {style}, {direction}",
+    "ar": "معاينة مباشرة لنمط {style}، {direction}",
+    "description": "Screen-reader label of the live preview.",
+    "placeholders": {
+      "style": {
+        "type": "String"
+      },
+      "direction": {
+        "type": "String"
+      }
+    }
+  },
+  "apStudioPreviewVariantLabel": {
+    "en": "Preview in",
+    "ar": "عاين في",
+    "description": "Appearance Studio: label of the light/dark/midnight switch of the preview only."
+  },
+  "apStudioShowPreview": {
+    "en": "Show preview",
+    "ar": "أظهر المعاينة",
+    "description": "Appearance Studio (phone): expands the live preview."
+  },
+  "apStudioHidePreview": {
+    "en": "Hide preview",
+    "ar": "أخفِ المعاينة",
+    "description": "Appearance Studio (phone): collapses the live preview."
+  },
+  "apStudioApply": {
+    "en": "Apply",
+    "ar": "تطبيق",
+    "description": "Appearance Studio: applies and saves the draft appearance."
+  },
+  "apStudioDiscard": {
+    "en": "Discard changes",
+    "ar": "تجاهل التغييرات",
+    "description": "Appearance Studio: returns the draft to the saved appearance."
+  },
+  "apStudioUnsaved": {
+    "en": "Unapplied changes. The museum still shows your saved appearance.",
+    "ar": "تغييرات غير مطبّقة. ما زال المتحف يعرض مظهرك المحفوظ.",
+    "description": "Appearance Studio: the draft differs from the saved appearance."
+  },
+  "apStudioSaved": {
+    "en": "The preview shows your saved appearance.",
+    "ar": "تعرض المعاينة مظهرك المحفوظ.",
+    "description": "Appearance Studio: the draft equals the saved appearance."
+  },
+  "apStudioApplied": {
+    "en": "Appearance applied and saved in this browser.",
+    "ar": "طُبِّق المظهر وحُفظ في هذا المتصفح.",
+    "description": "Appearance Studio: confirmation after Apply."
+  },
+  "apStudioRestored": {
+    "en": "Recommended appearance restored.",
+    "ar": "استُعيد المظهر المُوصى به.",
+    "description": "Appearance Studio: confirmation after restoring the recommended appearance."
+  },
+  "apStudioRestoreHint": {
+    "en": "Restoring applies Natural Calm with natural colours and clear glass at once.",
+    "ar": "تُطبِّق الاستعادة فورًا نمط «هدوء طبيعي» بألوان طبيعية وزجاج صافٍ.",
+    "description": "Appearance Studio: what the restore button does."
+  },
+  "apStudioDirectionHint": {
+    "en": "Keeps your style and changes its colour family.",
+    "ar": "يحتفظ بالنمط ويغيّر عائلة ألوانه.",
+    "description": "Appearance Studio: hint under the colour direction choice."
+  },
+  "apStudioCustomiseTitle": {
+    "en": "Colours",
+    "ar": "الألوان",
+    "description": "Appearance Studio: title of the curated colour customisation panel."
+  },
+  "apStudioCustomiseHint": {
+    "en": "Curated choices only. Text contrast is checked and adjusted automatically for every combination.",
+    "ar": "خيارات منتقاة فقط. يُفحص تباين النص ويُضبط تلقائيًا في كل تركيبة.",
+    "description": "Appearance Studio: explains the safe colour constraints."
+  },
+  "apStudioGlassTitle": {
+    "en": "Liquid glass",
+    "ar": "الزجاج السائل",
+    "description": "Appearance Studio: title of the glass panel."
+  },
+  "apStudioClarityHint": {
+    "en": "Clear lets the museum show through like clean water; Frosted diffuses the light more.",
+    "ar": "«صافٍ» يُظهر المتحف من خلفه كالماء النقي، و«مُصنفَر» ينشر الضوء أكثر.",
+    "description": "Appearance Studio: hint of the glass transparency control."
+  },
+  "apStudioIntensityHint": {
+    "en": "Strength of the rim light and the soft highlights on the glass.",
+    "ar": "قوة الحافة المضيئة واللمعات الخفيفة على الزجاج.",
+    "description": "Appearance Studio: hint of the glass reflections control."
+  },
+  "apStudioReduceTransparencyNote": {
+    "en": "Reduce transparency is on, so glass is drawn nearly opaque. Turn it off in Settings to see these choices fully.",
+    "ar": "خيار «تقليل الشفافية» مُفعَّل، لذا يُرسم الزجاج شبه معتم. أوقفه من الإعدادات لترى هذه الخيارات كاملة.",
+    "description": "Appearance Studio: reduce transparency overrides the glass preferences."
+  },
+  "apStudioThemeNote": {
+    "en": "Light, dark, midnight or system theme is chosen in Settings. The switch above changes the preview only.",
+    "ar": "تُختار السمة (فاتحة أو داكنة أو منتصف الليل أو النظام) من الإعدادات. المفتاح أعلاه يغيّر المعاينة فقط.",
+    "description": "Appearance Studio: where the theme is chosen; the preview switch is preview-only."
+  },
+  "apStudioBackToSettings": {
+    "en": "All settings",
+    "ar": "كل الإعدادات",
+    "description": "Appearance Studio: link back to the Settings page."
+  },
+  "apStudioSampleTitle": {
+    "en": "Reading on glass",
+    "ar": "القراءة على الزجاج",
+    "description": "Live preview: heading of the text sample panel (interface sample, not catalogue content)."
+  },
+  "apStudioSampleBody": {
+    "en": "Text on crystal glass stays readable in every style.",
+    "ar": "يبقى النص على الزجاج الشفاف مقروءًا في كل نمط.",
+    "description": "Live preview: body of the text sample panel."
+  },
+  "apStudioSampleMuted": {
+    "en": "Secondary text",
+    "ar": "نص ثانوي",
+    "description": "Live preview: muted text sample."
+  },
+  "apStudioSamplePrimary": {
+    "en": "View details",
+    "ar": "عرض التفاصيل",
+    "description": "Live preview: sample primary button."
+  },
+  "apStudioSampleSecondary": {
+    "en": "Save to favourites",
+    "ar": "حفظ في المفضلة",
+    "description": "Live preview: sample secondary button."
+  },
+  "apStudioSampleChipAll": {
+    "en": "All",
+    "ar": "الكل",
+    "description": "Live preview: sample selected chip."
+  },
+
+  "stgExperienceHint": {
+    "en": "Changes the layouts and the way you browse. Your place in the museum is kept.",
+    "ar": "يغيّر التخطيطات وطريقة التصفّح، مع الاحتفاظ بمكانك في المتحف.",
+    "description": "Settings: hint of the experience mode group."
+  },
+  "stgAppearanceHint": {
+    "en": "Five styles, two colour directions, curated colours and liquid-glass preferences, with a live preview.",
+    "ar": "خمسة أنماط واتجاهان للألوان وألوان منتقاة وتفضيلات الزجاج السائل، مع معاينة مباشرة.",
+    "description": "Settings: hint of the appearance summary group."
+  },
+  "stgAppearanceGlass": {
+    "en": "Glass: {clarity}",
+    "ar": "الزجاج: {clarity}",
+    "description": "Settings: appearance summary, current glass transparency.",
+    "placeholders": {
+      "clarity": {
+        "type": "String"
+      }
+    }
+  },
+  "stgAppearanceAccent": {
+    "en": "Accent: {accent}",
+    "ar": "التمييز: {accent}",
+    "description": "Settings: appearance summary, current accent colour.",
+    "placeholders": {
+      "accent": {
+        "type": "String"
+      }
+    }
+  },
+  "stgImagesHintEditorial": {
+    "en": "Large images balanced with the artifact's information.",
+    "ar": "صور كبيرة متوازنة مع معلومات القطعة.",
+    "description": "Settings: hint of the large editorial image option."
+  },
+  "stgImagesHintDominant": {
+    "en": "Images fill most of the screen, with less text around them.",
+    "ar": "تملأ الصور معظم الشاشة مع نص أقل حولها.",
+    "description": "Settings: hint of the very large image option."
+  },
+  "stgImagesNote": {
+    "en": "Fullscreen viewing stays available at either size. Photographs are still being prepared, and every image area says so.",
+    "ar": "يبقى العرض بملء الشاشة متاحًا في الحجمين. صور القطع قيد الإعداد، وكل مساحة صورة تُشير إلى ذلك.",
+    "description": "Settings: note under the image size control (honest about missing photographs)."
+  },
+  "stgTextSizeHint": {
+    "en": "Applies to the whole museum, together with your device's text size.",
+    "ar": "يُطبَّق على المتحف كله مع حجم النص في جهازك.",
+    "description": "Settings: hint of the text size control."
+  },
+  "stgReadingTitle": {
+    "en": "Reading preferences",
+    "ar": "تفضيلات القراءة",
+    "description": "Settings: reading preferences group title."
+  },
+  "stgReadingHint": {
+    "en": "Used by reading mode on artifact pages.",
+    "ar": "يستخدمها وضع القراءة في صفحات القطع.",
+    "description": "Settings: hint of the reading preferences group."
+  },
+  "stgReadingScaleLabel": {
+    "en": "Reading text size",
+    "ar": "حجم نص القراءة",
+    "description": "Settings: label of the reading text scale slider."
+  },
+  "stgReadingScaleValue": {
+    "en": "{percent}%",
+    "ar": "{percent}٪",
+    "description": "Settings: value of the reading text scale in percent.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "stgReadingSample": {
+    "en": "A comfortable reading width, a clear hierarchy and calm spacing.",
+    "ar": "عرض قراءة مريح وتسلسل واضح وتباعد هادئ.",
+    "description": "Settings: sample sentence showing the reading preferences (interface text)."
+  },
+  "stgRestoreDefaults": {
+    "en": "Restore default preferences",
+    "ar": "استعادة التفضيلات الافتراضية",
+    "description": "Settings: button that restores every visitor preference except the language."
+  },
+  "stgRestoreDefaultsTitle": {
+    "en": "Restore default preferences?",
+    "ar": "استعادة التفضيلات الافتراضية؟",
+    "description": "Settings: confirmation dialog title."
+  },
+  "stgRestoreDefaultsBody": {
+    "en": "Experience mode, appearance, theme, image size, text size, reading and accessibility preferences return to their defaults. Your language is kept.",
+    "ar": "يعود وضع التجربة والمظهر والسمة وحجم الصور وحجم النص وتفضيلات القراءة وإمكانية الوصول إلى إعداداتها الافتراضية. وتبقى لغتك كما هي.",
+    "description": "Settings: confirmation dialog message."
+  },
+  "stgRestoreDefaultsConfirm": {
+    "en": "Restore",
+    "ar": "استعادة",
+    "description": "Settings: confirmation dialog confirm button."
+  },
+  "stgRestoreDefaultsDone": {
+    "en": "Default preferences restored.",
+    "ar": "استُعيدت التفضيلات الافتراضية.",
+    "description": "Settings: confirmation after restoring defaults."
+  },
+  "stgHighContrastHint": {
+    "en": "Raises text contrast to at least 7:1 in every style.",
+    "ar": "يرفع تباين النص إلى 7:1 على الأقل في كل نمط.",
+    "description": "Settings: hint of the high-contrast text switch."
+  }
+}

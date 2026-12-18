@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>المتحف الرقمي — كلية الآداب، جامعة كفر الشيخ</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500&amp;family=Inter:wght@400;500&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed-dim": "#e9c07b",
+            "on-tertiary-fixed-variant": "#574237",
+            "primary": "#001a16",
+            "on-secondary": "#ffffff",
+            "surface": "#fff8f2",
+            "inverse-on-surface": "#ffefd6",
+            "background": "#fff8f2",
+            "tertiary": "#221209",
+            "on-secondary-container": "#795a1f",
+            "surface-container-high": "#f9e6c7",
+            "on-primary-fixed-variant": "#2a4d47",
+            "on-background": "#241a07",
+            "on-primary": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "surface-tint": "#42655f",
+            "error-container": "#ffdad6",
+            "error": "#ba1a1a",
+            "inverse-surface": "#3a2f1a",
+            "on-secondary-fixed-variant": "#5d4206",
+            "secondary": "#78591e",
+            "surface-dim": "#ebd8ba",
+            "on-error": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "primary-fixed": "#c5eae2",
+            "on-surface-variant": "#414846",
+            "outline": "#717976",
+            "secondary-fixed": "#ffdea9",
+            "outline-variant": "#c1c8c5",
+            "on-tertiary-fixed": "#28180e",
+            "primary-container": "#0b302b",
+            "primary-fixed-dim": "#a9cec6",
+            "on-primary-container": "#759992",
+            "surface-container-highest": "#f3e0c2",
+            "on-surface": "#241a07",
+            "secondary-container": "#fed48d",
+            "tertiary-container": "#39261c",
+            "surface-bright": "#fff8f2",
+            "surface-container-low": "#fff2e0",
+            "on-secondary-fixed": "#271900",
+            "tertiary-fixed-dim": "#dfc0b1",
+            "inverse-primary": "#a9cec6",
+            "surface-container": "#ffebcd",
+            "on-primary-fixed": "#00201c",
+            "on-error-container": "#93000a",
+            "surface-variant": "#f3e0c2",
+            "on-tertiary-container": "#a78c7e",
+            "tertiary-fixed": "#fcdccc"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Manrope"
+            ],
+            "display": [
+              "Manrope"
+            ],
+            "body": [
+              "Inter"
+            ],
+            "label": [
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .font-cairo {
+      font-family: 'Cairo', sans-serif;
+    }
+    .font-ibm-arabic {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+    }
+    .font-latin {
+      font-family: 'Inter', 'Manrope', sans-serif;
+    }
+
+    @keyframes vitrineFadeRise {
+      0% {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes subtleProgress {
+      0% {
+        transform: translateX(65%);
+      }
+      50% {
+        transform: translateX(-15%);
+      }
+      100% {
+        transform: translateX(-110%);
+      }
+    }
+
+    .animate-vitrine {
+      animation: vitrineFadeRise 900ms cubic-bezier(0.05, 0.7, 0.1, 1) forwards;
+    }
+
+    .animate-vitrine-delayed {
+      opacity: 0;
+      animation: vitrineFadeRise 900ms cubic-bezier(0.05, 0.7, 0.1, 1) 180ms forwards;
+    }
+
+    .animate-progress-segment {
+      animation: subtleProgress 2.8s cubic-bezier(0.2, 0, 0, 1) infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-vitrine,
+      .animate-vitrine-delayed {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+      .animate-progress-segment {
+        animation: none;
+        transform: translateX(0);
+      }
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen w-full bg-[#09231F] flex items-center justify-center antialiased selection:bg-secondary-fixed-dim/20 selection:text-[#FAF3E8]">
+<main class="relative w-full max-w-[390px] min-h-screen sm:min-h-[844px] sm:h-[844px] overflow-hidden flex flex-col justify-between px-6 py-12" style="background: linear-gradient(180deg, #09231F 0%, #0B302B 100%);">
+<!-- Faint warm gold light pool (<= 10% opacity) -->
+<div aria-hidden="true" class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[340px] h-[340px] rounded-full" style="background: radial-gradient(circle, rgba(198, 160, 94, 0.085) 0%, rgba(198, 160, 94, 0.025) 45%, rgba(11, 48, 43, 0) 75%);"></div>
+<!-- Top spacer for quiet luxury breathing room -->
+<div aria-hidden="true" class="h-8"></div>
+<!-- Centre: Tall hairline architectural arch + glass vitrine -->
+<section class="relative flex-1 flex items-center justify-center my-4 animate-vitrine">
+<!-- Outer tall hairline architectural arch (gold 12%) -->
+<div class="relative w-full max-w-[304px] h-[440px] rounded-t-[152px] rounded-b-[24px] p-3 flex items-center justify-center" style="border: 1px solid rgba(198, 160, 94, 0.12);">
+<!-- Inner natural liquid glass vitrine (deep green 50% + blur, hairline gold 18%) -->
+<div class="w-full h-full rounded-t-[140px] rounded-b-[16px] flex flex-col items-center justify-center px-6 text-center backdrop-blur-[28px]" style="
+            background-color: rgba(11, 48, 43, 0.50);
+            border: 1px solid rgba(198, 160, 94, 0.18);
+            box-shadow: 0 24px 48px -12px rgba(4, 15, 13, 0.45);
+          ">
+<!-- Thin gold sun-disk circle emblem containing a doorway outline -->
+<div aria-hidden="true" class="mb-8 flex items-center justify-center">
+<svg fill="none" height="72" viewbox="0 0 72 72" width="72" xmlns="http://www.w3.org/2000/svg">
+<!-- Sun-disk circle -->
+<circle cx="36" cy="36" r="31" stroke="#C6A05E" stroke-opacity="0.85" stroke-width="1"></circle>
+<!-- Subtle inner horizon line -->
+<line stroke="#C6A05E" stroke-opacity="0.4" stroke-width="0.75" x1="16" x2="56" y1="52" y2="52"></line>
+<!-- Architectural doorway outline -->
+<path d="M27 52V31C27 26.0294 31.0294 22 36 22C40.9706 22 45 26.0294 45 31V52" stroke="#C6A05E" stroke-linecap="round" stroke-width="1.15"></path>
+<!-- Inner lintel step -->
+<path d="M31 52V33C31 30.2386 33.2386 28 36 28C38.7614 28 41 30.2386 41 33V52" stroke="#C6A05E" stroke-opacity="0.55" stroke-width="0.75"></path>
+</svg>
+</div>
+<!-- Title -->
+<h1 class="font-cairo font-bold text-[40px] leading-[1.35] text-[#FAF3E8] mb-3">
+            المتحف الرقمي
+          </h1>
+<!-- Subtitle -->
+<p class="font-ibm-arabic font-normal text-[15px] leading-[1.7] mb-5" style="color: rgba(234, 215, 185, 0.75);">
+            كلية الآداب — جامعة كفر الشيخ
+          </p>
+<!-- Hairline divider -->
+<div aria-hidden="true" class="w-10 h-px mb-5" style="background-color: rgba(198, 160, 94, 0.28);"></div>
+<!-- Tiny English line -->
+<p class="font-latin font-medium text-[11px] leading-[1.4] tracking-[0.04em]" dir="ltr" lang="en" style="color: rgba(234, 215, 185, 0.6);">
+            Digital Museum · Faculty of Arts, Kafrelsheikh University
+          </p>
+</div>
+</div>
+</section>
+<!-- Bottom: Hairline progress track with short gold segment & caption -->
+<footer class="w-full max-w-[260px] mx-auto pb-2 flex flex-col items-center gap-3.5 animate-vitrine-delayed">
+<div aria-label="جارٍ تهيئة المعرض" aria-valuetext="جارٍ تهيئة المعرض" class="relative w-full h-[1px] overflow-hidden rounded-full" role="progressbar" style="background-color: rgba(234, 215, 185, 0.16);">
+<div class="absolute top-0 right-0 h-full w-16 rounded-full animate-progress-segment" style="background-color: #C6A05E;"></div>
+</div>
+<p class="font-ibm-arabic text-[12px] leading-[1.6]" style="color: rgba(234, 215, 185, 0.75);">
+        جارٍ تهيئة المعرض…
+      </p>
+</footer>
+</main>
+</body></html>

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html class="light" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>المظهر · المتحف الرقمي · كلية الآداب</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=Inter:wght@400;500&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed": "#c5eae2",
+            "primary": "#001a16",
+            "tertiary": "#221209",
+            "primary-fixed-dim": "#a9cec6",
+            "outline": "#717976",
+            "secondary-container": "#fed48d",
+            "surface-container-highest": "#f3e0c2",
+            "on-tertiary-fixed-variant": "#574237",
+            "error-container": "#ffdad6",
+            "on-tertiary": "#ffffff",
+            "surface-dim": "#ebd8ba",
+            "on-secondary-fixed-variant": "#5d4206",
+            "on-error": "#ffffff",
+            "surface-tint": "#42655f",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed": "#28180e",
+            "secondary-fixed": "#ffdea9",
+            "surface-container-lowest": "#ffffff",
+            "surface": "#fff8f2",
+            "on-surface": "#241a07",
+            "on-secondary-container": "#795a1f",
+            "surface-variant": "#f3e0c2",
+            "secondary": "#78591e",
+            "background": "#fff8f2",
+            "inverse-on-surface": "#ffefd6",
+            "tertiary-fixed": "#fcdccc",
+            "outline-variant": "#c1c8c5",
+            "on-surface-variant": "#414846",
+            "primary-container": "#0b302b",
+            "on-background": "#241a07",
+            "surface-bright": "#fff8f2",
+            "tertiary-fixed-dim": "#dfc0b1",
+            "inverse-primary": "#a9cec6",
+            "on-primary-fixed-variant": "#2a4d47",
+            "error": "#ba1a1a",
+            "surface-container": "#ffebcd",
+            "on-error-container": "#93000a",
+            "on-tertiary-container": "#a78c7e",
+            "on-secondary-fixed": "#271900",
+            "on-primary-container": "#759992",
+            "surface-container-low": "#fff2e0",
+            "on-primary-fixed": "#00201c",
+            "tertiary-container": "#39261c",
+            "on-primary": "#ffffff",
+            "inverse-surface": "#3a2f1a",
+            "secondary-fixed-dim": "#e9c07b",
+            "surface-container-high": "#f9e6c7"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Cairo",
+              "Manrope"
+            ],
+            "display": [
+              "Cairo",
+              "Manrope"
+            ],
+            "body": [
+              "IBM Plex Sans Arabic",
+              "Inter"
+            ],
+            "label": [
+              "IBM Plex Sans Arabic",
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+    }
+    h1, h2, h3, .font-headline {
+      font-family: 'Cairo', 'Manrope', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .liquid-glass {
+      box-shadow: 0 20px 44px -16px rgba(73, 53, 42, 0.08), inset 0 1px 0 0 rgba(255, 255, 255, 0.72);
+    }
+    .liquid-glass-elevated {
+      box-shadow: 0 24px 56px -14px rgba(11, 48, 43, 0.10), inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 9999px;
+      background: rgba(113, 121, 118, 0.22);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 20px;
+      width: 20px;
+      border-radius: 9999px;
+      background: #0b302b;
+      border: 2px solid #fff8f2;
+      margin-top: -7px;
+      box-shadow: 0 4px 10px rgba(11, 48, 43, 0.25);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen relative overflow-x-hidden selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Soft Organic Natural Calm Backdrop -->
+<div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+<div class="absolute -top-40 right-1/4 w-[760px] h-[760px] rounded-full bg-surface-container-low/80 blur-3xl"></div>
+<div class="absolute top-1/3 -left-32 w-[640px] h-[640px] rounded-full bg-primary-fixed/25 blur-3xl"></div>
+<div class="absolute -bottom-48 right-1/3 w-[820px] h-[620px] rounded-full bg-surface-container/50 blur-3xl"></div>
+</div>
+<!-- Top Navigation Bar (Shared Component: TopNavBar) -->
+<header class="sticky top-4 z-50 flex justify-between items-center w-full max-w-7xl mx-auto px-6 py-3 bg-surface/70 dark:bg-primary-container/50 backdrop-blur-xl rounded-2xl mt-4 mx-auto border border-outline-variant/30 dark:border-secondary/20 shadow-lg liquid-glass">
+<div class="flex items-center gap-8">
+<a class="text-lg font-headline font-bold text-primary dark:text-inverse-on-surface tracking-tight" href="#">
+        المتحف الرقمي · كلية الآداب
+      </a>
+<nav class="hidden md:flex items-center gap-2">
+<a class="px-3.5 py-1.5 text-sm font-medium text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-secondary hover:bg-surface-container-low/50 dark:hover:bg-primary/30 rounded-xl transition-all duration-300 active:scale-95 transition-all duration-150" href="#">الرئيسية</a>
+<a class="px-3.5 py-1.5 text-sm font-medium text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-secondary hover:bg-surface-container-low/50 dark:hover:bg-primary/30 rounded-xl transition-all duration-300 active:scale-95 transition-all duration-150" href="#">المجموعة</a>
+<a class="px-3.5 py-1.5 text-sm font-medium text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-secondary hover:bg-surface-container-low/50 dark:hover:bg-primary/30 rounded-xl transition-all duration-300 active:scale-95 transition-all duration-150" href="#">المفضلة</a>
+</nav>
+</div>
+<div class="flex items-center gap-1.5">
+<button aria-label="بحث" class="w-10 h-10 flex items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-secondary hover:bg-surface-container-low/50 dark:hover:bg-primary/30 rounded-xl transition-all duration-300 active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</button>
+<button aria-label="الوضع" class="w-10 h-10 flex items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-secondary hover:bg-surface-container-low/50 dark:hover:bg-primary/30 rounded-xl transition-all duration-300 active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]">dark_mode</span>
+</button>
+<button aria-label="الإعدادات" class="w-10 h-10 flex items-center justify-center text-primary dark:text-secondary bg-surface-container-low/70 rounded-xl transition-all duration-300 active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-7xl mx-auto px-6 pt-10 pb-16">
+<!-- Page Header -->
+<div class="mb-8">
+<h1 class="text-3xl md:text-4xl font-headline font-bold text-primary tracking-tight">المظهر</h1>
+</div>
+<!-- Two-Column Layout (RTL: Start = Right, End = Left) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- START SIDE (Right Column): Controls -->
+<section class="lg:col-span-7 space-y-6">
+<!-- Group 1: نمط المظهر -->
+<div class="bg-surface-container-lowest/45 backdrop-blur-md rounded-2xl p-6 border border-outline-variant/35 liquid-glass">
+<h2 class="text-base font-headline font-bold text-primary mb-4">نمط المظهر</h2>
+<div class="grid grid-cols-2 sm:grid-cols-5 gap-3" id="style-presets">
+<!-- Selected: هادئ طبيعي -->
+<button class="preset-card group text-right p-2.5 rounded-xl bg-surface-container-lowest/75 border-2 border-surface-tint transition-all duration-200 active:scale-95" data-preset="natural" type="button">
+<div class="h-14 rounded-lg bg-surface-container-low border border-outline-variant/30 mb-2.5 p-2 flex flex-col justify-between overflow-hidden">
+<div class="w-6 h-1.5 rounded-full bg-surface-tint/70"></div>
+<div class="w-full h-5 rounded bg-surface-container-lowest/80 border border-outline-variant/25"></div>
+</div>
+<span class="block text-xs font-medium text-primary">هادئ طبيعي</span>
+</button>
+<button class="preset-card group text-right p-2.5 rounded-xl bg-surface-container-lowest/40 border border-outline-variant/30 hover:border-outline-variant/70 transition-all duration-200 active:scale-95" data-preset="soft" type="button">
+<div class="h-14 rounded-lg bg-surface-bright border border-outline-variant/25 mb-2.5 p-2 flex flex-col justify-between overflow-hidden">
+<div class="w-6 h-1.5 rounded-full bg-outline/50"></div>
+<div class="w-full h-5 rounded bg-surface-container-lowest/90 border border-outline-variant/20"></div>
+</div>
+<span class="block text-xs font-medium text-on-surface-variant">بسيط ناعم</span>
+</button>
+<button class="preset-card group text-right p-2.5 rounded-xl bg-surface-container-lowest/40 border border-outline-variant/30 hover:border-outline-variant/70 transition-all duration-200 active:scale-95" data-preset="botanical" type="button">
+<div class="h-14 rounded-lg bg-primary-fixed/35 border border-primary-fixed-dim/50 mb-2.5 p-2 flex flex-col justify-between overflow-hidden">
+<div class="w-6 h-1.5 rounded-full bg-primary-container/70"></div>
+<div class="w-full h-5 rounded bg-surface-container-lowest/70 border border-primary-fixed-dim/40"></div>
+</div>
+<span class="block text-xs font-medium text-on-surface-variant">نباتي</span>
+</button>
+<button class="preset-card group text-right p-2.5 rounded-xl bg-surface-container-lowest/40 border border-outline-variant/30 hover:border-outline-variant/70 transition-all duration-200 active:scale-95" data-preset="heritage" type="button">
+<div class="h-14 rounded-lg bg-surface-container-high border border-secondary-fixed-dim/50 mb-2.5 p-2 flex flex-col justify-between overflow-hidden">
+<div class="w-6 h-1.5 rounded-full bg-secondary/70"></div>
+<div class="w-full h-5 rounded bg-surface-container-lowest/75 border border-secondary-fixed-dim/40"></div>
+</div>
+<span class="block text-xs font-medium text-on-surface-variant">تراث دافئ</span>
+</button>
+<button class="preset-card group text-right p-2.5 rounded-xl bg-surface-container-lowest/40 border border-outline-variant/30 hover:border-outline-variant/70 transition-all duration-200 active:scale-95" data-preset="midnight" type="button">
+<div class="h-14 rounded-lg bg-primary-container border border-on-primary-container/30 mb-2.5 p-2 flex flex-col justify-between overflow-hidden">
+<div class="w-6 h-1.5 rounded-full bg-secondary-container/80"></div>
+<div class="w-full h-5 rounded bg-primary/60 border border-on-primary-container/25"></div>
+</div>
+<span class="block text-xs font-medium text-on-surface-variant">منتصف الليل الهادئ</span>
+</button>
+</div>
+</div>
+<!-- Group 2 & Group 3: اتجاه الألوان + السمة -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Group 2: اتجاه الألوان -->
+<div class="bg-surface-container-lowest/45 backdrop-blur-md rounded-2xl p-6 border border-outline-variant/35 liquid-glass">
+<h2 class="text-base font-headline font-bold text-primary mb-4">اتجاه الألوان</h2>
+<div class="grid grid-cols-2 gap-1.5 p-1.5 rounded-xl bg-surface-container-low/70 border border-outline-variant/25" id="color-direction">
+<button class="seg-btn active px-3 py-2.5 rounded-lg text-xs font-medium bg-surface-container-lowest text-primary shadow-sm transition-all duration-200" type="button">
+                ألوان طبيعية هادئة
+              </button>
+<button class="seg-btn px-3 py-2.5 rounded-lg text-xs font-medium text-on-surface-variant hover:text-primary transition-all duration-200" type="button">
+                ألوان المتحف الكلاسيكية
+              </button>
+</div>
+</div>
+<!-- Group 3: السمة -->
+<div class="bg-surface-container-lowest/45 backdrop-blur-md rounded-2xl p-6 border border-outline-variant/35 liquid-glass">
+<h2 class="text-base font-headline font-bold text-primary mb-4">السمة</h2>
+<div class="grid grid-cols-4 gap-1 p-1.5 rounded-xl bg-surface-container-low/70 border border-outline-variant/25" id="theme-mode">
+<button class="seg-btn px-2 py-2.5 rounded-lg text-xs font-medium text-on-surface-variant hover:text-primary transition-all duration-200" type="button">
+                النظام
+              </button>
+<button class="seg-btn active px-2 py-2.5 rounded-lg text-xs font-medium bg-surface-container-lowest text-primary shadow-sm transition-all duration-200" type="button">
+                فاتح
+              </button>
+<button class="seg-btn px-2 py-2.5 rounded-lg text-xs font-medium text-on-surface-variant hover:text-primary transition-all duration-200" type="button">
+                داكن
+              </button>
+<button class="seg-btn px-2 py-2.5 rounded-lg text-xs font-medium text-on-surface-variant hover:text-primary transition-all duration-200" type="button">
+                منتصف الليل
+              </button>
+</div>
+</div>
+</div>
+<!-- Group 4: لون التمييز -->
+<div class="bg-surface-container-lowest/45 backdrop-blur-md rounded-2xl p-6 border border-outline-variant/35 liquid-glass">
+<h2 class="text-base font-headline font-bold text-primary mb-4">لون التمييز</h2>
+<div class="flex flex-wrap items-center gap-4" id="accent-swatches">
+<button aria-label="أخضر مريمي هادئ" class="accent-swatch w-10 h-10 rounded-full bg-surface-tint ring-2 ring-offset-4 ring-offset-surface ring-surface-tint transition-transform duration-200 hover:scale-105" data-accent="bg-surface-tint" type="button"></button>
+<button aria-label="أخضر المتحف العميق" class="accent-swatch w-10 h-10 rounded-full bg-primary-container border border-outline-variant/30 transition-transform duration-200 hover:scale-105" data-accent="bg-primary-container" type="button"></button>
+<button aria-label="رملي دافئ" class="accent-swatch w-10 h-10 rounded-full bg-secondary-fixed-dim border border-outline-variant/30 transition-transform duration-200 hover:scale-105" data-accent="bg-secondary-fixed-dim" type="button"></button>
+<button aria-label="طيني ناعم" class="accent-swatch w-10 h-10 rounded-full bg-tertiary-fixed-dim border border-outline-variant/30 transition-transform duration-200 hover:scale-105" data-accent="bg-tertiary-fixed-dim" type="button"></button>
+<button aria-label="رمادي أردوازي" class="accent-swatch w-10 h-10 rounded-full bg-outline border border-outline-variant/30 transition-transform duration-200 hover:scale-105" data-accent="bg-outline" type="button"></button>
+<button aria-label="زيتوني هادئ" class="accent-swatch w-10 h-10 rounded-full bg-on-primary-fixed-variant border border-outline-variant/30 transition-transform duration-200 hover:scale-105" data-accent="bg-on-primary-fixed-variant" type="button"></button>
+</div>
+</div>
+<!-- Group 5: شفافية الزجاج -->
+<div class="bg-surface-container-lowest/45 backdrop-blur-md rounded-2xl p-6 border border-outline-variant/35 liquid-glass space-y-5">
+<h2 class="text-base font-headline font-bold text-primary">شفافية الزجاج</h2>
+<div class="grid grid-cols-3 gap-1.5 p-1.5 rounded-xl bg-surface-container-low/70 border border-outline-variant/25" id="glass-transparency">
+<button class="seg-btn px-3 py-2.5 rounded-lg text-xs font-medium text-on-surface-variant hover:text-primary transition-all duration-200" data-glass="clear" type="button">
+              شفاف
+            </button>
+<button class="seg-btn active px-3 py-2.5 rounded-lg text-xs font-medium bg-surface-container-lowest text-primary shadow-sm transition-all duration-200" data-glass="balanced" type="button">
+              متوازن
+            </button>
+<button class="seg-btn px-3 py-2.5 rounded-lg text-xs font-medium text-on-surface-variant hover:text-primary transition-all duration-200" data-glass="frosted" type="button">
+              مصنفر
+            </button>
+</div>
+<div class="pt-1">
+<div class="flex items-center justify-between mb-2.5">
+<label class="text-xs font-medium text-on-surface-variant" for="glass-intensity">شدة الزجاج</label>
+<span class="text-xs font-medium text-primary" id="glass-intensity-value">65%</span>
+</div>
+<input class="w-full" id="glass-intensity" max="95" min="20" type="range" value="65"/>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-wrap items-center gap-3 pt-2">
+<button class="px-7 py-3 rounded-xl bg-primary-container text-on-primary text-sm font-medium hover:bg-primary transition-all duration-200 active:scale-95 shadow-sm" type="button">
+            تطبيق
+          </button>
+<button class="px-6 py-3 rounded-xl bg-surface-container-lowest/55 backdrop-blur-md border border-outline-variant/40 text-primary text-sm font-medium hover:bg-surface-container-lowest/80 transition-all duration-200 active:scale-95 liquid-glass" id="reset-btn" type="button">
+            استعادة الإعدادات الموصى بها
+          </button>
+</div>
+</section>
+<!-- END SIDE (Left Column): Live Preview Panel -->
+<aside class="lg:col-span-5 lg:sticky lg:top-24">
+<div class="relative rounded-3xl p-6 bg-surface-container-lowest/35 backdrop-blur-md border border-outline-variant/40 liquid-glass-elevated overflow-hidden" id="live-preview-panel">
+<!-- Subtle organic light pool behind preview glass -->
+<div class="absolute -top-16 -left-16 w-48 h-48 rounded-full bg-primary-fixed/30 blur-2xl pointer-events-none"></div>
+<div class="absolute -bottom-16 -right-16 w-52 h-52 rounded-full bg-surface-container/60 blur-2xl pointer-events-none"></div>
+<div class="relative z-10 space-y-5">
+<!-- Panel Title -->
+<div class="flex items-center justify-between">
+<h2 class="text-base font-headline font-bold text-primary">معاينة مباشرة</h2>
+<span class="w-2 h-2 rounded-full bg-surface-tint"></span>
+</div>
+<!-- Glass Search Field -->
+<div class="flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-surface-container-lowest/55 backdrop-blur-sm border border-outline-variant/35 liquid-glass">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">search</span>
+<input class="w-full bg-transparent border-0 p-0 text-xs text-on-surface-variant focus:ring-0 cursor-default" readonly="" type="text" value="ابحث في المجموعة..."/>
+</div>
+<!-- Museum Artifact Card -->
+<div class="rounded-2xl p-4 bg-surface-container-lowest/50 backdrop-blur-md border border-outline-variant/35 liquid-glass space-y-4">
+<!-- Empty Arch-Shaped Niche -->
+<div class="w-full h-48 rounded-t-full rounded-b-xl bg-surface-container-low/65 border border-outline-variant/30 flex flex-col items-center justify-center p-4 text-center">
+<span class="text-xs font-medium text-on-surface-variant/85">صورة القطعة قيد الإعداد</span>
+</div>
+<!-- Artifact Metadata -->
+<div class="space-y-1 px-1">
+<h3 class="text-base font-headline font-bold text-primary">كاعبر (شيخ البلد)</h3>
+<p class="text-xs text-on-surface-variant">المتحف المصري بالتحرير</p>
+</div>
+</div>
+<!-- Preview Buttons -->
+<div class="flex items-center gap-3">
+<button class="flex-1 py-2.5 px-4 rounded-xl bg-surface-tint text-on-primary text-xs font-medium transition-colors duration-200" id="preview-primary-btn" type="button">
+                عرض التفاصيل
+              </button>
+<button class="flex-1 py-2.5 px-4 rounded-xl bg-surface-container-lowest/55 backdrop-blur-sm border border-outline-variant/35 text-primary text-xs font-medium liquid-glass" type="button">
+                حفظ في المفضلة
+              </button>
+</div>
+<!-- Mini Three-Item Tab Bar -->
+<div class="grid grid-cols-3 gap-1 p-1.5 rounded-2xl bg-surface-container-lowest/50 backdrop-blur-md border border-outline-variant/35 liquid-glass">
+<div class="flex flex-col items-center justify-center py-2 rounded-xl bg-surface-container-lowest/80 text-primary">
+<span class="material-symbols-outlined text-[18px]">home</span>
+<span class="text-[11px] font-medium mt-0.5">الرئيسية</span>
+</div>
+<div class="flex flex-col items-center justify-center py-2 rounded-xl text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">museum</span>
+<span class="text-[11px] font-medium mt-0.5">المجموعة</span>
+</div>
+<div class="flex flex-col items-center justify-center py-2 rounded-xl text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+<span class="text-[11px] font-medium mt-0.5">المفضلة</span>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<script>
+    // Interactive segmented controls
+    document.querySelectorAll('#color-direction .seg-btn, #theme-mode .seg-btn, #glass-transparency .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const parent = btn.parentElement;
+        parent.querySelectorAll('.seg-btn').forEach(b => {
+          b.classList.remove('active', 'bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+          b.classList.add('text-on-surface-variant');
+        });
+        btn.classList.add('active', 'bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+        btn.classList.remove('text-on-surface-variant');
+      });
+    });
+
+    // Interactive style preset cards
+    document.querySelectorAll('.preset-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.preset-card').forEach(c => {
+          c.classList.remove('bg-surface-container-lowest/75', 'border-2', 'border-surface-tint');
+          c.classList.add('bg-surface-container-lowest/40', 'border', 'border-outline-variant/30');
+          c.querySelector('span').classList.remove('text-primary');
+          c.querySelector('span').classList.add('text-on-surface-variant');
+        });
+        card.classList.add('bg-surface-container-lowest/75', 'border-2', 'border-surface-tint');
+        card.classList.remove('bg-surface-container-lowest/40', 'border', 'border-outline-variant/30');
+        card.querySelector('span').classList.add('text-primary');
+        card.querySelector('span').classList.remove('text-on-surface-variant');
+      });
+    });
+
+    // Interactive accent swatches
+    const previewPrimaryBtn = document.getElementById('preview-primary-btn');
+    document.querySelectorAll('.accent-swatch').forEach(swatch => {
+      swatch.addEventListener('click', () => {
+        document.querySelectorAll('.accent-swatch').forEach(s => {
+          s.classList.remove('ring-2', 'ring-offset-4', 'ring-offset-surface', 'ring-surface-tint');
+        });
+        swatch.classList.add('ring-2', 'ring-offset-4', 'ring-offset-surface', 'ring-surface-tint');
+        const accentClass = swatch.getAttribute('data-accent');
+        previewPrimaryBtn.className = `flex-1 py-2.5 px-4 rounded-xl ${accentClass} text-on-primary text-xs font-medium transition-colors duration-200`;
+      });
+    });
+
+    // Glass intensity slider
+    const slider = document.getElementById('glass-intensity');
+    const sliderValue = document.getElementById('glass-intensity-value');
+    const previewPanel = document.getElementById('live-preview-panel');
+    slider.addEventListener('input', (e) => {
+      const val = e.target.value;
+      sliderValue.textContent = `${val}%`;
+      const blurPx = Math.round((val / 100) * 20);
+      previewPanel.style.backdropFilter = `blur(${blurPx}px)`;
+    });
+  </script>
+</body></html>

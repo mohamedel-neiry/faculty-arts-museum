@@ -1,0 +1,267 @@
+{
+  "navHomePublic": {
+    "en": "Home",
+    "ar": "الرئيسية",
+    "description": "Public navigation: home page."
+  },
+  "navMore": {
+    "en": "More",
+    "ar": "المزيد",
+    "description": "Mobile navigation item that opens the remaining pages."
+  },
+  "navMenu": {
+    "en": "Menu",
+    "ar": "القائمة",
+    "description": "Tooltip of the menu button."
+  },
+  "siteName": {
+    "en": "Archaeology Educational Museum",
+    "ar": "المتحف التعليمي لقسم الآثار",
+    "description": "Short site name in the top bar."
+  },
+  "siteFullName": {
+    "en": "Archaeology Department Educational Museum — Faculty of Arts, Kafr El-Sheikh University",
+    "ar": "المتحف التعليمي لقسم الآثار - كلية الآداب - جامعة كفر الشيخ",
+    "description": "Full site name (hero, footer)."
+  },
+  "enterMuseum": {
+    "en": "Enter the Museum",
+    "ar": "ادخل المتحف",
+    "description": "Splash screen's explicit call-to-action button; the only way to leave the splash."
+  },
+  "facultyName": {
+    "en": "Faculty of Arts",
+    "ar": "كلية الآداب",
+    "description": "Faculty name."
+  },
+  "universityName": {
+    "en": "Kafr El-Sheikh University",
+    "ar": "جامعة كفر الشيخ",
+    "description": "University name."
+  },
+  "skipToContent": {
+    "en": "Skip to content",
+    "ar": "تخطَّ إلى المحتوى",
+    "description": "Keyboard skip link."
+  },
+  "fieldName": {
+    "en": "Name",
+    "ar": "اسم القطعة",
+    "description": "PDF field label 1 (Arabic exactly as printed in the PDF)."
+  },
+  "fieldCurrentCity": {
+    "en": "Current city",
+    "ar": "المدينة الحالية",
+    "description": "PDF field label 2."
+  },
+  "fieldMuseum": {
+    "en": "Museum holding the artifact",
+    "ar": "المتحف الذي يحوي القطعة",
+    "description": "PDF field label 3."
+  },
+  "fieldDate": {
+    "en": "Date",
+    "ar": "تاريخ القطعة",
+    "description": "PDF field label 4."
+  },
+  "fieldMuseumNumber": {
+    "en": "Museum number",
+    "ar": "الرقم المتحفي للقطعة",
+    "description": "PDF field label 5."
+  },
+  "fieldMaterialsTechniques": {
+    "en": "Materials and techniques",
+    "ar": "مواد وتقنيات صنع القطعة",
+    "description": "PDF field label 6."
+  },
+  "fieldDimensions": {
+    "en": "Dimensions",
+    "ar": "ابعاد القطعة",
+    "description": "PDF field label 7."
+  },
+  "fieldPeriodDynasty": {
+    "en": "Period, dynasty",
+    "ar": "الفترة ، الاسرة الحاكمة",
+    "description": "PDF field label 8."
+  },
+  "fieldProvenance": {
+    "en": "Place of manufacture or discovery",
+    "ar": "مكان صنع القطعة او العثور عليها",
+    "description": "PDF field label 9."
+  },
+  "fieldDescription": {
+    "en": "Description",
+    "ar": "وصف القطعة",
+    "description": "PDF field label 10."
+  },
+  "notProvided": {
+    "en": "Not provided",
+    "ar": "غير متوفر",
+    "description": "Shown for an empty source field. Nothing is guessed."
+  },
+  "englishNotAvailable": {
+    "en": "English translation not yet available",
+    "ar": "الترجمة الإنجليزية غير متوفرة بعد",
+    "description": "Notice when an artifact has no approved English text (spec §6)."
+  },
+  "englishNotAvailableBody": {
+    "en": "The text below is the original Arabic from the museum catalogue. English is added only when a reviewed translation is supplied; nothing is machine-translated.",
+    "ar": "النص أدناه هو النص العربي الأصلي من كتالوج المتحف. تُضاف الترجمة الإنجليزية عند توفر ترجمة مراجَعة فقط، ولا تُستخدم الترجمة الآلية.",
+    "description": "Longer explanation of the English notice."
+  },
+  "photoPending": {
+    "en": "Photograph in preparation",
+    "ar": "صورة القطعة قيد الإعداد",
+    "description": "Caption of the image placeholder. It must be clear this is not a photograph of the artifact."
+  },
+  "photoPendingSemantics": {
+    "en": "No photograph of this artifact yet",
+    "ar": "لا توجد صورة لهذه القطعة بعد",
+    "description": "Screen-reader label of the image placeholder."
+  },
+  "proposedCategory": {
+    "en": "Proposed category",
+    "ar": "تصنيف مقترح",
+    "description": "Label marking a category as a proposed, not yet approved classification."
+  },
+  "categoriesProposedNote": {
+    "en": "An initial, proposed classification. It will be reviewed by the museum.",
+    "ar": "تصنيف أولي مقترح، يخضع لمراجعة المتحف.",
+    "description": "Note explaining that categories are proposals."
+  },
+  "categoryRoyalSculpture": {
+    "en": "Royal statues and heads",
+    "ar": "تماثيل ورؤوس ملكية",
+    "description": "Category label (key royal_sculpture). Arabic exactly as proposed in the data."
+  },
+  "categoryDeities": {
+    "en": "Deities",
+    "ar": "المعبودات والآلهة",
+    "description": "Category label (key deities)."
+  },
+  "categoryPrivateIndividuals": {
+    "en": "Private individuals (priests, scribes and officials)",
+    "ar": "تماثيل الأفراد (كهنة وكتبة وموظفون)",
+    "description": "Category label (key private_individuals)."
+  },
+  "categoryFunerary": {
+    "en": "Funerary objects",
+    "ar": "آثار جنائزية",
+    "description": "Category label (key funerary)."
+  },
+  "categoryStelae": {
+    "en": "Stelae and inscriptions",
+    "ar": "لوحات ونقوش",
+    "description": "Category label (key stelae)."
+  },
+  "periodOldKingdom": {
+    "en": "Old Kingdom",
+    "ar": "الدولة القديمة",
+    "description": "Filter label for derived period old_kingdom."
+  },
+  "periodNewKingdom": {
+    "en": "New Kingdom",
+    "ar": "الدولة الحديثة",
+    "description": "Filter label for derived period new_kingdom."
+  },
+  "periodLatePeriod": {
+    "en": "Late Period",
+    "ar": "العصر المتأخر",
+    "description": "Filter label for derived period late_period."
+  },
+  "periodPtolemaic": {
+    "en": "Ptolemaic Period",
+    "ar": "العصر البطلمي",
+    "description": "Filter label for derived period ptolemaic."
+  },
+  "periodRoman": {
+    "en": "Roman Period",
+    "ar": "العصر الروماني",
+    "description": "Filter label for derived period roman."
+  },
+  "artifactCount": {
+    "en": "{count, plural, =0{No artifacts} =1{1 artifact} other{{count} artifacts}}",
+    "ar": "{count, plural, =0{لا توجد قطع} =1{قطعة واحدة} =2{قطعتان} few{{count} قطع} many{{count} قطعة} other{{count} قطعة}}",
+    "description": "Number of artifacts.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addToFavorites": {
+    "en": "Add to favorites",
+    "ar": "أضف إلى المفضلة",
+    "description": "Favorite button (not saved)."
+  },
+  "removeFromFavorites": {
+    "en": "Remove from favorites",
+    "ar": "أزل من المفضلة",
+    "description": "Favorite button (saved)."
+  },
+  "addedToFavorites": {
+    "en": "Saved to favorites",
+    "ar": "حُفظت في المفضلة",
+    "description": "Confirmation after saving."
+  },
+  "removedFromFavorites": {
+    "en": "Removed from favorites",
+    "ar": "أُزيلت من المفضلة",
+    "description": "Confirmation after removing."
+  },
+  "viewArtifact": {
+    "en": "View artifact",
+    "ar": "عرض القطعة",
+    "description": "Link to an artifact page."
+  },
+  "viewAll": {
+    "en": "View all",
+    "ar": "عرض الكل",
+    "description": "Link to a full list."
+  },
+  "exploreCollection": {
+    "en": "Explore the collection",
+    "ar": "استكشف المجموعة",
+    "description": "Main call to action."
+  },
+  "collectionLoadErrorTitle": {
+    "en": "The collection could not be loaded",
+    "ar": "تعذّر تحميل المجموعة",
+    "description": "Error state title."
+  },
+  "collectionLoadErrorBody": {
+    "en": "Please try again. If the problem continues, reload the page.",
+    "ar": "يُرجى المحاولة مرة أخرى. إذا استمرت المشكلة فأعد تحميل الصفحة.",
+    "description": "Error state body."
+  },
+  "collectionIntegrityError": {
+    "en": "The collection data failed its integrity check, so it is not shown.",
+    "ar": "لم تجتز بيانات المجموعة فحص السلامة، لذلك لا تُعرض.",
+    "description": "Shown if the bundled seed hash does not match."
+  },
+  "footerNavigationTitle": {
+    "en": "Explore",
+    "ar": "استكشف",
+    "description": "Footer column title."
+  },
+  "footerAboutTitle": {
+    "en": "The museum",
+    "ar": "المتحف",
+    "description": "Footer column title."
+  },
+  "footerSourceNote": {
+    "en": "Artifact texts are shown as written in the museum catalogue.",
+    "ar": "تُعرض نصوص القطع كما وردت في كتالوج المتحف.",
+    "description": "Footer note on content integrity."
+  },
+  "footerPreviewNote": {
+    "en": "Local preview: the collection is read from the catalogue file (integrity-checked; preliminary data under review).",
+    "ar": "معاينة محلية: تُقرأ المجموعة من ملف الكتالوج (مُتحقَّق من سلامته؛ بيانات أولية قيد المراجعة).",
+    "description": "Footer note while Firebase is not configured."
+  },
+  "backToTop": {
+    "en": "Back to top",
+    "ar": "العودة إلى الأعلى",
+    "description": "Footer button."
+  }
+}

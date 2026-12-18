@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>التصنيفات — المتحف الرقمي · كلية الآداب</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500&amp;family=Inter:wght@400;500&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary": "#78591e",
+            "on-tertiary-fixed": "#28180e",
+            "secondary-fixed": "#ffdea9",
+            "on-secondary-fixed-variant": "#5d4206",
+            "on-primary-fixed": "#00201c",
+            "primary-fixed": "#c5eae2",
+            "surface-container": "#ffebcd",
+            "surface-tint": "#42655f",
+            "secondary-container": "#fed48d",
+            "outline": "#717976",
+            "on-error-container": "#93000a",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed": "#271900",
+            "primary": "#001a16",
+            "on-tertiary-fixed-variant": "#574237",
+            "surface-variant": "#f3e0c2",
+            "outline-variant": "#c1c8c5",
+            "on-secondary-container": "#795a1f",
+            "inverse-surface": "#3a2f1a",
+            "background": "#fff8f2",
+            "tertiary-fixed-dim": "#dfc0b1",
+            "tertiary-container": "#39261c",
+            "surface-container-low": "#fff2e0",
+            "inverse-primary": "#a9cec6",
+            "surface-container-high": "#f9e6c7",
+            "surface-bright": "#fff8f2",
+            "on-surface": "#241a07",
+            "on-secondary": "#ffffff",
+            "on-primary-fixed-variant": "#2a4d47",
+            "on-primary-container": "#759992",
+            "on-tertiary-container": "#a78c7e",
+            "surface-dim": "#ebd8ba",
+            "inverse-on-surface": "#ffefd6",
+            "on-background": "#241a07",
+            "on-primary": "#ffffff",
+            "primary-container": "#0b302b",
+            "tertiary-fixed": "#fcdccc",
+            "surface": "#fff8f2",
+            "surface-container-highest": "#f3e0c2",
+            "on-surface-variant": "#414846",
+            "tertiary": "#221209",
+            "primary-fixed-dim": "#a9cec6",
+            "error": "#ba1a1a",
+            "secondary-fixed-dim": "#e9c07b",
+            "on-tertiary": "#ffffff",
+            "on-error": "#ffffff",
+            "surface-container-lowest": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": ["Cairo", "Manrope", "sans-serif"],
+            "display": ["Cairo", "Manrope", "sans-serif"],
+            "body": ["IBM Plex Sans Arabic", "Inter", "sans-serif"],
+            "label": ["IBM Plex Sans Arabic", "Inter", "sans-serif"],
+            "latin": ["Manrope", "Inter", "sans-serif"]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      background: linear-gradient(180deg, #051713 0%, #09231F 100%);
+      min-height: 100vh;
+    }
+    .vitrine-glass {
+      background: rgba(250, 243, 232, 0.045);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      box-shadow: 0 24px 48px -12px rgba(4, 15, 13, 0.65);
+    }
+    .vitrine-glass:hover {
+      transform: translateY(-2px);
+      background: rgba(250, 243, 232, 0.065);
+      box-shadow: 0 28px 56px -12px rgba(4, 15, 13, 0.8);
+    }
+    .niche-arch {
+      border-top-left-radius: 9999px;
+      border-top-right-radius: 9999px;
+      border-bottom-left-radius: 0.5rem;
+      border-bottom-right-radius: 0.5rem;
+      background: linear-gradient(180deg, rgba(11, 48, 43, 0.55) 0%, rgba(5, 23, 19, 0.85) 100%);
+    }
+  </style>
+</head>
+<body class="font-body text-inverse-on-surface antialiased selection:bg-secondary-fixed-dim/30 selection:text-inverse-on-surface">
+<!-- TopNavBar -->
+<header class="bg-surface/70 dark:bg-primary-container/60 backdrop-blur-xl docked full-width top-0 sticky z-50 border-b border-outline-variant/30 dark:border-secondary-fixed-dim/20 shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-8 py-4">
+<a class="text-lg font-headline font-bold text-primary dark:text-inverse-on-surface tracking-tight focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-secondary-fixed-dim rounded-lg px-1" href="#">
+        المتحف الرقمي · كلية الآداب
+      </a>
+<nav class="hidden md:flex items-center gap-8 font-headline font-semibold text-on-surface dark:text-inverse-on-surface text-sm">
+<a class="text-on-surface-variant dark:text-inverse-on-surface/75 hover:text-primary dark:hover:text-secondary-fixed-dim transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-secondary-fixed-dim rounded" href="#">الرئيسية</a>
+<a class="text-on-surface-variant dark:text-inverse-on-surface/75 hover:text-primary dark:hover:text-secondary-fixed-dim transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-secondary-fixed-dim rounded" href="#">المجموعة</a>
+<a class="text-primary dark:text-secondary-fixed-dim font-bold border-b-2 border-primary dark:border-secondary-fixed-dim pb-1 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-secondary-fixed-dim rounded-t" href="#">التصنيفات</a>
+<a class="text-on-surface-variant dark:text-inverse-on-surface/75 hover:text-primary dark:hover:text-secondary-fixed-dim transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-secondary-fixed-dim rounded" href="#">البحث</a>
+<a class="text-on-surface-variant dark:text-inverse-on-surface/75 hover:text-primary dark:hover:text-secondary-fixed-dim transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-secondary-fixed-dim rounded" href="#">المفضلة</a>
+<a class="text-on-surface-variant dark:text-inverse-on-surface/75 hover:text-primary dark:hover:text-secondary-fixed-dim transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-secondary-fixed-dim rounded" href="#">عن المتحف</a>
+</nav>
+<div class="flex items-center gap-3">
+<button class="font-latin text-xs font-semibold px-3 py-2 rounded-xl border border-secondary-fixed-dim/20 text-inverse-on-surface/80 hover:text-secondary-fixed-dim hover:border-secondary-fixed-dim/40 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-secondary-fixed-dim" type="button">
+          EN
+        </button>
+<button aria-label="الإعدادات" class="w-10 h-10 flex items-center justify-center rounded-full border border-secondary-fixed-dim/20 text-inverse-on-surface/80 hover:text-secondary-fixed-dim hover:border-secondary-fixed-dim/40 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-secondary-fixed-dim" data-icon="settings" type="button">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-7xl mx-auto px-8 pt-16 pb-24">
+<!-- Page Header -->
+<section class="mb-16 max-w-3xl">
+<div class="flex items-center gap-4 mb-4">
+<span class="text-sm font-label font-medium text-secondary-fixed-dim">التصنيفات</span>
+<span class="h-px w-12 bg-secondary-fixed-dim/30"></span>
+</div>
+<h1 class="font-display font-bold text-4xl md:text-5xl text-inverse-on-surface leading-[1.35] mb-4">
+        تصفح حسب التصنيف
+      </h1>
+<p class="font-body text-base text-surface-dim/85 leading-[1.7]">
+        تصنيف أولي مقترح قابل للمراجعة
+      </p>
+</section>
+<!-- Asymmetric Magazine Grid of 5 Category Panels -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Panel I (Large Editorial Feature: 7 cols) -->
+<article class="lg:col-span-7 vitrine-glass rounded-3xl border border-secondary-fixed-dim/20 p-8 md:p-10 flex flex-col justify-between transition-all duration-300">
+<div>
+<div class="flex items-center justify-between mb-8">
+<span class="font-latin font-bold text-2xl text-secondary-fixed-dim tracking-wider" dir="ltr">I</span>
+<span class="font-body text-sm text-surface-dim/80 border border-secondary-fixed-dim/20 rounded-full px-4 py-1">4 قطع</span>
+</div>
+<h2 class="font-headline font-bold text-2xl md:text-3xl text-inverse-on-surface leading-[1.45] mb-8">
+            تماثيل ورؤوس ملكية
+          </h2>
+</div>
+<!-- 3 Tiny Vitrine Placeholders -->
+<div class="grid grid-cols-3 gap-4 mb-8">
+<div class="niche-arch border border-secondary-fixed-dim/15 p-4 flex flex-col items-center justify-center text-center min-h-[128px]">
+<span class="material-symbols-outlined text-secondary-fixed-dim/70 text-[24px] mb-2" data-icon="account_balance" style="font-variation-settings: 'wght' 200;">account_balance</span>
+<span class="font-body text-[11px] text-surface-dim/65 leading-relaxed">صورة القطعة قيد الإعداد</span>
+</div>
+<div class="niche-arch border border-secondary-fixed-dim/15 p-4 flex flex-col items-center justify-center text-center min-h-[128px]">
+<span class="material-symbols-outlined text-secondary-fixed-dim/70 text-[24px] mb-2" data-icon="crown" style="font-variation-settings: 'wght' 200;">crown</span>
+<span class="font-body text-[11px] text-surface-dim/65 leading-relaxed">صورة القطعة قيد الإعداد</span>
+</div>
+<div class="niche-arch border border-secondary-fixed-dim/15 p-4 flex flex-col items-center justify-center text-center min-h-[128px]">
+<span class="material-symbols-outlined text-secondary-fixed-dim/70 text-[24px] mb-2" data-icon="face" style="font-variation-settings: 'wght' 200;">face</span>
+<span class="font-body text-[11px] text-surface-dim/65 leading-relaxed">صورة القطعة قيد الإعداد</span>
+</div>
+</div>
+<div class="pt-4 border-t border-inverse-on-surface/10 flex justify-end">
+<a class="inline-flex items-center gap-2 font-headline font-semibold text-sm text-secondary-fixed-dim hover:text-inverse-on-surface transition-colors duration-300 py-2 px-1 focus:outline-none focus:ring-2 focus:ring-secondary-fixed-dim rounded" href="#">
+<span>عرض القطع</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_back">arrow_back</span>
+</a>
+</div>
+</article>
+<!-- Panel II (5 cols) -->
+<article class="lg:col-span-5 vitrine-glass rounded-3xl border border-inverse-on-surface/10 p-8 md:p-10 flex flex-col justify-between transition-all duration-300">
+<div>
+<div class="flex items-center justify-between mb-8">
+<span class="font-latin font-bold text-2xl text-secondary-fixed-dim tracking-wider" dir="ltr">II</span>
+<span class="font-body text-sm text-surface-dim/80 border border-secondary-fixed-dim/20 rounded-full px-4 py-1">8 قطع</span>
+</div>
+<h2 class="font-headline font-bold text-2xl md:text-3xl text-inverse-on-surface leading-[1.45] mb-8">
+            المعبودات والآلهة
+          </h2>
+</div>
+<!-- 3 Tiny Vitrine Placeholders -->
+<div class="grid grid-cols-3 gap-3 mb-8">
+<div class="niche-arch border border-secondary-fixed-dim/15 p-3 flex flex-col items-center justify-center text-center min-h-[128px]">
+<span class="material-symbols-outlined text-secondary-fixed-dim/70 text-[24px] mb-2" data-icon="wb_sunny" style="font-variation-settings: 'wght' 200;">wb_sunny</span>
+<span class="font-body text-[11px] text-surface-dim/65 leading-relaxed">صورة القطعة قيد الإعداد</span>
+</div>
+<div class="niche-arch border border-secondary-fixed-dim/15 p-3 flex flex-col items-center justify-center text-center min-h-[128px]">
+<span class="material-symbols-outlined text-secondary-fixed-dim/70 text-[24px] mb-2" data-icon="temple_hindu" style="font-variation-settings: 'wght' 200;">temple_hindu</span>
+<span class="font-body text-[11px] text-surface-dim/65 leading-relaxed">صورة القطعة قيد الإعداد</span>
+</div>
+<div class="niche-arch border border-secondary-fixed-dim/15 p-3 flex flex-col items-center justify-center text-center min-h-[128px]">
+<span class="material-symbols-outlined text-secondary-fixed-dim/70 text-[24px] mb-2" data-icon="visibility" style="font-variation-settings: 'wght' 200;">visibility</span>
+<span class="font-body text-[11px] text-surface-dim/65 leading-relaxed">صورة القطعة قيد الإعداد</span>
+</div>
+</div>
+<div class="pt-4 border-t border-inverse-on-surface/10 flex justify-end">
+<a class="inline-flex items-center gap-2 font-headline font-semibold text-sm text-secondary-fixed-dim hover:text-inverse-on-surface transition-colors duration-300 py-2 px-1 focus:outline-none focus:ring-2 focus:ring-secondary-fixed-dim rounded" href="#">
+<span>عرض القطع</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_back">arrow_back</span>
+</a>
+</div>
+</article>
+<!-- Panel III (5 cols) -->
+<article class="lg:col-span-5 vitrine-glass rounded-3xl border border-inverse-on-surface/10 p-8 md:p-10 flex flex-col justify-between transition-all duration-300">
+<div>
+<div class="flex items-center justify-between mb-8">
+<span class="font-latin font-bold text-2xl text-secondary-fixed-dim tracking-wider" dir="ltr">III</span>
+<span class="font-body text-sm text-surface-dim/80 border border-secondary-fixed-dim/20 rounded-full px-4 py-1">5 قطع</span>
+</div>
+<h2 class="font-headline font-bold text-2xl text-inverse-on-surface leading-[1.45] mb-8">
+            تماثيل الأفراد (كهنة وكتبة وموظفون)
+          </h2>
+</div>
+<!-- 3 Tiny Vitrine Placeholders -->
+<div class="grid grid-cols-3 gap-3 mb-8">
+<div class="niche-arch border border-secondary-fixed-dim/15 p-3 flex flex-col items-center justify-center text-center min-h-[128px]">
+<span class="material-symbols-outlined text-secondary-fixed-dim/70 text-[24px] mb-2" data-icon="person" style="font-variation-settings: 'wght' 200;">person</span>
+<span class="font-body text-[11px] text-surface-dim/65 leading-relaxed">صورة القطعة قيد الإعداد</span>
+</div>
+<div class="niche-arch border border-secondary-fixed-dim/15 p-3 flex flex-col items-center justify-center text-center min-h-[128px]">
+<span class="material-symbols-outlined text-secondary-fixed-dim/70 text-[24px] mb-2" data-icon="edit_note" style="font-variation-settings: 'wght' 200;">edit_note</span>
+<span class="font-body text-[11px] text-surface-dim/65 leading-relaxed">صورة القطعة قيد الإعداد</span>
+</div>
+<div class="niche-arch border border-secondary-fixed-dim/15 p-3 flex flex-col items-center justify-center text-center min-h-[128px]">
+<span class="material-symbols-outlined text-secondary-fixed-dim/70 text-[24px] mb-2" data-icon="accessibility_new" style="font-variation-settings: 'wght' 200;">accessibility_new</span>
+<span class="font-body text-[11px] text-surface-dim/65 leading-relaxed">صورة القطعة قيد الإعداد</span>
+</div>
+</div>
+<div class="pt-4 border-t border-inverse-on-surface/10 flex justify-end">
+<a class="inline-flex items-center gap-2 font-headline font-semibold text-sm text-secondary-fixed-dim hover:text-inverse-on-surface transition-colors duration-300 py-2 px-1 focus:outline-none focus:ring-2 focus:ring-secondary-fixed-dim rounded" href="#">
+<span>عرض القطع</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_back">arrow_back</span>
+</a>
+</div>
+</article>
+<!-- Panel IV (7 cols) -->
+<article class="lg:col-span-7 vitrine-glass rounded-3xl border border-secondary-fixed-dim/20 p-8 md:p-10 flex flex-col justify-between transition-all duration-300">
+<div>
+<div class="flex items-center justify-between mb-8">
+<span class="font-latin font-bold text-2xl text-secondary-fixed-dim tracking-wider" dir="ltr">IV</span>
+<span class="font-body text-sm text-surface-dim/80 border border-secondary-fixed-dim/20 rounded-full px-4 py-1 font-latin" dir="ltr">2</span>
+</div>
+<h2 class="font-headline font-bold text-2xl md:text-3xl text-inverse-on-surface leading-[1.45] mb-8">
+            آثار جنائزية
+          </h2>
+</div>
+<!-- 3 Tiny Vitrine Placeholders -->
+<div class="grid grid-cols-3 gap-4 mb-8">
+<div class="niche-arch border border-secondary-fixed-dim/15 p-4 flex flex-col items-center justify-center text-center min-h-[128px]">
+<span class="material-symbols-outlined text-secondary-fixed-dim/70 text-[24px] mb-2" data-icon="inventory_2" style="font-variation-settings: 'wght' 200;">inventory_2</span>
+<span class="font-body text-[11px] text-surface-dim/65 leading-relaxed">صورة القطعة قيد الإعداد</span>
+</div>
+<div class="niche-arch border border-secondary-fixed-dim/15 p-4 flex flex-col items-center justify-center text-center min-h-[128px]">
+<span class="material-symbols-outlined text-secondary-fixed-dim/70 text-[24px] mb-2" data-icon="hourglass_empty" style="font-variation-settings: 'wght' 200;">hourglass_empty</span>
+<span class="font-body text-[11px] text-surface-dim/65 leading-relaxed">صورة القطعة قيد الإعداد</span>
+</div>
+<div class="niche-arch border border-secondary-fixed-dim/15 p-4 flex flex-col items-center justify-center text-center min-h-[128px]">
+<span class="material-symbols-outlined text-secondary-fixed-dim/70 text-[24px] mb-2" data-icon="shield" style="font-variation-settings: 'wght' 200;">shield</span>
+<span class="font-body text-[11px] text-surface-dim/65 leading-relaxed">صورة القطعة قيد الإعداد</span>
+</div>
+</div>
+<div class="pt-4 border-t border-inverse-on-surface/10 flex justify-end">
+<a class="inline-flex items-center gap-2 font-headline font-semibold text-sm text-secondary-fixed-dim hover:text-inverse-on-surface transition-colors duration-300 py-2 px-1 focus:outline-none focus:ring-2 focus:ring-secondary-fixed-dim rounded" href="#">
+<span>عرض القطع</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_back">arrow_back</span>
+</a>
+</div>
+</article>
+<!-- Panel V (Full width 12 cols) -->
+<article class="lg:col-span-12 vitrine-glass rounded-3xl border border-inverse-on-surface/10 p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-8 transition-all duration-300">
+<div class="md:w-5/12 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-6 mb-6">
+<span class="font-latin font-bold text-2xl text-secondary-fixed-dim tracking-wider" dir="ltr">V</span>
+<span class="font-body text-sm text-surface-dim/80 border border-secondary-fixed-dim/20 rounded-full px-4 py-1 font-latin" dir="ltr">2</span>
+</div>
+<h2 class="font-headline font-bold text-2xl md:text-3xl text-inverse-on-surface leading-[1.45] mb-6">
+              لوحات ونقوش
+            </h2>
+</div>
+<div>
+<a class="inline-flex items-center gap-2 font-headline font-semibold text-sm text-secondary-fixed-dim hover:text-inverse-on-surface transition-colors duration-300 py-2 px-1 focus:outline-none focus:ring-2 focus:ring-secondary-fixed-dim rounded" href="#">
+<span>عرض القطع</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_back">arrow_back</span>
+</a>
+</div>
+</div>
+<!-- 3 Tiny Vitrine Placeholders -->
+<div class="md:w-7/12 grid grid-cols-3 gap-4">
+<div class="niche-arch border border-secondary-fixed-dim/15 p-4 flex flex-col items-center justify-center text-center min-h-[136px]">
+<span class="material-symbols-outlined text-secondary-fixed-dim/70 text-[24px] mb-2" data-icon="art_track" style="font-variation-settings: 'wght' 200;">art_track</span>
+<span class="font-body text-[11px] text-surface-dim/65 leading-relaxed">صورة القطعة قيد الإعداد</span>
+</div>
+<div class="niche-arch border border-secondary-fixed-dim/15 p-4 flex flex-col items-center justify-center text-center min-h-[136px]">
+<span class="material-symbols-outlined text-secondary-fixed-dim/70 text-[24px] mb-2" data-icon="tablet" style="font-variation-settings: 'wght' 200;">tablet</span>
+<span class="font-body text-[11px] text-surface-dim/65 leading-relaxed">صورة القطعة قيد الإعداد</span>
+</div>
+<div class="niche-arch border border-secondary-fixed-dim/15 p-4 flex flex-col items-center justify-center text-center min-h-[136px]">
+<span class="material-symbols-outlined text-secondary-fixed-dim/70 text-[24px] mb-2" data-icon="history_edu" style="font-variation-settings: 'wght' 200;">history_edu</span>
+<span class="font-body text-[11px] text-surface-dim/65 leading-relaxed">صورة القطعة قيد الإعداد</span>
+</div>
+</div>
+</article>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-primary-container dark:bg-primary docked full-width border-t border-on-primary-container/20 dark:border-secondary-fixed-dim/20">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto px-8 py-12 gap-6 font-body text-sm text-inverse-on-surface dark:text-inverse-on-surface">
+<div class="text-lg font-headline font-bold text-inverse-on-surface dark:text-secondary-fixed">
+        كلية الآداب — جامعة كفر الشيخ
+      </div>
+<nav class="flex flex-wrap justify-center items-center gap-6">
+<a class="text-inverse-on-surface/80 dark:text-inverse-on-surface/75 hover:text-secondary-fixed-dim dark:hover:text-secondary-fixed transition-colors duration-300" href="#">الرئيسية</a>
+<a class="text-inverse-on-surface/80 dark:text-inverse-on-surface/75 hover:text-secondary-fixed-dim dark:hover:text-secondary-fixed transition-colors duration-300" href="#">المجموعة</a>
+<a class="text-secondary-fixed-dim dark:text-secondary-fixed font-semibold transition-colors duration-300" href="#">التصنيفات</a>
+<a class="text-inverse-on-surface/80 dark:text-inverse-on-surface/75 hover:text-secondary-fixed-dim dark:hover:text-secondary-fixed transition-colors duration-300" href="#">البحث</a>
+<a class="text-inverse-on-surface/80 dark:text-inverse-on-surface/75 hover:text-secondary-fixed-dim dark:hover:text-secondary-fixed transition-colors duration-300" href="#">المفضلة</a>
+<a class="text-inverse-on-surface/80 dark:text-inverse-on-surface/75 hover:text-secondary-fixed-dim dark:hover:text-secondary-fixed transition-colors duration-300" href="#">عن المتحف</a>
+</nav>
+</div>
+</footer>
+</body></html>

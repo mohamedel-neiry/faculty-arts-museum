@@ -1,0 +1,27 @@
+{
+  "artifactViewFullscreen": {"en": "View fullscreen", "ar": "عرض بملء الشاشة", "description": "Artifact page: action opening the fullscreen gallery."},
+  "artifactViewPhotoFullscreen": {"en": "View photograph {index} fullscreen", "ar": "اعرض الصورة {index} بملء الشاشة", "description": "Artifact page: tooltip of the stage button opening the current photograph in the fullscreen gallery.", "placeholders": {"index": {"type": "String"}}},
+  "artifactOpenReading": {"en": "Reading mode", "ar": "وضع القراءة", "description": "Artifact page: action opening the reading mode of the artifact."},
+  "artifactActionsLabel": {"en": "Artifact actions", "ar": "إجراءات القطعة", "description": "Artifact page: accessible label of the group of action buttons."},
+  "artifactInfoPanelLabel": {"en": "Artifact information", "ar": "معلومات القطعة", "description": "Artifact page: accessible label of the information panel."},
+  "artifactFieldsRecorded": {"en": "{recorded} of {total} catalogue fields recorded", "ar": "{recorded} من {total} من حقول الكتالوج مسجّلة", "description": "Artifact page (Explore mode): how many catalogue fields have a value. Counted from the data; nothing is filled in.", "placeholders": {"recorded": {"type": "int"}, "total": {"type": "int"}}},
+  "artifactAllFieldsTitle": {"en": "Full catalogue entry", "ar": "بيانات الكتالوج كاملة", "description": "Artifact page (Explore mode): heading of the side panel listing every field."},
+  "artifactScrollForDetails": {"en": "Scroll for the catalogue entry", "ar": "مرّر لأسفل لقراءة بيانات القطعة", "description": "Artifact page (Cinematic mode): hint under the full-bleed stage."},
+
+  "galleryZoomIn": {"en": "Zoom in", "ar": "تكبير", "description": "Fullscreen gallery: zoom in button."},
+  "galleryZoomOut": {"en": "Zoom out", "ar": "تصغير", "description": "Fullscreen gallery: zoom out button."},
+  "galleryZoomReset": {"en": "Reset zoom", "ar": "إعادة الحجم الأصلي", "description": "Fullscreen gallery: button restoring the unzoomed view."},
+  "galleryZoomLevel": {"en": "{percent}%", "ar": "{percent}٪", "description": "Fullscreen gallery: current zoom level.", "placeholders": {"percent": {"type": "int"}}},
+  "galleryThumbnails": {"en": "Photographs of the artifact", "ar": "صور القطعة", "description": "Fullscreen gallery: accessible label of the thumbnail strip."},
+  "galleryLoading": {"en": "Loading photograph…", "ar": "جارٍ تحميل الصورة…", "description": "Fullscreen gallery: a photograph is loading."},
+  "galleryErrorBody": {"en": "Check the connection and try again.", "ar": "تحقّق من الاتصال ثم حاول مرة أخرى.", "description": "Fullscreen gallery: explanation under the photograph error."},
+  "galleryBackToArtifact": {"en": "Back to the artifact", "ar": "العودة إلى القطعة", "description": "Fullscreen gallery: button leaving the gallery for the artifact page."},
+  "galleryKeyboardHint": {"en": "Arrow keys: previous / next · + −: zoom · Esc: close", "ar": "الأسهم: السابقة / التالية · + −: التكبير · Esc: الإغلاق", "description": "Fullscreen gallery: keyboard shortcuts hint (desktop)."},
+
+  "readingTextSizeLabel": {"en": "Text size", "ar": "حجم النص", "description": "Reading mode: label of the text size control."},
+  "readingTextSizeValue": {"en": "{percent}%", "ar": "{percent}٪", "description": "Reading mode: current reading text size.", "placeholders": {"percent": {"type": "int"}}},
+  "readingTextSizeReset": {"en": "Default size", "ar": "الحجم الافتراضي", "description": "Reading mode: restores the default reading text size."},
+  "readingLanguageLabel": {"en": "Interface language", "ar": "لغة الواجهة", "description": "Reading mode: label of the interface language toggle."},
+  "readingSourceNote": {"en": "Shown exactly as recorded in the museum catalogue.", "ar": "يُعرض النص كما ورد في كتالوج المتحف تمامًا.", "description": "Reading mode: note that the catalogue text is verbatim."},
+  "readingControlsLabel": {"en": "Reading settings", "ar": "إعدادات القراءة", "description": "Reading mode: accessible label of the reading settings bar."}
+}

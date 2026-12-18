@@ -1,0 +1,17 @@
+{
+  "glassNotFoundEyebrow": {
+    "en": "Error 404",
+    "ar": "خطأ 404",
+    "description": "Small eyebrow above the not-found title (the HTTP status of a missing page)."
+  },
+  "glassNotFoundLead": {
+    "en": "The address may be mistyped, or the page may have moved. You can continue from one of these rooms:",
+    "ar": "ربما كُتب العنوان بشكل غير صحيح، أو نُقلت الصفحة. يمكنك المتابعة من إحدى هذه القاعات:",
+    "description": "Explanation on the not-found page, followed by the ways back into the museum."
+  },
+  "glassNotFoundSearch": {
+    "en": "Search the collection",
+    "ar": "ابحث في المجموعة",
+    "description": "Not-found page action that opens the search page."
+  }
+}

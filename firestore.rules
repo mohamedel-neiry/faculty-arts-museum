@@ -1,0 +1,44 @@
+rules_version = '2';
+
+// Faculty of Arts Digital Museum — Firestore Security Rules (Phase 4 draft).
+//
+// Authorization never relies on "signed in" alone (per the owner's
+// instruction): a user is an administrator only if their UID has a document
+// in `admins/{uid}`. That document is created once, manually, by the owner
+// in the Firebase Console after the first admin account is created — never
+// by client code, and never inferred from being authenticated.
+//
+// Visitors (no sign-in required): may read only artifacts whose `published`
+// field is exactly `true`. They can never read drafts, and can never write.
+// Administrators: can read and write every artifact field, published or
+// draft. No one else can write, ever.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // The admin allow-list itself: a signed-in user may read only their own
+    // document (so the app can tell them, live, whether they are an admin),
+    // never another user's and never the whole collection (`list` stays
+    // denied, so no one can enumerate administrators). No one, including
+    // admins themselves, may create, update or delete it — that stays a
+    // manual step in the Firebase Console.
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+
+    match /artifacts/{artifactId} {
+      allow get, list: if resource.data.published == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Everything else is denied by default (no blanket catch-all allow).
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

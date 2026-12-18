@@ -1,0 +1,100 @@
+{
+  "browseCardPeriodLabel": {
+    "en": "Period",
+    "ar": "العصر",
+    "description": "Short label of the period line on an informative artifact card (Explore mode)."
+  },
+  "browseStageEyebrow": {
+    "en": "On the stage",
+    "ar": "على المنصّة",
+    "description": "Cinematic home: small heading above the artifact shown on the dark stage."
+  },
+  "browseStagePrevious": {
+    "en": "Previous artifact",
+    "ar": "القطعة السابقة",
+    "description": "Cinematic home: button that shows the previous artifact on the stage."
+  },
+  "browseStageNext": {
+    "en": "Next artifact",
+    "ar": "القطعة التالية",
+    "description": "Cinematic home: button that shows the next artifact on the stage."
+  },
+  "browseStageCounter": {
+    "en": "{current} of {total}",
+    "ar": "{current} من {total}",
+    "description": "Cinematic home: position of the artifact on the stage.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "browseStageOpen": {
+    "en": "Open the artifact",
+    "ar": "افتح صفحة القطعة",
+    "description": "Cinematic home: button opening the page of the artifact on the stage."
+  },
+  "browseStageHint": {
+    "en": "Swipe or use the arrow keys to move between artifacts.",
+    "ar": "اسحب أو استخدم مفاتيح الأسهم للتنقّل بين القطع.",
+    "description": "Cinematic home: hint below the stage."
+  },
+  "browseWallEyebrow": {
+    "en": "Gallery",
+    "ar": "المعرض",
+    "description": "Gallery home: small heading above the wall of images."
+  },
+  "browseWallTitle": {
+    "en": "The collection on the wall",
+    "ar": "المجموعة على الجدار",
+    "description": "Gallery home: title above the wall of images."
+  },
+  "browseWallNote": {
+    "en": "No photographs have been supplied yet: each frame shows a labelled empty niche, never a stand-in picture.",
+    "ar": "لم تُورَّد صور القطع بعد: يعرض كل إطار محرابًا فارغًا موسومًا، ولا تُستخدم أي صورة بديلة.",
+    "description": "Gallery home: honest note that the frames are placeholders."
+  },
+  "browseDiscoverEyebrow": {
+    "en": "Explore",
+    "ar": "الاستكشاف",
+    "description": "Explore home: small heading above the search."
+  },
+  "browseDiscoverTitle": {
+    "en": "Discover the collection",
+    "ar": "اكتشف المجموعة",
+    "description": "Explore home: main title."
+  },
+  "browseDiscoverSearchHint": {
+    "en": "Search names, descriptions, museums…",
+    "ar": "ابحث في الأسماء والأوصاف والمتاحف…",
+    "description": "Explore home: placeholder of the search field."
+  },
+  "browseDiscoverAdvanced": {
+    "en": "Advanced search and filters",
+    "ar": "البحث المتقدّم والتصفية",
+    "description": "Explore home: button opening the collection with its filters."
+  },
+  "browseDiscoverCategories": {
+    "en": "Browse by proposed category",
+    "ar": "تصفّح حسب التصنيف المقترح",
+    "description": "Explore home: heading of the category chips."
+  },
+  "browseDiscoverMuseums": {
+    "en": "Browse by museum",
+    "ar": "تصفّح حسب المتحف",
+    "description": "Explore home: heading of the museum chips."
+  },
+  "browseDiscoverAll": {
+    "en": "All artifacts",
+    "ar": "كل القطع",
+    "description": "Explore home: heading of the grid of every artifact."
+  },
+  "browseDiscoverSearchAction": {
+    "en": "Search",
+    "ar": "ابحث",
+    "description": "Explore home: button that searches the collection for the typed text."
+  }
+}

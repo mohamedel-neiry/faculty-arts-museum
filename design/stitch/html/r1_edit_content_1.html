@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>نظام التصميم — المتحف الرقمي | كلية الآداب · جامعة كفر الشيخ</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed-dim": "#e9c07b",
+            "error-container": "#ffdad6",
+            "on-primary": "#ffffff",
+            "surface-bright": "#fff8f2",
+            "secondary": "#78591e",
+            "surface-container-high": "#f9e6c7",
+            "on-secondary-container": "#795a1f",
+            "outline-variant": "#c1c8c5",
+            "error": "#ba1a1a",
+            "outline": "#717976",
+            "primary-fixed-dim": "#a9cec6",
+            "primary-fixed": "#c5eae2",
+            "on-tertiary-fixed": "#28180e",
+            "on-primary-fixed-variant": "#2a4d47",
+            "surface-container-highest": "#f3e0c2",
+            "tertiary-fixed-dim": "#dfc0b1",
+            "on-secondary": "#ffffff",
+            "primary-container": "#0b302b",
+            "surface-container-low": "#fff2e0",
+            "surface": "#fff8f2",
+            "tertiary-fixed": "#fcdccc",
+            "inverse-primary": "#a9cec6",
+            "primary": "#001a16",
+            "surface-variant": "#f3e0c2",
+            "inverse-surface": "#3a2f1a",
+            "on-surface-variant": "#414846",
+            "surface-container": "#ffebcd",
+            "on-primary-container": "#759992",
+            "on-secondary-fixed": "#271900",
+            "tertiary-container": "#39261c",
+            "surface-dim": "#ebd8ba",
+            "on-primary-fixed": "#00201c",
+            "on-secondary-fixed-variant": "#5d4206",
+            "inverse-on-surface": "#ffefd6",
+            "surface-tint": "#42655f",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-container": "#a78c7e",
+            "on-error-container": "#93000a",
+            "on-background": "#241a07",
+            "secondary-fixed": "#ffdea9",
+            "on-tertiary": "#ffffff",
+            "background": "#fff8f2",
+            "on-tertiary-fixed-variant": "#574237",
+            "on-surface": "#241a07",
+            "on-error": "#ffffff",
+            "tertiary": "#221209",
+            "secondary-container": "#fed48d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Manrope"
+            ],
+            "display": [
+              "Manrope"
+            ],
+            "body": [
+              "Inter"
+            ],
+            "label": [
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+      background-color: #FAF3E8;
+      color: #09231F;
+    }
+    .font-ar-display {
+      font-family: 'Cairo', 'Manrope', sans-serif;
+    }
+    .font-ar-body {
+      font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+    }
+    .font-en-display {
+      font-family: 'Manrope', sans-serif;
+    }
+    .font-en-body {
+      font-family: 'Inter', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    /* Museum Light Pool & Subtle Vignette */
+    .museum-canvas {
+      background-color: #FAF3E8;
+      background-image:
+        radial-gradient(ellipse 65% 50% at 25% 15%, rgba(234, 215, 185, 0.55) 0%, rgba(234, 215, 185, 0) 70%),
+        radial-gradient(ellipse 55% 45% at 85% 75%, rgba(234, 215, 185, 0.40) 0%, rgba(234, 215, 185, 0) 70%),
+        radial-gradient(circle at 50% 50%, transparent 65%, rgba(11, 48, 43, 0.04) 100%);
+    }
+    /* Natural Vitrine Glass Levels */
+    .vitrine-light {
+      background: rgba(250, 243, 232, 0.45);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(73, 53, 42, 0.10);
+      box-shadow: 0 12px 32px -12px rgba(73, 53, 42, 0.08);
+    }
+    .vitrine-regular {
+      background: rgba(250, 243, 232, 0.62);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      outline: 1px solid rgba(73, 53, 42, 0.08);
+      box-shadow: 0 20px 44px -14px rgba(73, 53, 42, 0.12);
+    }
+    .vitrine-elevated {
+      background: rgba(250, 243, 232, 0.78);
+      backdrop-filter: blur(32px);
+      -webkit-backdrop-filter: blur(32px);
+      border: 1px solid rgba(255, 255, 255, 0.70);
+      outline: 1px solid rgba(73, 53, 42, 0.12);
+      box-shadow: 0 28px 56px -16px rgba(9, 35, 31, 0.16);
+    }
+    /* Reduced Transparency Mode */
+    body.reduce-transparency .vitrine-light,
+    body.reduce-transparency .vitrine-regular,
+    body.reduce-transparency .vitrine-elevated {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background: #FAF3E8 !important;
+    }
+    /* Reduced Motion Mode */
+    body.reduce-motion * {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  </style>
+</head>
+<body class="museum-canvas min-h-screen text-on-surface antialiased selection:bg-primary-fixed selection:text-primary">
+<div class="flex min-h-screen">
+<!-- SideNavBar (Start / Right in RTL) -->
+<aside class="hidden lg:flex flex-col justify-between py-6 px-4 w-64 h-screen sticky top-0 start-0 bg-surface/60 backdrop-blur-xl border-e border-outline-variant/30 shadow-md z-30">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 pb-6 mb-6 border-b border-outline-variant/25">
+<div aria-label="شعار المتحف الرقمي" class="w-11 h-11 rounded-full bg-primary-container text-inverse-on-surface flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-secondary-fixed-dim text-xl">museum</span>
+</div>
+<div class="min-w-0">
+<div class="text-lg font-bold font-ar-display text-primary truncate">المتحف الرقمي</div>
+<div class="text-xs font-ar-body text-on-surface-variant truncate">كلية الآداب · جامعة كفر الشيخ</div>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav aria-label="أقسام نظام التصميم" class="space-y-1.5">
+<a class="flex items-center gap-3 px-3 py-3 rounded-xl text-primary font-bold border-e-2 border-primary pe-2 bg-surface-container-low/70 transition-colors duration-300" href="#foundations">
+<span class="material-symbols-outlined text-xl">palette</span>
+<span class="text-sm font-ar-body">الأساسيات</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-xl text-on-surface-variant hover:text-primary hover:bg-surface-container-low/40 transition-colors duration-300" href="#components">
+<span class="material-symbols-outlined text-xl">widgets</span>
+<span class="text-sm font-ar-body">المكونات</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-xl text-on-surface-variant hover:text-primary hover:bg-surface-container-low/40 transition-colors duration-300" href="#motion">
+<span class="material-symbols-outlined text-xl">animation</span>
+<span class="text-sm font-ar-body">الحركة</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-xl text-on-surface-variant hover:text-primary hover:bg-surface-container-low/40 transition-colors duration-300" href="#viewer-3d">
+<span class="material-symbols-outlined text-xl">view_in_ar</span>
+<span class="text-sm font-ar-body">العارض ثلاثي الأبعاد</span>
+</a>
+</nav>
+</div>
+<!-- Institutional Footer Note -->
+<div class="px-3 py-4 rounded-2xl vitrine-light text-xs text-on-surface-variant leading-relaxed">
+<div class="flex items-center gap-2 text-secondary font-semibold mb-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>نسخة العرض المعماري</span>
+</div>
+<p>الإصدار 2.4 · واجهة العرض المتحفي الزجاجية</p>
+</div>
+</aside>
+<!-- Main Column -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-40 bg-surface/70 backdrop-blur-xl shadow-sm">
+<div class="flex justify-between items-center w-full px-6 py-3 max-w-7xl mx-auto">
+<!-- Title -->
+<div class="flex items-center gap-3">
+<h1 class="text-xl font-bold font-ar-display text-primary tracking-tight">نظام التصميم</h1>
+<span class="hidden sm:inline-block text-xs px-2.5 py-0.5 rounded-full bg-surface-container-high text-secondary font-medium">الأساسيات</span>
+</div>
+<!-- Segmented Theme Switcher -->
+<nav aria-label="تبديل السمة" class="hidden md:flex items-center gap-5 bg-surface-container-low/70 px-4 py-1.5 rounded-full border border-outline-variant/30">
+<button class="text-sm font-ar-body text-primary font-bold border-b-2 border-primary pb-0.5 transition-colors duration-300" type="button">فاتح</button>
+<button class="text-sm font-ar-body text-on-surface-variant hover:text-primary transition-colors duration-300" type="button">داكن</button>
+<button class="text-sm font-ar-body text-on-surface-variant hover:text-primary transition-colors duration-300" type="button">منتصف الليل</button>
+<button class="text-sm font-ar-body text-on-surface-variant hover:text-primary transition-colors duration-300" type="button">النظام</button>
+</nav>
+<!-- Trailing Controls -->
+<div class="flex items-center gap-2">
+<button class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-ar-body text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-200" id="toggle-motion" title="تقليل الحركة" type="button">
+<span class="material-symbols-outlined text-base">motion_photos_off</span>
+<span>تقليل الحركة</span>
+</button>
+<button class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-ar-body text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-200" id="toggle-transparency" title="تقليل الشفافية" type="button">
+<span class="material-symbols-outlined text-base">blur_off</span>
+<span>تقليل الشفافية</span>
+</button>
+<button class="inline-flex items-center justify-center min-w-[44px] h-9 px-3 rounded-full bg-primary-container text-on-primary text-xs font-en-display font-semibold hover:opacity-90 transition-opacity duration-200" dir="ltr" type="button">EN</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-[1200px] mx-auto px-6 md:px-10 py-12 space-y-24">
+<!-- Hero / Section Intro -->
+<section class="pt-4 pb-6">
+<div class="flex items-center gap-3 mb-4">
+<span class="text-xs font-ar-body font-semibold text-secondary">الأساسيات البصرية</span>
+<span class="h-px w-12 bg-secondary/40"></span>
+</div>
+<h2 class="text-4xl md:text-5xl font-bold font-ar-display text-primary leading-[1.35] mb-4">
+            عمارة الفاترينة المتحفية
+          </h2>
+<p class="text-base md:text-lg font-ar-body text-on-tertiary-fixed-variant max-w-2xl leading-[1.7]">
+            مبادئ اللون، والخطوط، والزجاج المعماري الطبيعي، والمسافات التي تشكّل الهوية البصرية للمتحف الرقمي بكلية الآداب — جامعة كفر الشيخ.
+          </p>
+</section>
+<!-- 1. Colour Palette ("لوحة الألوان") -->
+<section class="space-y-8" id="palette">
+<div class="flex items-end justify-between border-b border-outline-variant/30 pb-4">
+<div>
+<div class="flex items-center gap-2.5 mb-1.5">
+<span class="text-xs font-ar-body font-semibold text-secondary">01</span>
+<span class="h-px w-6 bg-secondary/40"></span>
+<span class="text-xs font-ar-body font-semibold text-secondary">الهوية اللونية</span>
+</div>
+<h3 class="text-2xl md:text-3xl font-bold font-ar-display text-primary">لوحة الألوان</h3>
+</div>
+<span class="text-xs font-ar-body text-on-surface-variant hidden sm:inline">انقر على أي بطاقة لنسخ الرمز اللوني</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Swatch 1: #FAF3E8 -->
+<button class="group text-start rounded-3xl vitrine-regular p-4 transition-transform duration-300 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" onclick="copyHex('#FAF3E8', this)" type="button">
+<div class="h-32 rounded-2xl mb-4 border border-outline-variant/40 relative overflow-hidden" style="background-color: #FAF3E8;">
+<span class="absolute top-3 start-3 px-2.5 py-1 rounded-full text-[11px] font-en-body font-medium bg-primary-container/90 text-on-primary" dir="ltr">AA 15.2:1</span>
+</div>
+<div class="flex items-baseline justify-between gap-2 px-1">
+<div>
+<div class="font-ar-display font-bold text-base text-primary">عاج المتحف</div>
+<div class="text-xs font-ar-body text-on-tertiary-fixed-variant mt-0.5">الخلفية الأساسية في النهار</div>
+</div>
+<span class="font-en-body text-sm font-medium text-on-surface-variant" dir="ltr">#FAF3E8</span>
+</div>
+</button>
+<!-- Swatch 2: #EAD7B9 -->
+<button class="group text-start rounded-3xl vitrine-regular p-4 transition-transform duration-300 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" onclick="copyHex('#EAD7B9', this)" type="button">
+<div class="h-32 rounded-2xl mb-4 border border-outline-variant/40 relative overflow-hidden" style="background-color: #EAD7B9;">
+<span class="absolute top-3 start-3 px-2.5 py-1 rounded-full text-[11px] font-en-body font-medium bg-primary-container/90 text-on-primary" dir="ltr">AA 11.4:1</span>
+</div>
+<div class="flex items-baseline justify-between gap-2 px-1">
+<div>
+<div class="font-ar-display font-bold text-base text-primary">رمال دافئة</div>
+<div class="text-xs font-ar-body text-on-tertiary-fixed-variant mt-0.5">بؤر الضوء والأسطح الثانوية</div>
+</div>
+<span class="font-en-body text-sm font-medium text-on-surface-variant" dir="ltr">#EAD7B9</span>
+</div>
+</button>
+<!-- Swatch 3: #0B302B -->
+<button class="group text-start rounded-3xl vitrine-regular p-4 transition-transform duration-300 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" onclick="copyHex('#0B302B', this)" type="button">
+<div class="h-32 rounded-2xl mb-4 relative overflow-hidden" style="background-color: #0B302B;">
+<span class="absolute top-3 start-3 px-2.5 py-1 rounded-full text-[11px] font-en-body font-medium bg-surface/90 text-primary" dir="ltr">AAA 13.8:1</span>
+</div>
+<div class="flex items-baseline justify-between gap-2 px-1">
+<div>
+<div class="font-ar-display font-bold text-base text-primary">أخضر المتحف العميق</div>
+<div class="text-xs font-ar-body text-on-tertiary-fixed-variant mt-0.5">اللون الأساسي والأزرار الرئيسية</div>
+</div>
+<span class="font-en-body text-sm font-medium text-on-surface-variant" dir="ltr">#0B302B</span>
+</div>
+</button>
+<!-- Swatch 4: #09231F -->
+<button class="group text-start rounded-3xl vitrine-regular p-4 transition-transform duration-300 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" onclick="copyHex('#09231F', this)" type="button">
+<div class="h-32 rounded-2xl mb-4 relative overflow-hidden" style="background-color: #09231F;">
+<span class="absolute top-3 start-3 px-2.5 py-1 rounded-full text-[11px] font-en-body font-medium bg-surface/90 text-primary" dir="ltr">AAA 15.2:1</span>
+</div>
+<div class="flex items-baseline justify-between gap-2 px-1">
+<div>
+<div class="font-ar-display font-bold text-base text-primary">أخضر داكن</div>
+<div class="text-xs font-ar-body text-on-tertiary-fixed-variant mt-0.5">النص الأساسي وخلفية المساء</div>
+</div>
+<span class="font-en-body text-sm font-medium text-on-surface-variant" dir="ltr">#09231F</span>
+</div>
+</button>
+<!-- Swatch 5: #49352A -->
+<button class="group text-start rounded-3xl vitrine-regular p-4 transition-transform duration-300 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" onclick="copyHex('#49352A', this)" type="button">
+<div class="h-32 rounded-2xl mb-4 relative overflow-hidden" style="background-color: #49352A;">
+<span class="absolute top-3 start-3 px-2.5 py-1 rounded-full text-[11px] font-en-body font-medium bg-surface/90 text-primary" dir="ltr">AA 9.1:1</span>
+</div>
+<div class="flex items-baseline justify-between gap-2 px-1">
+<div>
+<div class="font-ar-display font-bold text-base text-primary">بني أثري</div>
+<div class="text-xs font-ar-body text-on-tertiary-fixed-variant mt-0.5">النصوص الثانوية والظلال الدافئة</div>
+</div>
+<span class="font-en-body text-sm font-medium text-on-surface-variant" dir="ltr">#49352A</span>
+</div>
+</button>
+<!-- Swatch 6: #C6A05E -->
+<button class="group text-start rounded-3xl vitrine-regular p-4 transition-transform duration-300 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" onclick="copyHex('#C6A05E', this)" type="button">
+<div class="h-32 rounded-2xl mb-4 relative overflow-hidden" style="background-color: #C6A05E;">
+<span class="absolute top-3 start-3 px-2.5 py-1 rounded-full text-[11px] font-en-body font-medium bg-primary-container/90 text-on-primary" dir="ltr">AA 4.9:1</span>
+</div>
+<div class="flex items-baseline justify-between gap-2 px-1">
+<div>
+<div class="font-ar-display font-bold text-base text-primary">ذهب عتيق مطفأ</div>
+<div class="text-xs font-ar-body text-on-tertiary-fixed-variant mt-0.5">لمسات دقيقة (&lt; 5% من الشاشة)</div>
+</div>
+<span class="font-en-body text-sm font-medium text-on-surface-variant" dir="ltr">#C6A05E</span>
+</div>
+</button>
+</div>
+</section>
+<!-- 2. Typography Specimen ("الخطوط والمقياس الطباعي") -->
+<section class="space-y-8" id="typography">
+<div class="flex items-end justify-between border-b border-outline-variant/30 pb-4">
+<div>
+<div class="flex items-center gap-2.5 mb-1.5">
+<span class="text-xs font-ar-body font-semibold text-secondary">02</span>
+<span class="h-px w-6 bg-secondary/40"></span>
+<span class="text-xs font-ar-body font-semibold text-secondary">الخطوط العربية واللاتينية</span>
+</div>
+<h3 class="text-2xl md:text-3xl font-bold font-ar-display text-primary">الخطوط والمقياس الطباعي</h3>
+</div>
+<div class="hidden sm:flex items-center gap-4 text-xs text-on-surface-variant">
+<span>العناوين: <strong class="text-primary">Cairo / Manrope</strong></span>
+<span>النصوص: <strong class="text-primary">IBM Plex Sans Arabic / Inter</strong></span>
+</div>
+</div>
+<div class="rounded-3xl vitrine-regular divide-y divide-outline-variant/25 overflow-hidden">
+<!-- Display -->
+<div class="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+<div class="lg:col-span-3 flex flex-col gap-1">
+<span class="font-en-display text-xs font-semibold text-secondary uppercase tracking-wider" dir="ltr">Display · 44px</span>
+<span class="text-xs font-ar-body text-on-surface-variant">Cairo Bold / Manrope Bold</span>
+</div>
+<div class="lg:col-span-9 space-y-2"><div class="font-ar-display font-bold text-4xl text-primary leading-[1.4]">المتحف الرقمي</div><div class="font-en-display font-bold text-3xl text-on-tertiary-fixed-variant leading-[1.25]" dir="ltr">Digital Museum</div></div>
+</div>
+<!-- H1 -->
+<div class="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+<div class="lg:col-span-3 flex flex-col gap-1">
+<span class="font-en-display text-xs font-semibold text-secondary uppercase tracking-wider" dir="ltr">H1 · 32px</span>
+<span class="text-xs font-ar-body text-on-surface-variant">Cairo SemiBold / Manrope SemiBold</span>
+</div>
+<div class="lg:col-span-9 space-y-1.5"><div class="font-ar-display font-semibold text-3xl text-primary leading-[1.45]">عنوان القسم</div><div class="font-en-display font-semibold text-2xl text-on-tertiary-fixed-variant leading-[1.25]" dir="ltr">Section title</div></div>
+</div>
+<!-- H2 -->
+<div class="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+<div class="lg:col-span-3 flex flex-col gap-1">
+<span class="font-en-display text-xs font-semibold text-secondary uppercase tracking-wider" dir="ltr">H2 · 22px</span>
+<span class="text-xs font-ar-body text-on-surface-variant">Cairo SemiBold / Manrope SemiBold</span>
+</div>
+<div class="lg:col-span-9 space-y-1"><div class="font-ar-display font-semibold text-xl text-primary leading-[1.45]">عنوان فرعي</div><div class="font-en-display font-semibold text-lg text-on-tertiary-fixed-variant leading-[1.3]" dir="ltr">Subsection title</div></div>
+</div>
+<!-- Body -->
+<div class="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+<div class="lg:col-span-3 flex flex-col gap-1">
+<span class="font-en-display text-xs font-semibold text-secondary uppercase tracking-wider" dir="ltr">Body · 16px</span>
+<span class="text-xs font-ar-body text-on-surface-variant">IBM Plex Sans Arabic / Inter</span>
+</div>
+<div class="lg:col-span-9 space-y-2"><p class="font-ar-body text-base text-primary leading-[1.7] max-w-2xl">نص فقرة تجريبي يوضح مقاس النص الأساسي وتباعد الأسطر.</p><p class="font-en-body text-sm text-on-tertiary-fixed-variant leading-[1.5] max-w-2xl" dir="ltr">Sample paragraph showing body size and line height.</p></div>
+</div>
+<!-- Caption -->
+<div class="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+<div class="lg:col-span-3 flex flex-col gap-1">
+<span class="font-en-display text-xs font-semibold text-secondary uppercase tracking-wider" dir="ltr">Caption · 12px</span>
+<span class="text-xs font-ar-body text-on-surface-variant">IBM Plex Sans Arabic / Inter</span>
+</div>
+<div class="lg:col-span-9 space-y-1"><div class="font-ar-body text-xs text-on-tertiary-fixed-variant">تعليق توضيحي · <span class="font-en-body" dir="ltr">Caption</span></div></div>
+</div>
+</div>
+</section>
+<!-- 3. Glass Levels ("مستويات الزجاج") -->
+<section class="space-y-8" id="glass-levels">
+<div class="flex items-end justify-between border-b border-outline-variant/30 pb-4">
+<div>
+<div class="flex items-center gap-2.5 mb-1.5">
+<span class="text-xs font-ar-body font-semibold text-secondary">03</span>
+<span class="h-px w-6 bg-secondary/40"></span>
+<span class="text-xs font-ar-body font-semibold text-secondary">العمق والشفافية</span>
+</div>
+<h3 class="text-2xl md:text-3xl font-bold font-ar-display text-primary">مستويات الزجاج</h3>
+</div>
+<span class="text-xs font-ar-body text-on-surface-variant hidden sm:inline">زجاج معماري طبيعي بحدود 1px وظلال دافئة</span>
+</div>
+<!-- Warm architectural backdrop to showcase glass translucency -->
+<div class="relative rounded-3xl p-8 md:p-10 bg-surface-container-high/70 border border-outline-variant/30 overflow-hidden">
+<!-- Subtle abstract architectural sun-disk & papyrus-stem lines -->
+<div class="pointer-events-none absolute -top-16 -start-16 w-64 h-64 rounded-full bg-secondary-fixed/50"></div>
+<div class="pointer-events-none absolute -bottom-20 end-12 w-72 h-72 rounded-full bg-primary-fixed/35"></div>
+<div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Light -->
+<div class="vitrine-light rounded-2xl p-6 flex flex-col justify-between min-h-[210px]">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="text-lg font-bold font-ar-display text-primary">خفيف</span>
+<span class="text-xs font-en-body text-secondary font-medium" dir="ltr">Light · 45%</span>
+</div>
+<p class="text-sm font-ar-body text-on-tertiary-fixed-variant leading-relaxed">
+                    للبطاقات المضمنة، والخلفيات الثانوية، والحاويات التي تندمج مع جدار المعرض.
+                  </p>
+</div>
+<div class="pt-4 mt-4 border-t border-outline-variant/25 flex items-center justify-between text-xs text-on-surface-variant">
+<span>ضبابية</span>
+<span class="font-en-body" dir="ltr">blur(18px)</span>
+</div>
+</div>
+<!-- Regular -->
+<div class="vitrine-regular rounded-2xl p-6 flex flex-col justify-between min-h-[210px]">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="text-lg font-bold font-ar-display text-primary">عادي</span>
+<span class="text-xs font-en-body text-secondary font-medium" dir="ltr">Regular · 62%</span>
+</div>
+<p class="text-sm font-ar-body text-on-tertiary-fixed-variant leading-relaxed">
+                    المستوى القياسي لبطاقات القطع الأثرية، واللوحات التفاعلية، وقوائم العرض.
+                  </p>
+</div>
+<div class="pt-4 mt-4 border-t border-outline-variant/25 flex items-center justify-between text-xs text-on-surface-variant">
+<span>ضبابية</span>
+<span class="font-en-body" dir="ltr">blur(24px)</span>
+</div>
+</div>
+<!-- Elevated -->
+<div class="vitrine-elevated rounded-2xl p-6 flex flex-col justify-between min-h-[210px]">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="text-lg font-bold font-ar-display text-primary">مرتفع</span>
+<span class="text-xs font-en-body text-secondary font-medium" dir="ltr">Elevated · 78%</span>
+</div>
+<p class="text-sm font-ar-body text-on-tertiary-fixed-variant leading-relaxed">
+                    لأشرطة التنقل العائمة، والنوافذ الحوارية، والصفائح المنبثقة فوق المحتوى.
+                  </p>
+</div>
+<div class="pt-4 mt-4 border-t border-outline-variant/25 flex items-center justify-between text-xs text-on-surface-variant">
+<span>ضبابية</span>
+<span class="font-en-body" dir="ltr">blur(32px)</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Spacing & Radius ("المسافات والزوايا") -->
+<section class="space-y-8 pb-12" id="spacing-radius">
+<div class="flex items-end justify-between border-b border-outline-variant/30 pb-4">
+<div>
+<div class="flex items-center gap-2.5 mb-1.5">
+<span class="text-xs font-ar-body font-semibold text-secondary">04</span>
+<span class="h-px w-6 bg-secondary/40"></span>
+<span class="text-xs font-ar-body font-semibold text-secondary">الإيقاع الهندسي</span>
+</div>
+<h3 class="text-2xl md:text-3xl font-bold font-ar-display text-primary">المسافات والزوايا</h3>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Spacing Scale -->
+<div class="lg:col-span-7 rounded-3xl vitrine-regular p-6 md:p-8 space-y-5">
+<h4 class="text-base font-bold font-ar-display text-primary mb-4">مقياس المسافات (px)</h4>
+<div class="space-y-3">
+<div class="flex items-center gap-4">
+<span class="w-10 text-xs font-en-body text-on-surface-variant text-end" dir="ltr">4</span>
+<div class="h-3 rounded-full bg-primary-container" style="width: 4px;"></div>
+</div>
+<div class="flex items-center gap-4">
+<span class="w-10 text-xs font-en-body text-on-surface-variant text-end" dir="ltr">8</span>
+<div class="h-3 rounded-full bg-primary-container" style="width: 8px;"></div>
+</div>
+<div class="flex items-center gap-4">
+<span class="w-10 text-xs font-en-body text-on-surface-variant text-end" dir="ltr">12</span>
+<div class="h-3 rounded-full bg-primary-container" style="width: 12px;"></div>
+</div>
+<div class="flex items-center gap-4">
+<span class="w-10 text-xs font-en-body text-on-surface-variant text-end" dir="ltr">16</span>
+<div class="h-3 rounded-full bg-primary-container" style="width: 16px;"></div>
+</div>
+<div class="flex items-center gap-4">
+<span class="w-10 text-xs font-en-body text-on-surface-variant text-end" dir="ltr">24</span>
+<div class="h-3 rounded-full bg-primary-container" style="width: 24px;"></div>
+</div>
+<div class="flex items-center gap-4">
+<span class="w-10 text-xs font-en-body text-on-surface-variant text-end" dir="ltr">32</span>
+<div class="h-3 rounded-full bg-primary-container" style="width: 32px;"></div>
+</div>
+<div class="flex items-center gap-4">
+<span class="w-10 text-xs font-en-body text-on-surface-variant text-end" dir="ltr">48</span>
+<div class="h-3 rounded-full bg-primary-container" style="width: 48px;"></div>
+</div>
+<div class="flex items-center gap-4">
+<span class="w-10 text-xs font-en-body text-on-surface-variant text-end" dir="ltr">64</span>
+<div class="h-3 rounded-full bg-primary-container" style="width: 64px;"></div>
+</div>
+<div class="flex items-center gap-4">
+<span class="w-10 text-xs font-en-body text-on-surface-variant text-end" dir="ltr">96</span>
+<div class="h-3 rounded-full bg-primary-container" style="width: 96px;"></div>
+</div>
+</div>
+</div>
+<!-- Border Radius Samples -->
+<div class="lg:col-span-5 rounded-3xl vitrine-regular p-6 md:p-8 flex flex-col justify-between">
+<h4 class="text-base font-bold font-ar-display text-primary mb-6">استدارة الزوايا (Border Radius)</h4>
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-4">
+<div class="p-4 bg-surface-container-low/80 border border-outline-variant/40 flex flex-col items-center justify-center gap-2" style="border-radius: 8px;">
+<span class="font-en-body text-sm font-semibold text-primary" dir="ltr">8px</span>
+<span class="text-[11px] font-ar-body text-on-surface-variant">حقول الإدخال</span>
+</div>
+<div class="p-4 bg-surface-container-low/80 border border-outline-variant/40 flex flex-col items-center justify-center gap-2" style="border-radius: 16px;">
+<span class="font-en-body text-sm font-semibold text-primary" dir="ltr">16px</span>
+<span class="text-[11px] font-ar-body text-on-surface-variant">الأزرار</span>
+</div>
+<div class="p-4 bg-surface-container-low/80 border border-outline-variant/40 flex flex-col items-center justify-center gap-2" style="border-radius: 24px;">
+<span class="font-en-body text-sm font-semibold text-primary" dir="ltr">24px</span>
+<span class="text-[11px] font-ar-body text-on-surface-variant">البطاقات</span>
+</div>
+<div class="p-4 bg-surface-container-low/80 border border-outline-variant/40 flex flex-col items-center justify-center gap-2" style="border-radius: 32px;">
+<span class="font-en-body text-sm font-semibold text-primary" dir="ltr">32px</span>
+<span class="text-[11px] font-ar-body text-on-surface-variant">الألواح</span>
+</div>
+<div class="col-span-2 sm:col-span-1 lg:col-span-2 p-4 bg-surface-container-low/80 border border-outline-variant/40 flex flex-col items-center justify-center gap-2 rounded-full">
+<span class="font-en-body text-sm font-semibold text-primary" dir="ltr">full</span>
+<span class="text-[11px] font-ar-body text-on-surface-variant">الأزرار الدائرية والشارات</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</div>
+<!-- Subtle Copy Toast -->
+<div class="fixed bottom-6 start-6 z-50 px-4 py-2.5 rounded-full bg-primary-container text-on-primary text-xs font-ar-body shadow-lg opacity-0 pointer-events-none transition-opacity duration-300" id="copy-toast">
+    تم نسخ الرمز اللوني
+  </div>
+<script>
+    const motionBtn = document.getElementById('toggle-motion');
+    const transparencyBtn = document.getElementById('toggle-transparency');
+
+    motionBtn.addEventListener('click', () => {
+      document.body.classList.toggle('reduce-motion');
+      motionBtn.classList.toggle('text-primary');
+      motionBtn.classList.toggle('font-bold');
+    });
+
+    transparencyBtn.addEventListener('click', () => {
+      document.body.classList.toggle('reduce-transparency');
+      transparencyBtn.classList.toggle('text-primary');
+      transparencyBtn.classList.toggle('font-bold');
+    });
+
+    function copyHex(hex) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(hex);
+      }
+      const toast = document.getElementById('copy-toast');
+      toast.textContent = `تم نسخ الرمز اللوني ${hex}`;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0');
+      }, 1800);
+    }
+  </script>
+</body></html>

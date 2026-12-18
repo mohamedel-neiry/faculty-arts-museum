@@ -1,0 +1,13 @@
+[
+  { "name": "splash-desktop", "title": "Splash — desktop", "stitch": "s01_splash_desktop", "stitchNote": "arch, emblem, hairline loader", "flutter": "01b-splash-desktop-ar-dark", "height": 560 },
+  { "name": "splash-mobile", "title": "Splash — mobile", "stitch": "s02_splash_mobile", "flutter": "01c-splash-mobile-en-midnight", "height": 760 },
+  { "name": "onboarding-desktop", "title": "Onboarding — desktop split layout", "stitch": "s06_onb_desktop", "flutter": "02-onboarding-1-desktop-ar-light", "height": 560 },
+  { "name": "onboarding-mobile", "title": "Onboarding — mobile floating composition", "stitch": "r3_onb_layouts_1", "flutter": "81-onboarding-1-mobile-ar-light", "height": 760 },
+  { "name": "onboarding-3d-mobile", "title": "Onboarding step 3 — preview model with label", "stitch": "s05_onb3_mobile", "flutter": "09-onboarding-3-mobile-ar-midnight-3d", "height": 760 },
+  { "name": "viewer-desktop", "title": "3D viewer — desktop", "stitch": "s10_viewer_desktop", "flutter": "30-viewer-before-desktop-ar-dark", "height": 560 },
+  { "name": "viewer-mobile", "title": "3D viewer — mobile", "stitch": "s11_viewer_mobile", "flutter": "21-ds-viewer-mobile-en-midnight", "height": 760 },
+  { "name": "foundations-desktop", "title": "Design system — foundations", "stitch": "r1_edit_content_1", "flutter": "11-ds-foundations-desktop-ar-light", "height": 560 },
+  { "name": "components-desktop", "title": "Design system — components", "stitch": "r1_edit_content_2", "flutter": "14-ds-components-desktop-ar-midnight", "height": 560 },
+  { "name": "design-system-tablet", "title": "Design system — tablet with rail", "stitch": "s12_ds_tablet", "flutter": "15-ds-components-tablet-en-light", "height": 760 },
+  { "name": "overlays-mobile", "title": "Confirm dialog and bottom sheet — mobile", "stitch": "s09_overlays_mobile", "flutter": "40-confirm-dialog-mobile-ar-light", "height": 760 }
+]

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="light" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>المتحف الرقمي · كلية الآداب — جامعة كفر الشيخ</title>
+<!-- Google Fonts: Cairo, IBM Plex Sans Arabic, Manrope, Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-container": "#39261c",
+            "secondary-fixed-dim": "#e9c07b",
+            "on-primary-container": "#759992",
+            "secondary-fixed": "#ffdea9",
+            "primary": "#001a16",
+            "on-secondary-container": "#795a1f",
+            "outline": "#717976",
+            "on-error-container": "#93000a",
+            "surface-bright": "#fff8f2",
+            "on-primary-fixed-variant": "#2a4d47",
+            "on-secondary-fixed": "#271900",
+            "primary-fixed": "#c5eae2",
+            "on-primary-fixed": "#00201c",
+            "surface-tint": "#42655f",
+            "on-error": "#ffffff",
+            "on-primary": "#ffffff",
+            "on-surface": "#241a07",
+            "on-tertiary-fixed-variant": "#574237",
+            "inverse-surface": "#3a2f1a",
+            "on-background": "#241a07",
+            "error-container": "#ffdad6",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed-variant": "#5d4206",
+            "secondary": "#78591e",
+            "primary-fixed-dim": "#a9cec6",
+            "surface-container-highest": "#f3e0c2",
+            "tertiary-fixed-dim": "#dfc0b1",
+            "on-tertiary-fixed": "#28180e",
+            "surface-container-high": "#f9e6c7",
+            "primary-container": "#0b302b",
+            "on-secondary": "#ffffff",
+            "surface-dim": "#ebd8ba",
+            "secondary-container": "#fed48d",
+            "surface": "#fff8f2",
+            "error": "#ba1a1a",
+            "inverse-primary": "#a9cec6",
+            "on-surface-variant": "#414846",
+            "surface-variant": "#f3e0c2",
+            "outline-variant": "#c1c8c5",
+            "on-tertiary": "#ffffff",
+            "background": "#fff8f2",
+            "surface-container-low": "#fff2e0",
+            "tertiary": "#221209",
+            "on-tertiary-container": "#a78c7e",
+            "surface-container": "#ffebcd",
+            "tertiary-fixed": "#fcdccc",
+            "inverse-on-surface": "#ffefd6"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Cairo",
+              "Manrope",
+              "sans-serif"
+            ],
+            "display": [
+              "Cairo",
+              "Manrope",
+              "sans-serif"
+            ],
+            "body": [
+              "IBM Plex Sans Arabic",
+              "Inter",
+              "sans-serif"
+            ],
+            "label": [
+              "IBM Plex Sans Arabic",
+              "Inter",
+              "sans-serif"
+            ]
+          },
+          "fontSize": {}
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+      line-height: 1.7;
+    }
+    h1, h2, h3, h4, .font-headline {
+      font-family: 'Cairo', 'Manrope', sans-serif;
+      line-height: 1.45;
+    }
+    .vitrine-glass {
+      background: rgba(255, 248, 242, 0.62);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: 0 24px 48px -12px rgba(73, 53, 42, 0.12);
+    }
+    .vitrine-card {
+      background: rgba(255, 248, 242, 0.58);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: 0 20px 40px -14px rgba(11, 48, 43, 0.10);
+      transition: transform 300ms cubic-bezier(0.2, 0, 0, 1), box-shadow 300ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .vitrine-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 28px 56px -14px rgba(11, 48, 43, 0.16);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary-container selection:text-on-primary">
+<!-- Ambient Gallery Light Pool -->
+<div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+<div class="absolute -top-40 right-1/4 w-[720px] h-[720px] rounded-full bg-surface-container-high/50 blur-3xl"></div>
+<div class="absolute top-1/2 -left-32 w-[560px] h-[560px] rounded-full bg-surface-container/40 blur-3xl"></div>
+</div>
+<!-- 1. Glass Top Navigation Bar -->
+<header class="docked full-width top-0 sticky z-50 bg-surface/75 backdrop-blur-xl shadow-sm">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-8 py-4">
+<!-- Brand / Logo Mark -->
+<a class="flex items-center gap-3 group" href="#">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center text-secondary-fixed shadow-sm">
+<span class="material-symbols-outlined text-xl">account_balance</span>
+</div>
+<span class="text-xl font-headline font-bold text-primary tracking-tight">المتحف الرقمي · كلية الآداب</span>
+</a>
+<!-- Navigation Links -->
+<nav class="hidden lg:flex items-center gap-7 font-headline text-base font-semibold">
+<a class="text-primary font-bold border-b-2 border-secondary pb-1 transition-colors duration-300" href="#">الرئيسية</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#featured">المجموعة</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#categories">التصنيفات</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">البحث</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">المفضلة</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#about">عن المتحف</a>
+</nav>
+<!-- Trailing Actions: EN + Settings -->
+<div class="flex items-center gap-3">
+<button class="h-11 px-4 rounded-xl bg-surface-container-low/80 border border-outline-variant/40 text-primary font-label text-sm font-semibold hover:bg-surface-container transition-colors duration-300" type="button">
+          EN
+        </button>
+<button aria-label="الإعدادات" class="w-11 h-11 rounded-full bg-surface-container-low/80 border border-outline-variant/40 flex items-center justify-center text-primary hover:bg-surface-container transition-colors duration-300" type="button">
+<span class="material-symbols-outlined text-xl">settings</span>
+</button>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-8">
+<!-- 2. Cinematic Editorial HERO -->
+<section class="py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Start Side (Right in RTL): Tall Architectural Arch Composition -->
+<div class="lg:col-span-5 flex justify-center">
+<div class="relative w-full max-w-md h-[460px] rounded-t-full rounded-b-3xl vitrine-glass border border-outline-variant/40 p-6 flex flex-col items-center justify-end overflow-hidden">
+<!-- Outer Sandstone Arch -->
+<div class="absolute inset-x-8 top-8 bottom-16 rounded-t-full border border-secondary/30 bg-surface-container-low/50"></div>
+<!-- Inner Deep Arch -->
+<div class="absolute inset-x-16 top-16 bottom-20 rounded-t-full border border-outline-variant/40 bg-surface-container/40 flex items-center justify-center">
+<div class="w-20 h-20 rounded-full border border-secondary/30 flex items-center justify-center text-primary-container/40">
+<span class="material-symbols-outlined text-4xl">wb_sunny</span>
+</div>
+</div>
+<!-- Vitrine Pedestal -->
+<div class="relative z-10 w-3/4 h-16 rounded-t-xl bg-surface-container-highest/90 border-t border-x border-outline-variant/50 flex items-center justify-center">
+<div class="w-12 h-0.5 bg-secondary/50 rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- End Side (Left in RTL): Editorial Typography & Actions -->
+<div class="lg:col-span-7 flex flex-col items-start text-right space-y-6">
+<div class="flex items-center gap-3">
+<span class="w-8 h-px bg-secondary"></span>
+<span class="text-sm font-label font-medium text-secondary">قاعة العرض الرقمية</span>
+</div>
+<h1 class="text-4xl lg:text-6xl font-headline font-bold text-primary leading-tight">
+          متحف كلية الآداب الرقمي
+        </h1>
+<p class="text-xl lg:text-2xl font-headline font-semibold text-on-tertiary-fixed-variant">
+          جامعة كفر الشيخ
+        </p>
+<div class="pt-4 flex flex-wrap items-center gap-4">
+<a class="h-12 px-8 rounded-2xl bg-primary-container text-on-primary font-headline font-semibold text-base flex items-center gap-2 hover:bg-primary transition-colors duration-300 shadow-sm" href="#featured">
+<span>استكشف المجموعة</span>
+<span class="material-symbols-outlined text-lg">arrow_back</span>
+</a>
+<a class="h-12 px-8 rounded-2xl vitrine-glass border border-outline-variant/50 text-primary font-headline font-semibold text-base flex items-center gap-2 hover:bg-surface-container-low transition-colors duration-300" href="#">
+<span class="material-symbols-outlined text-lg">search</span>
+<span>ابحث في القطع</span>
+</a>
+</div>
+</div>
+</section>
+<!-- 3. Thin Statistics Band -->
+<section class="py-6">
+<div class="vitrine-glass border border-outline-variant/40 rounded-2xl px-8 py-5 flex flex-wrap items-center justify-center gap-6 md:gap-12 text-center">
+<div class="flex items-center gap-3">
+<span class="text-2xl font-headline font-bold text-primary">21</span>
+<span class="text-base font-body text-on-surface-variant">قطعة</span>
+</div>
+<span aria-hidden="true" class="text-secondary text-lg">·</span>
+<div class="flex items-center gap-3">
+<span class="text-2xl font-headline font-bold text-primary">8</span>
+<span class="text-base font-body text-on-surface-variant">متاحف</span>
+</div>
+<span aria-hidden="true" class="text-secondary text-lg">·</span>
+<div class="flex items-center gap-3">
+<span class="text-2xl font-headline font-bold text-primary">5</span>
+<span class="text-base font-body text-on-surface-variant">تصنيفات مقترحة</span>
+</div>
+</div>
+</section>
+<!-- 4. "قطع مختارة" Featured Artifacts -->
+<section class="py-20" id="featured">
+<div class="flex items-center justify-between mb-10">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<span class="w-6 h-px bg-secondary"></span>
+<span class="text-xs font-label font-medium text-secondary">المعرض الدائم</span>
+</div>
+<h2 class="text-3xl font-headline font-bold text-primary">قطع مختارة</h2>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Card 1 -->
+<article class="vitrine-card rounded-3xl border border-outline-variant/40 p-5 flex flex-col">
+<div class="h-72 rounded-t-full rounded-b-2xl bg-surface-container-low/80 border border-outline-variant/30 flex flex-col items-center justify-center p-6 text-center mb-5">
+<span class="material-symbols-outlined text-5xl text-primary-container/50 mb-3">accessibility_new</span>
+<span class="text-xs font-label text-on-surface-variant/80">صورة القطعة قيد الإعداد</span>
+</div>
+<h3 class="text-lg font-headline font-bold text-primary mb-1">كاعبر (شيخ البلد)</h3>
+<p class="text-sm font-body text-on-surface-variant">المتحف المصري بالتحرير</p>
+</article>
+<!-- Card 2 -->
+<article class="vitrine-card rounded-3xl border border-outline-variant/40 p-5 flex flex-col">
+<div class="h-72 rounded-t-full rounded-b-2xl bg-surface-container-low/80 border border-outline-variant/30 flex flex-col items-center justify-center p-6 text-center mb-5">
+<span class="material-symbols-outlined text-5xl text-primary-container/50 mb-3">tablet</span>
+<span class="text-xs font-label text-on-surface-variant/80">صورة القطعة قيد الإعداد</span>
+</div>
+<h3 class="text-lg font-headline font-bold text-primary mb-1">لوحة حجر رشيد</h3>
+<p class="text-sm font-body text-on-surface-variant">المتحف البريطاني</p>
+</article>
+<!-- Card 3 -->
+<article class="vitrine-card rounded-3xl border border-outline-variant/40 p-5 flex flex-col">
+<div class="h-72 rounded-t-full rounded-b-2xl bg-surface-container-low/80 border border-outline-variant/30 flex flex-col items-center justify-center p-6 text-center mb-5">
+<span class="material-symbols-outlined text-5xl text-primary-container/50 mb-3">face</span>
+<span class="text-xs font-label text-on-surface-variant/80">صورة القطعة قيد الإعداد</span>
+</div>
+<h3 class="text-lg font-headline font-bold text-primary mb-1">رأس الملكة نفرتيتي</h3>
+<p class="text-sm font-body text-on-surface-variant">متحف برلين الجديد</p>
+</article>
+<!-- Card 4 -->
+<article class="vitrine-card rounded-3xl border border-outline-variant/40 p-5 flex flex-col">
+<div class="h-72 rounded-t-full rounded-b-2xl bg-surface-container-low/80 border border-outline-variant/30 flex flex-col items-center justify-center p-6 text-center mb-5">
+<span class="material-symbols-outlined text-5xl text-primary-container/50 mb-3">history_edu</span>
+<span class="text-xs font-label text-on-surface-variant/80">صورة القطعة قيد الإعداد</span>
+</div>
+<h3 class="text-lg font-headline font-bold text-primary mb-1">الكاتب المصري</h3>
+<p class="text-sm font-body text-on-surface-variant">المتحف المصري بالتحرير</p>
+</article>
+</div>
+</section>
+<!-- 5. "التصنيفات" Five Category Tiles in Asymmetric Editorial Grid -->
+<section class="py-16" id="categories">
+<div class="mb-10">
+<div class="flex items-center gap-3 mb-2">
+<span class="w-6 h-px bg-secondary"></span>
+<span class="text-xs font-label font-medium text-secondary">فهرسة المجموعة</span>
+</div>
+<h2 class="text-3xl font-headline font-bold text-primary">التصنيفات</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Tile 1 (Wide: 6 cols) -->
+<a class="md:col-span-6 vitrine-card rounded-3xl border border-outline-variant/40 p-8 flex flex-col justify-between min-h-[180px] group" href="#">
+<div class="flex items-center justify-between">
+<span class="text-xs font-label font-medium text-secondary bg-surface-container-low px-3 py-1 rounded-full border border-secondary/20">تصنيف مقترح</span>
+<span class="material-symbols-outlined text-2xl text-primary-container/60 group-hover:text-primary transition-colors">crown</span>
+</div>
+<div class="pt-6 flex items-baseline justify-between">
+<h3 class="text-2xl font-headline font-bold text-primary">تماثيل ورؤوس ملكية</h3>
+<span class="text-sm font-body text-on-surface-variant">(4 قطع)</span>
+</div>
+</a>
+<!-- Tile 2 (Wide: 6 cols) -->
+<a class="md:col-span-6 vitrine-card rounded-3xl border border-outline-variant/40 p-8 flex flex-col justify-between min-h-[180px] group" href="#">
+<div class="flex items-center justify-between">
+<span class="text-xs font-label font-medium text-secondary bg-surface-container-low px-3 py-1 rounded-full border border-secondary/20">تصنيف مقترح</span>
+<span class="material-symbols-outlined text-2xl text-primary-container/60 group-hover:text-primary transition-colors">temple_hindu</span>
+</div>
+<div class="pt-6 flex items-baseline justify-between">
+<h3 class="text-2xl font-headline font-bold text-primary">المعبودات والآلهة</h3>
+<span class="text-sm font-body text-on-surface-variant">(8)</span>
+</div>
+</a>
+<!-- Tile 3 (4 cols) -->
+<a class="md:col-span-4 vitrine-card rounded-3xl border border-outline-variant/40 p-7 flex flex-col justify-between min-h-[168px] group" href="#">
+<div class="flex items-center justify-between">
+<span class="text-xs font-label font-medium text-secondary bg-surface-container-low px-3 py-1 rounded-full border border-secondary/20">تصنيف مقترح</span>
+<span class="material-symbols-outlined text-2xl text-primary-container/60 group-hover:text-primary transition-colors">person</span>
+</div>
+<div class="pt-6 flex items-baseline justify-between">
+<h3 class="text-xl font-headline font-bold text-primary">تماثيل الأفراد</h3>
+<span class="text-sm font-body text-on-surface-variant">(5)</span>
+</div>
+</a>
+<!-- Tile 4 (4 cols) -->
+<a class="md:col-span-4 vitrine-card rounded-3xl border border-outline-variant/40 p-7 flex flex-col justify-between min-h-[168px] group" href="#">
+<div class="flex items-center justify-between">
+<span class="text-xs font-label font-medium text-secondary bg-surface-container-low px-3 py-1 rounded-full border border-secondary/20">تصنيف مقترح</span>
+<span class="material-symbols-outlined text-2xl text-primary-container/60 group-hover:text-primary transition-colors">inventory_2</span>
+</div>
+<div class="pt-6 flex items-baseline justify-between">
+<h3 class="text-xl font-headline font-bold text-primary">آثار جنائزية</h3>
+<span class="text-sm font-body text-on-surface-variant">(2)</span>
+</div>
+</a>
+<!-- Tile 5 (4 cols) -->
+<a class="md:col-span-4 vitrine-card rounded-3xl border border-outline-variant/40 p-7 flex flex-col justify-between min-h-[168px] group" href="#">
+<div class="flex items-center justify-between">
+<span class="text-xs font-label font-medium text-secondary bg-surface-container-low px-3 py-1 rounded-full border border-secondary/20">تصنيف مقترح</span>
+<span class="material-symbols-outlined text-2xl text-primary-container/60 group-hover:text-primary transition-colors">article</span>
+</div>
+<div class="pt-6 flex items-baseline justify-between">
+<h3 class="text-xl font-headline font-bold text-primary">لوحات ونقوش</h3>
+<span class="text-sm font-body text-on-surface-variant">(2)</span>
+</div>
+</a>
+</div>
+</section>
+<!-- 6. Editorial Storytelling Split Section -->
+<section class="py-20" id="about">
+<div class="vitrine-glass border border-outline-variant/40 rounded-3xl p-10 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-8 space-y-6">
+<div class="flex items-center gap-3">
+<span class="w-6 h-px bg-secondary"></span>
+<span class="text-xs font-label font-medium text-secondary">رسالة المتحف</span>
+</div>
+<h2 class="text-3xl lg:text-4xl font-headline font-bold text-primary leading-snug">
+            «من صفحات الكتالوج إلى قاعة العرض الرقمية»
+          </h2>
+<p class="text-base font-body text-on-surface-variant max-w-2xl leading-relaxed border-r-2 border-secondary/40 pr-4">
+            نص تعريفي يُضاف من إدارة الكلية
+          </p>
+</div>
+<div class="lg:col-span-4 flex justify-center">
+<div class="w-48 h-64 rounded-t-full rounded-b-2xl bg-surface-container-low/70 border border-outline-variant/40 flex flex-col items-center justify-center p-6">
+<div class="w-16 h-16 rounded-full border border-secondary/30 flex items-center justify-center text-primary-container/50 mb-4">
+<span class="material-symbols-outlined text-3xl">menu_book</span>
+</div>
+<div class="w-16 h-px bg-secondary/40"></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- 7. Elegant Dark Green Footer -->
+<footer class="bg-primary-container text-inverse-on-surface mt-12">
+<div class="max-w-7xl mx-auto px-8 py-12 flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex flex-col items-center md:items-start gap-2">
+<span class="text-xl font-headline font-bold text-inverse-on-surface">المتحف الرقمي · كلية الآداب</span>
+<span class="text-sm font-body text-primary-fixed-dim">كلية الآداب — جامعة كفر الشيخ</span>
+</div>
+<nav class="flex flex-wrap justify-center items-center gap-6 text-sm font-body text-primary-fixed-dim">
+<a class="hover:text-inverse-on-surface transition-colors duration-300" href="#">الرئيسية</a>
+<a class="hover:text-inverse-on-surface transition-colors duration-300" href="#featured">المجموعة</a>
+<a class="hover:text-inverse-on-surface transition-colors duration-300" href="#categories">التصنيفات</a>
+<a class="hover:text-inverse-on-surface transition-colors duration-300" href="#">البحث</a>
+<a class="hover:text-inverse-on-surface transition-colors duration-300" href="#">المفضلة</a>
+<a class="hover:text-inverse-on-surface transition-colors duration-300" href="#about">عن المتحف</a>
+</nav>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,57 @@
+{
+  "started": "2026-12-14T15:25:15.025Z",
+  "checks": [
+    {
+      "name": "search without hamza finds \"رأس تمثال للملك أخناتون\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "search with diacritics finds Thutmose III",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "search suggestions are offered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "typing puts the query in the URL",
+      "ok": true,
+      "detail": "?q=سيرابيس"
+    },
+    {
+      "name": "typing does not add a history entry per pause",
+      "ok": true,
+      "detail": "7 → 7"
+    },
+    {
+      "name": "a search result opened right after typing opens at its own address",
+      "ok": true,
+      "detail": "/artifacts/ART-0003"
+    },
+    {
+      "name": "collection: a card opened after searching opens at its own address",
+      "ok": true,
+      "detail": "/artifacts/ART-0001"
+    },
+    {
+      "name": "reloading that address shows the same artifact",
+      "ok": true,
+      "detail": "/artifacts/ART-0001"
+    },
+    {
+      "name": "English UI searches the Arabic catalogue (المتروبوليتان)",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "screenshots": [
+    "f-search-akhenaten-desktop-ar.png",
+    "f-search-empty-query-desktop-ar.png",
+    "f-search-met-mobile-en-midnight.png"
+  ],
+  "errors": [],
+  "finished": "2026-12-14T15:26:08.758Z"
+}

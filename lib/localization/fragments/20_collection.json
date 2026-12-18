@@ -1,0 +1,343 @@
+{
+  "collectionEyebrow": {
+    "en": "The collection",
+    "ar": "المجموعة",
+    "description": "Collection page: eyebrow above the title."
+  },
+  "collectionTitle": {
+    "en": "Artifacts of the collection",
+    "ar": "مجموعة القطع الأثرية",
+    "description": "Collection page: main title."
+  },
+  "collectionLead": {
+    "en": "Every object as recorded in the museum catalogue. Search, filter and sort; the address of the page follows your view, so it can be bookmarked or shared.",
+    "ar": "كل قطعة كما وردت في كتالوج المتحف. ابحث وصفِّ ورتِّب كما تشاء؛ يتبع عنوان الصفحة طريقة العرض الحالية، فيمكنك حفظه أو مشاركته.",
+    "description": "Collection page: lead paragraph under the title."
+  },
+  "collectionOutOfTotal": {
+    "en": "out of {total}",
+    "ar": "من أصل {total}",
+    "description": "Collection page: shown after the result count when filters are active (e.g. '8 artifacts out of 21').",
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "collectionSearchHint": {
+    "en": "Search by name, museum or museum number",
+    "ar": "ابحث بالاسم أو المتحف أو الرقم المتحفي",
+    "description": "Collection page: search field placeholder."
+  },
+  "collectionFilterCategory": {
+    "en": "Category (proposed)",
+    "ar": "التصنيف (مقترح)",
+    "description": "Collection filters: category filter label. Categories are proposals, not approved classifications."
+  },
+  "collectionFilterMuseum": {
+    "en": "Museum",
+    "ar": "المتحف",
+    "description": "Collection filters: museum filter label."
+  },
+  "collectionFilterCity": {
+    "en": "City",
+    "ar": "المدينة",
+    "description": "Collection filters: city filter label."
+  },
+  "collectionFilterPeriod": {
+    "en": "Period",
+    "ar": "الفترة",
+    "description": "Collection filters: period filter label."
+  },
+  "collectionFilterSort": {
+    "en": "Sort",
+    "ar": "الترتيب",
+    "description": "Collection filters: sort order label."
+  },
+  "collectionFilterAll": {
+    "en": "All",
+    "ar": "الكل",
+    "description": "Collection filters: the option that removes a filter."
+  },
+  "collectionSortCatalogue": {
+    "en": "Catalogue order",
+    "ar": "ترتيب الكتالوج",
+    "description": "Sort option: the order of the museum catalogue."
+  },
+  "collectionSortName": {
+    "en": "Name",
+    "ar": "الاسم",
+    "description": "Sort option: by Arabic name."
+  },
+  "collectionSortOldest": {
+    "en": "Oldest first",
+    "ar": "الأقدم أولًا",
+    "description": "Sort option: oldest first."
+  },
+  "collectionSortNewest": {
+    "en": "Newest first",
+    "ar": "الأحدث أولًا",
+    "description": "Sort option: newest first."
+  },
+  "collectionUndatedLast": {
+    "en": "Artifacts without a date that can be ordered are listed last.",
+    "ar": "تُدرج في النهاية القطع التي لا يتوفر لها تاريخ يمكن الترتيب به.",
+    "description": "Collection page: note shown when sorting by date and some results have no usable date."
+  },
+  "collectionLayoutLabel": {
+    "en": "Layout",
+    "ar": "طريقة العرض",
+    "description": "Collection page: group label of the grid/list toggle."
+  },
+  "collectionLayoutGrid": {
+    "en": "Grid view",
+    "ar": "عرض شبكي",
+    "description": "Collection page: grid layout button."
+  },
+  "collectionLayoutList": {
+    "en": "List view",
+    "ar": "عرض قائمة",
+    "description": "Collection page: list layout button."
+  },
+  "collectionFiltersButton": {
+    "en": "{count, plural, =0{Filter and sort} other{Filter and sort ({count})}}",
+    "ar": "{count, plural, =0{التصفية والترتيب} other{التصفية والترتيب ({count})}}",
+    "description": "Collection page (mobile): button that opens the filter sheet; count = number of active filters.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "collectionFiltersSheetTitle": {
+    "en": "Filter and sort",
+    "ar": "التصفية والترتيب",
+    "description": "Title of the filter sheet."
+  },
+  "collectionShowResults": {
+    "en": "{count, plural, =0{No results} =1{Show 1 result} other{Show {count} results}}",
+    "ar": "{count, plural, =0{لا توجد نتائج} =1{عرض نتيجة واحدة} =2{عرض نتيجتين} few{عرض {count} نتائج} many{عرض {count} نتيجة} other{عرض {count} نتيجة}}",
+    "description": "Filter sheet: button that applies the filters.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "collectionResetFilters": {
+    "en": "Reset",
+    "ar": "إعادة الضبط",
+    "description": "Filter sheet: clears the filters chosen in the sheet."
+  },
+  "collectionActiveFilters": {
+    "en": "Active filters",
+    "ar": "عوامل التصفية المفعّلة",
+    "description": "Collection page: label of the row of active filter chips."
+  },
+  "collectionSearchChip": {
+    "en": "Search: {text}",
+    "ar": "البحث: {text}",
+    "description": "Active filter chip for the search text.",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "collectionRemoveFilter": {
+    "en": "Remove filter: {label}",
+    "ar": "إزالة عامل التصفية: {label}",
+    "description": "Tooltip of the remove button of an active filter chip.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "collectionClearAll": {
+    "en": "Clear all",
+    "ar": "مسح الكل",
+    "description": "Removes every active filter and the search text."
+  },
+  "collectionEmptyTitle": {
+    "en": "No artifacts match this view",
+    "ar": "لا توجد قطع تطابق هذا العرض",
+    "description": "Collection page: empty state title."
+  },
+  "collectionEmptyBody": {
+    "en": "Try other words or remove some filters.",
+    "ar": "جرّب كلمات أخرى أو أزل بعض عوامل التصفية.",
+    "description": "Collection page: empty state message."
+  },
+  "collectionClearFilters": {
+    "en": "Clear filters",
+    "ar": "مسح عوامل التصفية",
+    "description": "Collection page: empty state button."
+  },
+  "collectionCategoriesLabel": {
+    "en": "Browse by proposed category",
+    "ar": "تصفّح حسب التصنيف المقترح",
+    "description": "Collection page: label of the category chips row."
+  },
+  "collectionOptionWithCount": {
+    "en": "{label}, {count}",
+    "ar": "{label}، {count}",
+    "description": "Screen-reader label of a filter option and its number of artifacts.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "collectionResultsHeading": {
+    "en": "Results",
+    "ar": "النتائج",
+    "description": "Collection page: screen-reader heading of the result list."
+  },
+  "categoriesEyebrow": {
+    "en": "Categories",
+    "ar": "التصنيفات",
+    "description": "Categories page: eyebrow."
+  },
+  "categoriesTitle": {
+    "en": "Browse by category",
+    "ar": "تصفّح حسب التصنيف",
+    "description": "Categories page: main title."
+  },
+  "categoriesSummary": {
+    "en": "{count, plural, =0{No proposed categories} =1{1 proposed category} other{{count} proposed categories}}",
+    "ar": "{count, plural, =0{لا توجد تصنيفات مقترحة} =1{تصنيف مقترح واحد} =2{تصنيفان مقترحان} few{{count} تصنيفات مقترحة} many{{count} تصنيفًا مقترحًا} other{{count} تصنيف مقترح}}",
+    "description": "Categories page: number of categories.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoriesViewArtifacts": {
+    "en": "View the artifacts",
+    "ar": "عرض القطع",
+    "description": "Categories page: link at the bottom of a category panel."
+  },
+  "categoriesPanelSemantics": {
+    "en": "{name}, {count}. Opens the collection filtered by this category.",
+    "ar": "{name}، {count}. يفتح المجموعة مصفّاةً بهذا التصنيف.",
+    "description": "Screen-reader label of a category panel.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "categoriesSamplesLabel": {
+    "en": "In this category",
+    "ar": "من قطع هذا التصنيف",
+    "description": "Categories page: label above the sample artifact names of a panel."
+  },
+  "categoriesArabicName": {
+    "en": "Proposed Arabic name",
+    "ar": "الاسم العربي المقترح",
+    "description": "Categories page (English interface): label of the category's proposed Arabic name."
+  },
+  "categoriesEmptyTitle": {
+    "en": "No categories yet",
+    "ar": "لا توجد تصنيفات بعد",
+    "description": "Categories page: empty state."
+  },
+  "searchEyebrow": {
+    "en": "Search",
+    "ar": "البحث",
+    "description": "Search page: eyebrow."
+  },
+  "searchTitle": {
+    "en": "Search the collection",
+    "ar": "ابحث في المجموعة",
+    "description": "Search page: main title."
+  },
+  "searchFieldHint": {
+    "en": "Name, museum, museum number, city or period",
+    "ar": "الاسم أو المتحف أو الرقم المتحفي أو المدينة أو الفترة",
+    "description": "Search page: placeholder of the large search field."
+  },
+  "searchFieldsLabel": {
+    "en": "Searched fields",
+    "ar": "الحقول التي يشملها البحث",
+    "description": "Search page: label of the list of searched fields."
+  },
+  "searchAlsoFields": {
+    "en": "Dates, materials and techniques, places of manufacture or discovery and permanent IDs are searched too. Diacritics and the different forms of hamza are ignored.",
+    "ar": "يشمل البحث أيضًا التواريخ والمواد والتقنيات وأماكن الصنع أو العثور والأرقام الدائمة، ولا يتأثر بالتشكيل ولا باختلاف صور الهمزة.",
+    "description": "Search page: explains the other searched fields and the Arabic-insensitive matching."
+  },
+  "searchPrompt": {
+    "en": "Start typing to search the collection, or choose a suggestion.",
+    "ar": "ابدأ الكتابة للبحث في المجموعة، أو اختر أحد الاقتراحات.",
+    "description": "Search page: shown while the search field is empty."
+  },
+  "searchSuggestionsTitle": {
+    "en": "Suggestions from the collection",
+    "ar": "اقتراحات من المجموعة",
+    "description": "Search page: title of the suggestion chips."
+  },
+  "searchSuggestMuseums": {
+    "en": "Museums",
+    "ar": "المتاحف",
+    "description": "Search page: suggestion group."
+  },
+  "searchSuggestPeriods": {
+    "en": "Periods",
+    "ar": "الفترات",
+    "description": "Search page: suggestion group."
+  },
+  "searchSuggestNames": {
+    "en": "Artifacts",
+    "ar": "القطع",
+    "description": "Search page: suggestion group of artifact names."
+  },
+  "searchNameMatches": {
+    "en": "Matches in the name",
+    "ar": "تطابق في اسم القطعة",
+    "description": "Search page: group of results whose name matches."
+  },
+  "searchOtherMatches": {
+    "en": "Matches in other fields",
+    "ar": "تطابق في حقول أخرى",
+    "description": "Search page: group of results matching other fields."
+  },
+  "searchMatchedIn": {
+    "en": "Found in: {field}",
+    "ar": "وُجد في: {field}",
+    "description": "Search page: which field of a result matched the search.",
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "searchPermanentId": {
+    "en": "Permanent ID",
+    "ar": "الرقم الدائم",
+    "description": "Search page: the permanent artifact ID (ART-0001) as a matched field."
+  },
+  "searchNoResultsTitle": {
+    "en": "No results for this search",
+    "ar": "لا توجد نتائج لهذا البحث",
+    "description": "Search page: no-results title."
+  },
+  "searchNoResultsBody": {
+    "en": "Check the spelling or try fewer words.",
+    "ar": "تحقّق من الكتابة أو جرّب عددًا أقل من الكلمات.",
+    "description": "Search page: no-results message."
+  },
+  "searchOpenInCollection": {
+    "en": "Open in the collection",
+    "ar": "افتح في المجموعة",
+    "description": "Search page: opens the collection page with the same search."
+  }
+}

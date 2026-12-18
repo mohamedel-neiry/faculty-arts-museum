@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>العارض ثلاثي الأبعاد | المتحف الرقمي - كلية الآداب جامعة كفر الشيخ</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500&amp;family=Inter:wght@400;500&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error-container": "#ffdad6",
+            "on-surface-variant": "#414846",
+            "on-primary-fixed-variant": "#2a4d47",
+            "error": "#ba1a1a",
+            "secondary-container": "#fed48d",
+            "surface-container": "#ffebcd",
+            "surface-tint": "#42655f",
+            "secondary-fixed": "#ffdea9",
+            "outline-variant": "#c1c8c5",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed": "#28180e",
+            "on-primary-fixed": "#00201c",
+            "primary": "#001a16",
+            "secondary-fixed-dim": "#e9c07b",
+            "inverse-primary": "#a9cec6",
+            "on-background": "#241a07",
+            "surface-bright": "#fff8f2",
+            "on-error-container": "#93000a",
+            "inverse-on-surface": "#ffefd6",
+            "on-tertiary-container": "#a78c7e",
+            "on-primary": "#ffffff",
+            "surface-container-highest": "#f3e0c2",
+            "tertiary": "#221209",
+            "outline": "#717976",
+            "on-primary-container": "#759992",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed-variant": "#574237",
+            "primary-fixed": "#c5eae2",
+            "background": "#fff8f2",
+            "inverse-surface": "#3a2f1a",
+            "primary-container": "#0b302b",
+            "on-secondary-container": "#795a1f",
+            "tertiary-fixed": "#fcdccc",
+            "on-secondary-fixed-variant": "#5d4206",
+            "primary-fixed-dim": "#a9cec6",
+            "surface-container-low": "#fff2e0",
+            "tertiary-container": "#39261c",
+            "on-secondary-fixed": "#271900",
+            "surface-variant": "#f3e0c2",
+            "surface": "#fff8f2",
+            "on-error": "#ffffff",
+            "surface-container-high": "#f9e6c7",
+            "on-surface": "#241a07",
+            "tertiary-fixed-dim": "#dfc0b1",
+            "surface-dim": "#ebd8ba",
+            "secondary": "#78591e"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Cairo",
+              "Manrope"
+            ],
+            "display": [
+              "Cairo",
+              "Manrope"
+            ],
+            "body": [
+              "IBM Plex Sans Arabic",
+              "Inter"
+            ],
+            "label": [
+              "IBM Plex Sans Arabic",
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    :root {
+      --midnight-bg: #040F0D;
+      --midnight-glass: rgba(250, 243, 232, 0.05);
+      --midnight-glass-elevated: rgba(250, 243, 232, 0.07);
+      --midnight-hairline: rgba(234, 215, 185, 0.10);
+      --midnight-sand: #EAD7B9;
+      --midnight-gold: #C6A05E;
+      --midnight-shadow: 0 24px 48px -12px rgba(4, 15, 13, 0.75);
+    }
+
+    body {
+      background-color: var(--midnight-bg);
+      color: var(--midnight-sand);
+      font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .midnight-stage-glass {
+      background: var(--midnight-glass);
+      backdrop-filter: blur(32px);
+      -webkit-backdrop-filter: blur(32px);
+      border: 1px solid var(--midnight-hairline);
+      box-shadow: var(--midnight-shadow);
+    }
+
+    .midnight-pill-glass {
+      background: var(--midnight-glass-elevated);
+      backdrop-filter: blur(32px);
+      -webkit-backdrop-filter: blur(32px);
+      border: 1px solid var(--midnight-hairline);
+      box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.6);
+    }
+
+    .midnight-chip-glass {
+      background: rgba(250, 243, 232, 0.04);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--midnight-hairline);
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+
+    /* Subtle ambient gallery light pool */
+    .gallery-light-pool {
+      background: radial-gradient(circle at 50% 35%, rgba(234, 215, 185, 0.06) 0%, rgba(11, 48, 43, 0.08) 45%, transparent 75%);
+    }
+
+    /* 3D Stage perspective */
+    .vessel-stage {
+      perspective: 900px;
+      touch-action: none;
+    }
+
+    .vessel-object {
+      transform-style: preserve-3d;
+      transition: transform 0.15s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .vessel-object.is-resetting {
+      transition: transform 0.6s cubic-bezier(0.05, 0.7, 0.1, 1);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen flex flex-col items-center justify-between select-none">
+<!-- Mobile Frame Container (390px centered on desktop, full width on mobile) -->
+<div class="relative w-full max-w-[390px] min-h-screen flex flex-col justify-between mx-auto overflow-hidden" id="viewer-shell">
+<!-- Ambient Night-Exhibition Light Pool -->
+<div class="pointer-events-none fixed inset-0 gallery-light-pool z-0"></div>
+<!-- TopAppBar (Shared Component) -->
+<header class="docked full-width top-0 z-30 bg-surface/60 dark:bg-primary/60 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center w-full px-4 h-16 max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<button aria-label="رجوع" class="w-12 h-12 rounded-full flex items-center justify-center text-primary dark:text-secondary-fixed hover:bg-surface-container/40 dark:hover:bg-primary-container/40 active:scale-95 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary-fixed focus-visible:ring-offset-2 focus-visible:ring-offset-primary" type="button">
+<span class="material-symbols-outlined text-2xl" data-icon="chevron_right">chevron_right</span>
+</button>
+<h1 class="font-headline text-lg font-semibold text-on-surface dark:text-secondary-fixed tracking-tight">العارض ثلاثي الأبعاد</h1>
+</div>
+<div class="w-12 h-12"></div>
+</div>
+</header>
+<!-- Main 3D Vitrine Stage -->
+<main class="relative z-10 flex-1 flex flex-col items-center justify-center px-4 pt-4 pb-6">
+<div class="midnight-stage-glass relative w-full h-[520px] rounded-[32px] flex flex-col items-center justify-between p-5 overflow-hidden cursor-grab active:cursor-grabbing" id="stage-container">
+<!-- Top Subtle Preview Chip -->
+<div class="w-full flex justify-start z-20">
+<div class="midnight-chip-glass inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed-dim opacity-80"></span>
+<span class="font-label text-xs font-medium text-secondary-fixed/90">نموذج معاينة</span>
+</div>
+</div>
+<!-- Interactive Abstract 3D Vessel on Pedestal -->
+<div class="vessel-stage relative flex-1 w-full flex flex-col items-center justify-center" id="vessel-stage">
+<div class="vessel-object relative flex flex-col items-center justify-center" id="vessel-object">
+<!-- Abstract Architectural Vessel (SVG) -->
+<svg class="drop-shadow-2xl" fill="none" height="220" viewbox="0 0 168 220" width="168" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<lineargradient gradientunits="userSpaceOnUse" id="vesselBody" x1="28" x2="140" y1="20" y2="200">
+<stop offset="0%" stop-color="#EAD7B9" stop-opacity="0.28"></stop>
+<stop offset="45%" stop-color="#C6A05E" stop-opacity="0.14"></stop>
+<stop offset="100%" stop-color="#0B302B" stop-opacity="0.45"></stop>
+</lineargradient>
+<lineargradient gradientunits="userSpaceOnUse" id="vesselRim" x1="52" x2="116" y1="18" y2="30">
+<stop offset="0%" stop-color="#EAD7B9" stop-opacity="0.55"></stop>
+<stop offset="100%" stop-color="#C6A05E" stop-opacity="0.2"></stop>
+</lineargradient>
+<lineargradient gradientunits="userSpaceOnUse" id="pedestalGrad" x1="34" x2="134" y1="188" y2="212">
+<stop offset="0%" stop-color="#EAD7B9" stop-opacity="0.16"></stop>
+<stop offset="100%" stop-color="#09231F" stop-opacity="0.5"></stop>
+</lineargradient>
+</defs>
+<!-- Vessel Silhouette -->
+<path d="M56 26 C56 26, 62 46, 54 64 C42 90, 32 114, 40 146 C46 168, 62 182, 84 182 C106 182, 122 168, 128 146 C136 114, 126 90, 114 64 C106 46, 112 26, 112 26 Z" fill="url(#vesselBody)" stroke="#EAD7B9" stroke-opacity="0.28" stroke-width="1"></path>
+<!-- Subtle Architectural Ribbing -->
+<path d="M46 112 C64 118, 104 118, 122 112" stroke="#EAD7B9" stroke-opacity="0.14" stroke-width="1"></path>
+<path d="M42 134 C64 141, 104 141, 126 134" stroke="#EAD7B9" stroke-opacity="0.1" stroke-width="1"></path>
+<!-- Vessel Rim -->
+<ellipse cx="84" cy="26" fill="url(#vesselRim)" rx="28" ry="6" stroke="#EAD7B9" stroke-opacity="0.35" stroke-width="1"></ellipse>
+<!-- Minimalist Pedestal -->
+<rect fill="url(#pedestalGrad)" height="16" rx="4" stroke="#EAD7B9" stroke-opacity="0.14" stroke-width="1" width="80" x="44" y="186"></rect>
+</svg>
+<!-- Soft Contact Shadow -->
+<div class="w-32 h-4 -mt-2 rounded-full bg-primary/80 blur-md opacity-80"></div>
+</div>
+</div>
+<!-- Subtle Bottom Alignment Spacer -->
+<div class="h-2"></div>
+</div>
+</main>
+<!-- Bottom Controls Area -->
+<footer class="relative z-20 w-full px-4 pb-8 pt-1 flex flex-col items-center gap-3">
+<!-- Hint Text -->
+<p class="font-body text-xs text-secondary-fixed/70 tracking-normal text-center">
+        اسحب للتدوير · قرّب بإصبعين
+      </p>
+<!-- Floating Glass Control Pill with 5 Circular 48px Icon Buttons -->
+<div class="midnight-pill-glass rounded-full p-1.5 flex items-center justify-center gap-1.5">
+<button aria-label="تصغير" class="w-12 h-12 rounded-full flex items-center justify-center text-secondary-fixed/85 hover:bg-primary-container/40 active:scale-95 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary-fixed" id="btn-zoom-out" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="zoom_out">zoom_out</span>
+</button>
+<button aria-label="تكبير" class="w-12 h-12 rounded-full flex items-center justify-center text-secondary-fixed/85 hover:bg-primary-container/40 active:scale-95 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary-fixed" id="btn-zoom-in" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="zoom_in">zoom_in</span>
+</button>
+<button aria-label="إعادة ضبط" class="w-12 h-12 rounded-full flex items-center justify-center text-secondary-fixed/85 hover:bg-primary-container/40 active:scale-95 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary-fixed" id="btn-reset" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="restart_alt">restart_alt</span>
+</button>
+<button aria-label="تدوير تلقائي" aria-pressed="false" class="w-12 h-12 rounded-full flex items-center justify-center text-secondary-fixed/85 hover:bg-primary-container/40 active:scale-95 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary-fixed" id="btn-auto-rotate" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="360">360</span>
+</button>
+<button aria-label="ملء الشاشة" class="w-12 h-12 rounded-full flex items-center justify-center text-secondary-fixed/85 hover:bg-primary-container/40 active:scale-95 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary-fixed" id="btn-fullscreen" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="fullscreen">fullscreen</span>
+</button>
+</div>
+</footer>
+</div>
+<script>
+    (function () {
+      const stage = document.getElementById('stage-container');
+      const vessel = document.getElementById('vessel-object');
+      const btnZoomIn = document.getElementById('btn-zoom-in');
+      const btnZoomOut = document.getElementById('btn-zoom-out');
+      const btnReset = document.getElementById('btn-reset');
+      const btnAutoRotate = document.getElementById('btn-auto-rotate');
+      const btnFullscreen = document.getElementById('btn-fullscreen');
+
+      let rotX = 0;
+      let rotY = 0;
+      let scale = 1;
+      let isDragging = false;
+      let startX = 0;
+      let startY = 0;
+      let autoRotate = false;
+      let rafId = null;
+
+      function applyTransform() {
+        vessel.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) scale(${scale})`;
+      }
+
+      function tickAutoRotate() {
+        if (!autoRotate) return;
+        rotY = (rotY + 0.35) % 360;
+        applyTransform();
+        rafId = requestAnimationFrame(tickAutoRotate);
+      }
+
+      stage.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        vessel.classList.remove('is-resetting');
+        stage.setPointerCapture(e.pointerId);
+      });
+
+      stage.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        startX = e.clientX;
+        startY = e.clientY;
+
+        rotY += dx * 0.45;
+        rotX = Math.max(-25, Math.min(25, rotX - dy * 0.35));
+        applyTransform();
+      });
+
+      stage.addEventListener('pointerup', () => {
+        isDragging = false;
+      });
+
+      stage.addEventListener('pointercancel', () => {
+        isDragging = false;
+      });
+
+      btnZoomIn.addEventListener('click', () => {
+        scale = Math.min(1.45, +(scale + 0.12).toFixed(2));
+        applyTransform();
+      });
+
+      btnZoomOut.addEventListener('click', () => {
+        scale = Math.max(0.7, +(scale - 0.12).toFixed(2));
+        applyTransform();
+      });
+
+      btnReset.addEventListener('click', () => {
+        autoRotate = false;
+        btnAutoRotate.setAttribute('aria-pressed', 'false');
+        btnAutoRotate.classList.remove('text-secondary-fixed-dim', 'bg-primary-container/50');
+        if (rafId) cancelAnimationFrame(rafId);
+
+        vessel.classList.add('is-resetting');
+        rotX = 0;
+        rotY = 0;
+        scale = 1;
+        applyTransform();
+      });
+
+      btnAutoRotate.addEventListener('click', () => {
+        autoRotate = !autoRotate;
+        btnAutoRotate.setAttribute('aria-pressed', String(autoRotate));
+        if (autoRotate) {
+          btnAutoRotate.classList.add('text-secondary-fixed-dim', 'bg-primary-container/50');
+          tickAutoRotate();
+        } else {
+          btnAutoRotate.classList.remove('text-secondary-fixed-dim', 'bg-primary-container/50');
+          if (rafId) cancelAnimationFrame(rafId);
+        }
+      });
+
+      btnFullscreen.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      });
+    })();
+  </script>
+</body></html>

@@ -1,0 +1,548 @@
+{
+  "started": "2026-12-13T03:34:45.126Z",
+  "checks": [
+    {
+      "name": "first visit opens the splash",
+      "ok": true,
+      "detail": "/splash"
+    },
+    {
+      "name": "first visit continues to onboarding",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "onboarding step 3 shows the preview-model label",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "finishing onboarding opens the start page",
+      "ok": true,
+      "detail": "/"
+    },
+    {
+      "name": "onboarding completion is saved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "browser Back after onboarding does not return to /welcome or /splash",
+      "ok": true,
+      "detail": "/qa-blank"
+    },
+    {
+      "name": "returning visitor skips onboarding",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "a finished visitor loading /welcome directly is taken home",
+      "ok": true,
+      "detail": "/"
+    },
+    {
+      "name": "splash shows on a first visit (desktop, dark)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "splash shows on a first visit (mobile, midnight)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skip completes onboarding (mobile)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "onboarding step 3 shows the full preview disclaimer",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "onboarding: a drag on the 3D model rotates it and stays on step 3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "QR deep link opens directly (no splash, no onboarding)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "unknown design-system section shows not found",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "design system foundations renders (desktop, ar, light)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "design system foundations renders (desktop, en, dark)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "design system foundations renders (mobile, ar, midnight)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "design system components renders (desktop, ar, midnight)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "design system components renders (tablet, en, light)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "design system components renders (mobile, ar, dark)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "design system motion renders (desktop, en, light)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "design system motion renders (laptop, ar, dark)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "design system viewer renders (desktop, ar, dark)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "design system viewer renders (tablet, ar, light)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "design system viewer renders (mobile, en, midnight)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "viewer controls are exposed to assistive technology",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "viewer stage has a descriptive label",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dragging rotates the model (frame changed)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "zoom in changes the frame",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Ctrl + wheel zooms",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "lighting preset switches (frame changed)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "arrow keys rotate the model",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "full-screen overlay opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "confirm dialog opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "bottom sheet opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "browser prefers-reduced-motion reaches the app (device setting On)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "app reduce-motion setting is effective",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "touch: viewer stage found (tablet)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "touch: one-finger drag rotates the model (tablet)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "touch: pinch zooms the model (tablet)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "touch: vertical drag on the stage tilts the model and does not scroll the page (tablet)",
+      "ok": true,
+      "detail": "stage moved 0 px"
+    },
+    {
+      "name": "touch: a swipe below the stage still scrolls the page (tablet)",
+      "ok": true,
+      "detail": "stage moved -200 px"
+    },
+    {
+      "name": "touch: viewer stage found (mobile)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "touch: one-finger drag rotates the model (mobile)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "touch: pinch zooms the model (mobile)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "touch: vertical drag on the stage tilts the model and does not scroll the page (mobile)",
+      "ok": true,
+      "detail": "stage moved 0 px"
+    },
+    {
+      "name": "touch: a swipe below the stage still scrolls the page (mobile)",
+      "ok": true,
+      "detail": "stage moved -200 px"
+    },
+    {
+      "name": "light theme paints a light wall",
+      "ok": true,
+      "detail": "#ECE0CC"
+    },
+    {
+      "name": "dark theme paints a dark green wall",
+      "ok": true,
+      "detail": "#0C2A26"
+    },
+    {
+      "name": "midnight is darker than dark",
+      "ok": true,
+      "detail": "#051713 < #0C2A26"
+    },
+    {
+      "name": "System theme follows OS light",
+      "ok": true,
+      "detail": "#ECE0CC"
+    },
+    {
+      "name": "System theme follows OS dark",
+      "ok": true,
+      "detail": "#0C2A26"
+    },
+    {
+      "name": "System theme starts light with an OS light scheme",
+      "ok": true,
+      "detail": "#ECE0CC"
+    },
+    {
+      "name": "System theme turns dark live when the OS switches to dark",
+      "ok": true,
+      "detail": "#0C2A26"
+    },
+    {
+      "name": "System theme turns light again live",
+      "ok": true,
+      "detail": "#ECE0CC"
+    },
+    {
+      "name": "controls: start page opens the design system",
+      "ok": true,
+      "detail": "/design-system/foundations"
+    },
+    {
+      "name": "controls: navigation rail opens Components",
+      "ok": true,
+      "detail": "/design-system/components"
+    },
+    {
+      "name": "controls: navigation rail opens Motion",
+      "ok": true,
+      "detail": "/design-system/motion"
+    },
+    {
+      "name": "controls: navigation rail opens 3D viewer",
+      "ok": true,
+      "detail": "/design-system/viewer"
+    },
+    {
+      "name": "controls: navigation rail opens Foundations",
+      "ok": true,
+      "detail": "/design-system/foundations"
+    },
+    {
+      "name": "controls: theme control switches to Dark and saves it",
+      "ok": true,
+      "detail": "#ECE0CC -> #0C2A26"
+    },
+    {
+      "name": "controls: theme control switches to Midnight and saves it",
+      "ok": true,
+      "detail": "#051713"
+    },
+    {
+      "name": "controls: theme control returns to Light",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "controls: <html lang/dir> follow the language (ar/rtl)",
+      "ok": true,
+      "detail": "ar/rtl"
+    },
+    {
+      "name": "controls: language button switches to Arabic and saves it",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "controls: <html lang/dir> return to en/ltr",
+      "ok": true,
+      "detail": "en/ltr"
+    },
+    {
+      "name": "controls: display options sheet opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "controls: reduce-motion toggle saves the setting",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "name": "controls: back to start returns home",
+      "ok": true,
+      "detail": "/"
+    },
+    {
+      "name": "controls: replay the introduction opens onboarding",
+      "ok": true,
+      "detail": "/welcome"
+    },
+    {
+      "name": "controls: onboarding Continue advances to step 2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "controls: onboarding Skip returns home",
+      "ok": true,
+      "detail": "/"
+    },
+    {
+      "name": "perf: viewer auto-rotation keeps ≥ 30 fps median on 4x-throttled CPU",
+      "ok": false,
+      "detail": "p50 150.1 ms, p95 166.7 ms"
+    },
+    {
+      "name": "perf: no heap growth over 24 section changes (> 15 MB)",
+      "ok": true,
+      "detail": "20.5 -> 23.5 MB"
+    },
+    {
+      "name": "start page mirrors for LTR (desktop)",
+      "ok": true,
+      "detail": "language button x=1304 of 1440"
+    },
+    {
+      "name": "start page mirrors for RTL (tablet)",
+      "ok": true,
+      "detail": "language button x=112 of 768"
+    },
+    {
+      "name": "start page mirrors for LTR (tablet)",
+      "ok": true,
+      "detail": "language button x=656 of 768"
+    },
+    {
+      "name": "start page mirrors for RTL (mobile)",
+      "ok": true,
+      "detail": "language button x=104 of 390"
+    },
+    {
+      "name": "start page mirrors for LTR (mobile)",
+      "ok": true,
+      "detail": "language button x=286 of 390"
+    }
+  ],
+  "screenshots": [
+    "01-splash-desktop-ar-light.png",
+    "02-onboarding-1-desktop-ar-light.png",
+    "03-onboarding-2-desktop-ar-light.png",
+    "04-onboarding-3-desktop-ar-light-3d.png",
+    "05-home-desktop-ar-light.png",
+    "01b-splash-desktop-ar-dark.png",
+    "01c-splash-mobile-en-midnight.png",
+    "06-onboarding-1-mobile-en-dark.png",
+    "07-onboarding-2-mobile-en-dark.png",
+    "08-home-mobile-en-dark.png",
+    "09-onboarding-3-mobile-ar-midnight-3d.png",
+    "09b-onboarding-3-touch-rotated.png",
+    "10-deeplink-artifact-mobile-ar-light.png",
+    "11-ds-foundations-desktop-ar-light.png",
+    "11-ds-foundations-desktop-ar-light-scrolled.png",
+    "12-ds-foundations-desktop-en-dark.png",
+    "12-ds-foundations-desktop-en-dark-scrolled.png",
+    "13-ds-foundations-mobile-ar-midnight.png",
+    "13-ds-foundations-mobile-ar-midnight-scrolled.png",
+    "14-ds-components-desktop-ar-midnight.png",
+    "14-ds-components-desktop-ar-midnight-scrolled.png",
+    "15-ds-components-tablet-en-light.png",
+    "15-ds-components-tablet-en-light-scrolled.png",
+    "16-ds-components-mobile-ar-dark.png",
+    "16-ds-components-mobile-ar-dark-scrolled.png",
+    "17-ds-motion-desktop-en-light.png",
+    "17-ds-motion-desktop-en-light-scrolled.png",
+    "18-ds-motion-laptop-ar-dark.png",
+    "18-ds-motion-laptop-ar-dark-scrolled.png",
+    "19-ds-viewer-desktop-ar-dark.png",
+    "19-ds-viewer-desktop-ar-dark-scrolled.png",
+    "20-ds-viewer-tablet-ar-light.png",
+    "20-ds-viewer-tablet-ar-light-scrolled.png",
+    "21-ds-viewer-mobile-en-midnight.png",
+    "21-ds-viewer-mobile-en-midnight-scrolled.png",
+    "30-viewer-before-desktop-ar-dark.png",
+    "31-viewer-rotated-desktop-ar-dark.png",
+    "32-viewer-zoomed-desktop-ar-dark.png",
+    "33-viewer-ctrl-wheel-zoom-out.png",
+    "34-viewer-raking-light-desktop-ar-dark.png",
+    "35-viewer-reset-desktop-ar-dark.png",
+    "36-viewer-keyboard-rotated.png",
+    "37-viewer-fullscreen-desktop-ar-dark.png",
+    "40-confirm-dialog-mobile-ar-light.png",
+    "41-bottom-sheet-mobile-ar-light.png",
+    "50-motion-os-reduced-desktop-en-light.png",
+    "51-motion-app-reduced-desktop-en-light.png",
+    "52-reduce-transparency-desktop-ar-dark.png",
+    "38a-viewer-touch-rotated-tablet-ar-light.png",
+    "38b-viewer-pinch-zoomed-tablet-ar-light.png",
+    "38c-viewer-touch-tilted-tablet-ar-light.png",
+    "38d-viewer-page-scrolled-by-swipe-tablet-ar-light.png",
+    "39a-viewer-touch-rotated-mobile-en-midnight.png",
+    "39b-viewer-pinch-zoomed-mobile-en-midnight.png",
+    "39c-viewer-touch-tilted-mobile-en-midnight.png",
+    "39d-viewer-page-scrolled-by-swipe-mobile-en-midnight.png",
+    "70-home-desktop-en-light.png",
+    "70-home-desktop-en-dark.png",
+    "70-home-desktop-en-midnight.png",
+    "71-home-desktop-en-system-os-light.png",
+    "71-home-desktop-en-system-os-dark.png",
+    "72-system-theme-live-switched-to-dark.png",
+    "73-controls-midnight-after-click.png",
+    "74-controls-after-language-switch-ar.png",
+    "75-controls-display-options-sheet.png",
+    "80-home-desktop-en-light.png",
+    "81-onboarding-1-desktop-en-light.png",
+    "80-home-tablet-ar-dark.png",
+    "81-onboarding-1-tablet-ar-dark.png",
+    "80-home-tablet-en-midnight.png",
+    "81-onboarding-1-tablet-en-midnight.png",
+    "80-home-mobile-ar-light.png",
+    "81-onboarding-1-mobile-ar-light.png",
+    "80-home-mobile-en-dark.png",
+    "81-onboarding-1-mobile-en-dark.png",
+    "60-home-360-ar-light.png",
+    "61-viewer-360-ar-light.png",
+    "60-home-360-en-midnight.png",
+    "61-viewer-360-en-midnight.png"
+  ],
+  "errors": [],
+  "metrics": {
+    "firstFrameMs": 2331.100000023842,
+    "viewerRafPerSecondHeadless": 3,
+    "backdropCornerColours": {
+      "light": "#ECE0CC",
+      "dark": "#0C2A26",
+      "midnight": "#051713",
+      "system-light": "#ECE0CC",
+      "system-dark": "#0C2A26"
+    },
+    "systemThemeLive": {
+      "light": "#ECE0CC",
+      "dark": "#0C2A26",
+      "start": "#ECE0CC",
+      "afterOsDark": "#0C2A26",
+      "afterOsLight": "#ECE0CC"
+    },
+    "mobilePerf4xCpu": {
+      "heapViewerLoaded": {
+        "jsHeapUsedMB": 17.3,
+        "nodes": 145
+      },
+      "idle": {
+        "frames": 181,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.8,
+        "over33": 0
+      },
+      "viewerAutoRotate": {
+        "frames": 35,
+        "fps": 7,
+        "p50": 150.1,
+        "p95": 166.7,
+        "over33": 34
+      },
+      "viewerTouchDrag": {
+        "frames": 19,
+        "fps": 8,
+        "p50": 133.5,
+        "p95": 283.4,
+        "over33": 17
+      },
+      "heapBeforeNavigation": {
+        "jsHeapUsedMB": 20.5,
+        "nodes": 145
+      },
+      "heapAfter24Navigations": {
+        "jsHeapUsedMB": 23.5,
+        "nodes": 123
+      },
+      "onboardingTransition": {
+        "frames": 27,
+        "fps": 11,
+        "p50": 16.7,
+        "p95": 333.4,
+        "over33": 11
+      }
+    }
+  },
+  "finished": "2026-12-13T03:42:32.974Z"
+}

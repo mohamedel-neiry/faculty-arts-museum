@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>المتحف الرقمي — كلية الآداب، جامعة كفر الشيخ</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500&amp;family=Inter:wght@400;500&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error-container": "#ffdad6",
+            "inverse-surface": "#3a2f1a",
+            "secondary": "#78591e",
+            "surface-container-highest": "#f3e0c2",
+            "primary-fixed": "#c5eae2",
+            "on-primary": "#ffffff",
+            "secondary-fixed-dim": "#e9c07b",
+            "on-secondary": "#ffffff",
+            "background": "#fff8f2",
+            "tertiary-fixed": "#fcdccc",
+            "inverse-on-surface": "#ffefd6",
+            "surface-tint": "#42655f",
+            "outline": "#717976",
+            "surface-dim": "#ebd8ba",
+            "surface-bright": "#fff8f2",
+            "surface-container-high": "#f9e6c7",
+            "on-secondary-container": "#795a1f",
+            "secondary-container": "#fed48d",
+            "on-tertiary": "#ffffff",
+            "primary-fixed-dim": "#a9cec6",
+            "primary-container": "#0b302b",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed-variant": "#5d4206",
+            "on-error": "#ffffff",
+            "on-primary-fixed": "#00201c",
+            "on-secondary-fixed": "#271900",
+            "surface-variant": "#f3e0c2",
+            "tertiary-fixed-dim": "#dfc0b1",
+            "on-tertiary-fixed-variant": "#574237",
+            "tertiary-container": "#39261c",
+            "inverse-primary": "#a9cec6",
+            "on-tertiary-fixed": "#28180e",
+            "on-primary-container": "#759992",
+            "surface-container-low": "#fff2e0",
+            "outline-variant": "#c1c8c5",
+            "surface-container": "#ffebcd",
+            "secondary-fixed": "#ffdea9",
+            "on-surface": "#241a07",
+            "tertiary": "#221209",
+            "surface-container-lowest": "#ffffff",
+            "on-background": "#241a07",
+            "surface": "#fff8f2",
+            "primary": "#001a16",
+            "on-surface-variant": "#414846"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Manrope"
+            ],
+            "display": [
+              "Manrope"
+            ],
+            "body": [
+              "Inter"
+            ],
+            "label": [
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-arabic-display {
+      font-family: 'Cairo', 'Manrope', sans-serif;
+    }
+    .font-arabic-body {
+      font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+    }
+    .museum-canvas {
+      background-color: #FAF3E8;
+      background-image:
+        radial-gradient(circle at 50% 28%, rgba(234, 215, 185, 0.72) 0%, rgba(250, 243, 232, 0) 62%),
+        radial-gradient(circle at 50% 50%, rgba(11, 48, 43, 0) 58%, rgba(11, 48, 43, 0.05) 100%);
+    }
+    .vitrine-sheet {
+      background: rgba(250, 243, 232, 0.54);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(73, 53, 42, 0.10);
+    }
+    @keyframes calmRise {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-calm-rise {
+      animation: calmRise 700ms cubic-bezier(0.05, 0.7, 0.1, 1) forwards;
+    }
+    .animate-calm-rise-delay {
+      opacity: 0;
+      animation: calmRise 800ms cubic-bezier(0.05, 0.7, 0.1, 1) 120ms forwards;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex justify-center items-start">
+<main class="museum-canvas w-full max-w-[390px] min-h-screen relative overflow-hidden flex flex-col justify-between">
+<!-- TopAppBar -->
+<header class="docked full-width top-0 bg-surface/70 backdrop-blur-xl shadow-sm flex justify-between items-center w-full px-4 py-3 z-50 transition-all duration-300 ease-out">
+<div class="flex items-center gap-2.5">
+<span aria-label="شعار المتحف الرقمي" class="w-9 h-9 rounded-full flex items-center justify-center bg-surface-container-low/80 border border-secondary/20">
+<svg aria-hidden="true" fill="none" height="20" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg">
+<circle cx="12" cy="12" r="9.5" stroke="#C6A05E" stroke-width="1.3"></circle>
+<path d="M9.2 19V11.8C9.2 10.2536 10.4536 9 12 9C13.5464 9 14.8 10.2536 14.8 11.8V19" stroke="#C6A05E" stroke-linecap="round" stroke-width="1.3"></path>
+<line stroke="#C6A05E" stroke-linecap="round" stroke-width="1.2" x1="7.5" x2="16.5" y1="19" y2="19"></line>
+</svg>
+</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="font-body text-xs font-medium tracking-wide px-3 py-1.5 rounded-full bg-surface-container-low/80 text-on-tertiary-fixed-variant border border-on-tertiary-fixed-variant/15 hover:bg-surface-container/50 transition-all duration-300 ease-out min-h-[36px]" dir="ltr" type="button">
+          EN
+        </button>
+<button class="text-sm font-medium text-on-surface-variant hover:bg-surface-container/50 px-3 py-2 rounded-xl transition-all duration-300 ease-out min-h-[44px]" type="button">تخطي</button>
+</div>
+</header>
+<!-- Upper ~58%: Abstract Architectural Composition -->
+<section aria-hidden="true" class="relative flex-1 min-h-[58dvh] flex items-center justify-center px-5 pt-6 pb-4 animate-calm-rise">
+<svg class="w-[94%] max-w-[360px] h-auto" fill="none" viewbox="0 0 330 340" xmlns="http://www.w3.org/2000/svg">
+<!-- Soft sun-disk circle -->
+<circle cx="165" cy="128" fill="#EAD7B9" fill-opacity="0.55" r="88"></circle>
+<circle cx="165" cy="128" r="87.5" stroke="#C6A05E" stroke-opacity="0.28" stroke-width="1"></circle>
+<!-- Tall arched window of light -->
+<path d="M107 288V134C107 101.967 132.967 76 165 76C197.033 76 223 101.967 223 134V288" fill="#FAF3E8" fill-opacity="0.72"></path>
+<path d="M107 288V134C107 101.967 132.967 76 165 76C197.033 76 223 101.967 223 134V288" stroke="#C6A05E" stroke-opacity="0.36" stroke-width="1"></path>
+<!-- Inner subtle arch -->
+<path d="M123 288V140C123 116.804 141.804 98 165 98C188.196 98 207 116.804 207 140V288" stroke="#49352A" stroke-opacity="0.10" stroke-width="1"></path>
+<!-- Slender papyrus-stem hairlines -->
+<line stroke="#0B302B" stroke-opacity="0.16" stroke-width="1" x1="76" x2="76" y1="288" y2="112"></line>
+<path d="M68 112C72 104 80 104 84 112" stroke="#C6A05E" stroke-linecap="round" stroke-opacity="0.35" stroke-width="1"></path>
+<line stroke="#0B302B" stroke-opacity="0.16" stroke-width="1" x1="254" x2="254" y1="288" y2="132"></line>
+<path d="M246 132C250 124 258 124 262 132" stroke="#C6A05E" stroke-linecap="round" stroke-opacity="0.35" stroke-width="1"></path>
+<line stroke="#C6A05E" stroke-opacity="0.22" stroke-width="1" x1="165" x2="165" y1="288" y2="162"></line>
+<!-- Stepped sandstone forms -->
+<rect fill="#EAD7B9" fill-opacity="0.52" height="14" rx="2" width="254" x="38" y="288"></rect>
+<rect fill="#EAD7B9" fill-opacity="0.68" height="14" rx="2" width="202" x="64" y="274"></rect>
+<rect fill="#FAF3E8" fill-opacity="0.75" height="14" rx="2" stroke="#49352A" stroke-opacity="0.08" stroke-width="1" width="146" x="92" y="260"></rect>
+</svg>
+</section>
+<!-- Lower Part: Edge-to-Edge Frosted Glass Bottom Sheet -->
+<section class="w-full z-10 animate-calm-rise-delay">
+<div class="vitrine-sheet px-6 pt-6 pb-8 flex flex-col gap-5">
+<div class="flex flex-col gap-2.5">
+<!-- Eyebrow -->
+<div class="flex items-center gap-2.5">
+<span class="font-body text-xs font-medium tracking-[0.08em] text-secondary" dir="ltr">01 / 03</span>
+<span class="h-px flex-1 bg-secondary/20"></span>
+</div>
+<!-- Title -->
+<h1 class="font-arabic-display text-[30px] leading-[1.45] font-bold text-primary">
+            اكتشف التراث المصري
+          </h1>
+<!-- Body text -->
+<p class="font-arabic-body text-[15px] leading-[1.7] font-normal text-on-tertiary-fixed-variant">
+            مجموعة مختارة من القطع الأثرية المصرية، موثّقة كما وردت في مصادرها، ومعروضة بعناية أكاديمية.
+          </p>
+</div>
+<!-- Page Indicator -->
+<div aria-label="مؤشر صفحات الترحيب" class="flex items-center gap-2 pt-1" role="tablist">
+<span aria-current="step" class="h-1.5 w-7 rounded-full bg-secondary-fixed-dim"></span>
+<span class="h-1.5 w-1.5 rounded-full bg-on-tertiary-fixed-variant/25"></span>
+<span class="h-1.5 w-1.5 rounded-full bg-on-tertiary-fixed-variant/25"></span>
+</div>
+<!-- Primary Action Button -->
+<button class="w-full min-h-[48px] rounded-[16px] bg-primary-container text-surface font-arabic-body text-base font-medium flex items-center justify-center gap-2 hover:opacity-95 active:scale-[0.99] transition-all duration-300 ease-out" type="button">
+<span>متابعة</span>
+</button>
+</div>
+</section>
+</main>
+</body></html>

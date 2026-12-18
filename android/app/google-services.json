@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "932801837793",
+    "project_id": "faculty-arts-museum-7dab8",
+    "storage_bucket": "faculty-arts-museum-7dab8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:932801837793:android:a7fba741cdae28ee5b15a0",
+        "android_client_info": {
+          "package_name": "com.kfs.digitalmuseum"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCN2a13yG0DqOi4SCkVFgyYpL2edRHr1sk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

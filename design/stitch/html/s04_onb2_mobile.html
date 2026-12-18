@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>استكشف القطع الأثرية — المتحف الرقمي، كلية الآداب، جامعة كفر الشيخ</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500&amp;family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed": "#271900",
+            "surface-dim": "#ebd8ba",
+            "tertiary-fixed": "#fcdccc",
+            "secondary-fixed": "#ffdea9",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed-variant": "#574237",
+            "primary": "#001a16",
+            "inverse-primary": "#a9cec6",
+            "error-container": "#ffdad6",
+            "primary-container": "#0b302b",
+            "on-primary-fixed-variant": "#2a4d47",
+            "surface": "#fff8f2",
+            "on-tertiary-container": "#a78c7e",
+            "tertiary": "#221209",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "on-secondary-fixed-variant": "#5d4206",
+            "on-primary-fixed": "#00201c",
+            "surface-container": "#ffebcd",
+            "on-surface": "#241a07",
+            "tertiary-fixed-dim": "#dfc0b1",
+            "inverse-on-surface": "#ffefd6",
+            "surface-bright": "#fff8f2",
+            "inverse-surface": "#3a2f1a",
+            "primary-fixed": "#c5eae2",
+            "error": "#ba1a1a",
+            "outline-variant": "#c1c8c5",
+            "on-tertiary-fixed": "#28180e",
+            "secondary-container": "#fed48d",
+            "on-surface-variant": "#414846",
+            "surface-container-highest": "#f3e0c2",
+            "secondary-fixed-dim": "#e9c07b",
+            "on-background": "#241a07",
+            "surface-container-high": "#f9e6c7",
+            "outline": "#717976",
+            "on-secondary": "#ffffff",
+            "secondary": "#78591e",
+            "background": "#fff8f2",
+            "on-secondary-container": "#795a1f",
+            "surface-variant": "#f3e0c2",
+            "surface-container-low": "#fff2e0",
+            "tertiary-container": "#39261c",
+            "on-primary-container": "#759992",
+            "primary-fixed-dim": "#a9cec6",
+            "on-error-container": "#93000a",
+            "on-error": "#ffffff",
+            "surface-tint": "#42655f"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Manrope"
+            ],
+            "display": [
+              "Manrope"
+            ],
+            "body": [
+              "Inter"
+            ],
+            "label": [
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    :root {
+      --museum-dark-green: #09231F;
+      --museum-deep-green: #0B302B;
+      --museum-gold: #C6A05E;
+      --museum-sand: #EAD7B9;
+      --museum-ivory: #FAF3E8;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+      background-color: #051412;
+      color: var(--museum-ivory);
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-arabic-heading {
+      font-family: 'Cairo', 'Manrope', sans-serif;
+    }
+
+    .font-arabic-body {
+      font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+    }
+
+    .font-latin {
+      font-family: 'Inter', 'Manrope', sans-serif;
+    }
+
+    .museum-canvas {
+      background: linear-gradient(180deg, var(--museum-dark-green) 0%, var(--museum-deep-green) 100%);
+    }
+
+    .vitrine-light-pool {
+      background: radial-gradient(
+        circle at 50% 42%,
+        rgba(198, 160, 94, 0.10) 0%,
+        rgba(234, 215, 185, 0.04) 40%,
+        rgba(9, 35, 31, 0) 72%
+      );
+    }
+
+    .liquid-glass {
+      background: rgba(11, 48, 43, 0.50);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid rgba(198, 160, 94, 0.18);
+      box-shadow: 0 24px 48px -12px rgba(4, 15, 13, 0.55);
+    }
+
+    .liquid-glass-subtle {
+      background: rgba(11, 48, 43, 0.42);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(198, 160, 94, 0.16);
+      box-shadow: 0 18px 36px -12px rgba(4, 15, 13, 0.45);
+    }
+
+    .vitrine-case {
+      background: linear-gradient(
+        180deg,
+        rgba(250, 243, 232, 0.06) 0%,
+        rgba(11, 48, 43, 0.36) 55%,
+        rgba(9, 35, 31, 0.58) 100%
+      );
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(198, 160, 94, 0.18);
+      box-shadow: 0 28px 52px -16px rgba(4, 15, 13, 0.65);
+    }
+
+    .pedestal-light {
+      background: radial-gradient(
+        ellipse at center,
+        rgba(234, 215, 185, 0.22) 0%,
+        rgba(198, 160, 94, 0.08) 52%,
+        transparent 75%
+      );
+    }
+
+    .pedestal-block {
+      background: linear-gradient(180deg, rgba(234, 215, 185, 0.14) 0%, rgba(11, 48, 43, 0.72) 100%);
+      border-top: 1px solid rgba(198, 160, 94, 0.25);
+    }
+
+    .text-ivory {
+      color: var(--museum-ivory);
+    }
+
+    .text-sand-muted {
+      color: rgba(234, 215, 185, 0.75);
+    }
+
+    .text-gold {
+      color: var(--museum-gold);
+    }
+
+    .bg-gold {
+      background-color: var(--museum-gold);
+    }
+
+    .text-dark-green {
+      color: var(--museum-dark-green);
+    }
+
+    .btn-primary-gold {
+      background-color: var(--museum-gold);
+      color: var(--museum-dark-green);
+      transition: transform 150ms cubic-bezier(0.2, 0, 0, 1), opacity 300ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .btn-primary-gold:hover {
+      opacity: 0.92;
+    }
+
+    .btn-primary-gold:active {
+      transform: scale(0.97);
+    }
+
+    .btn-quiet-sand {
+      color: rgba(234, 215, 185, 0.78);
+      transition: background-color 300ms cubic-bezier(0.2, 0, 0, 1), color 300ms cubic-bezier(0.2, 0, 0, 1), transform 150ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .btn-quiet-sand:hover {
+      background-color: rgba(250, 243, 232, 0.06);
+      color: var(--museum-ivory);
+    }
+
+    .btn-quiet-sand:active {
+      transform: scale(0.97);
+    }
+
+    @keyframes gentleFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-entrance {
+      animation: gentleFadeUp 700ms cubic-bezier(0.05, 0.7, 0.1, 1) both;
+    }
+
+    .animate-entrance-delayed {
+      animation: gentleFadeUp 700ms cubic-bezier(0.05, 0.7, 0.1, 1) 120ms both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-entrance,
+      .animate-entrance-delayed {
+        animation: none;
+      }
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen flex items-center justify-center p-0 sm:p-6">
+<!-- Mobile Viewport Frame (390px) -->
+<main class="museum-canvas relative w-full max-w-[390px] min-h-[844px] flex flex-col justify-between overflow-hidden sm:rounded-[32px] shadow-2xl">
+<!-- Faint, soft warm gold light pool behind the upper vitrine area -->
+<div class="vitrine-light-pool pointer-events-none absolute inset-x-0 top-0 h-[520px] z-0"></div>
+<!-- 1. Top App Bar (Transparent, RTL: chevron_right on right/start, تخطي on left/end) -->
+<header class="bg-transparent flex justify-between items-center w-full px-4 py-3 z-40 backdrop-blur-md">
+<button aria-label="السابق" class="w-12 h-12 rounded-full flex items-center justify-center text-ivory hover:bg-surface-container/10 dark:hover:bg-primary-container/30 transition-colors duration-300 active:scale-95 transition-transform duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-primary-container" type="button">
+<span class="material-symbols-outlined text-[24px]">chevron_right</span>
+</button>
+<button class="min-h-[48px] px-4 rounded-2xl flex items-center justify-center font-arabic-body text-sm font-medium text-sand-muted hover:text-ivory hover:bg-surface-container/10 dark:hover:bg-primary-container/30 transition-colors duration-300 active:scale-95 transition-transform duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-primary-container" type="button">
+        تخطي
+      </button>
+</header>
+<!-- 2. Upper Area: Abstract Museum Vitrine & Three Fanned Glass Catalogue Cards -->
+<section aria-hidden="true" class="relative z-10 flex-1 flex items-center justify-center px-6 pt-2 pb-6 animate-entrance">
+<div class="relative w-full max-w-[320px] h-[300px] flex items-center justify-center">
+<!-- Fanned Translucent Glass Catalogue Cards (Beside the Vitrine) -->
+<!-- Card 3 (Backmost) -->
+<div class="liquid-glass-subtle absolute right-3 top-14 w-[132px] h-[168px] rounded-[20px] p-4 flex flex-col justify-between -rotate-12 opacity-65">
+<div class="w-8 h-1 rounded-full bg-gold/35"></div>
+<div class="space-y-2">
+<div class="w-full h-1.5 rounded-full bg-ivory/15"></div>
+<div class="w-4/5 h-1.5 rounded-full bg-ivory/10"></div>
+<div class="w-2/3 h-1.5 rounded-full bg-ivory/10"></div>
+</div>
+</div>
+<!-- Card 2 (Middle) -->
+<div class="liquid-glass-subtle absolute right-6 top-10 w-[136px] h-[174px] rounded-[20px] p-4 flex flex-col justify-between -rotate-6 opacity-80">
+<div class="flex items-center justify-between">
+<div class="w-6 h-1 rounded-full bg-gold/45"></div>
+<div class="w-2.5 h-2.5 rounded-full border border-gold/30"></div>
+</div>
+<div class="space-y-2">
+<div class="w-11/12 h-1.5 rounded-full bg-ivory/20"></div>
+<div class="w-3/4 h-1.5 rounded-full bg-ivory/12"></div>
+<div class="w-1/2 h-1.5 rounded-full bg-ivory/10"></div>
+</div>
+</div>
+<!-- Card 1 (Frontmost Fanned Card) -->
+<div class="liquid-glass absolute right-10 top-7 w-[140px] h-[180px] rounded-[20px] p-4 flex flex-col justify-between -rotate-2">
+<div class="flex items-center justify-between">
+<div class="w-8 h-1 rounded-full bg-gold/60"></div>
+<div class="w-3 h-3 rounded-full border border-gold/40"></div>
+</div>
+<div class="my-auto w-full h-12 rounded-xl border border-ivory/10 bg-ivory/[0.03]"></div>
+<div class="space-y-2">
+<div class="w-full h-1.5 rounded-full bg-ivory/25"></div>
+<div class="w-4/5 h-1.5 rounded-full bg-ivory/15"></div>
+<div class="w-3/5 h-1.5 rounded-full bg-ivory/10"></div>
+</div>
+</div>
+<!-- Tall Translucent Glass Display Case (Vitrine) -->
+<div class="vitrine-case relative mr-auto ml-2 w-[156px] h-[264px] rounded-[24px] flex flex-col items-center justify-end p-5 overflow-hidden">
+<!-- Subtle Top Arch Hairline -->
+<div class="absolute top-4 inset-x-4 h-16 rounded-t-full border-t border-x border-gold/15 pointer-events-none"></div>
+<!-- Soft Pool of Warm Light Inside Vitrine -->
+<div class="pedestal-light w-28 h-28 rounded-full mb-1 pointer-events-none"></div>
+<!-- Lit Empty Pedestal -->
+<div class="pedestal-block w-24 h-14 rounded-t-xl rounded-b-md flex flex-col items-center justify-start pt-2">
+<div class="w-12 h-[1px] bg-gold/30"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Bottom Glass Panel -->
+<section class="relative z-20 px-4 pb-6 pt-2 animate-entrance-delayed">
+<div class="liquid-glass rounded-[32px] px-6 py-7 flex flex-col">
+<!-- Eyebrow -->
+<div class="flex items-center gap-3 mb-3">
+<span class="font-latin text-xs font-semibold tracking-[0.08em] text-gold" dir="ltr">02 / 03</span>
+<span class="h-[1px] w-8 bg-gold/30"></span>
+</div>
+<!-- Title -->
+<h1 class="font-arabic-heading text-[24px] font-bold leading-[1.45] text-ivory mb-3">
+          استكشف القطع الأثرية
+        </h1>
+<!-- Body -->
+<p class="font-arabic-body text-[15px] font-normal leading-[1.7] text-sand-muted mb-7">
+          تصفّح المجموعة حسب الفئة والمتحف والحقبة، واقرأ تفاصيل كل قطعة كما وثّقها المصدر.
+        </p>
+<!-- Pagination Dots Indicator (3 dots, 2nd dot active in muted gold) -->
+<div aria-label="خطوات التعريف" class="flex items-center justify-center gap-2 mb-6" role="tablist">
+<span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-ivory/25"></span>
+<span aria-current="step" aria-label="الخطوة 2 من 3" class="w-6 h-1.5 rounded-full bg-gold"></span>
+<span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-ivory/25"></span>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-3">
+<button class="btn-primary-gold flex-1 min-h-[48px] rounded-[16px] font-arabic-body text-[15px] font-medium flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-primary-container" type="button">
+            متابعة
+          </button>
+<button class="btn-quiet-sand min-h-[48px] px-5 rounded-[16px] font-arabic-body text-[15px] font-medium flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-primary-container" type="button">
+            السابق
+          </button>
+</div>
+</div>
+</section>
+</main>
+</body></html>

@@ -1,0 +1,37 @@
+{
+  "navPrimaryLabel": {
+    "en": "Main navigation",
+    "ar": "التنقل الرئيسي",
+    "description": "Accessible name of the three-item primary navigation (Home, Collection, Favorites)."
+  },
+  "navMoreTooltip": {
+    "en": "More pages and settings",
+    "ar": "مزيد من الصفحات والإعدادات",
+    "description": "Tooltip and accessible name of the top bar button that opens the More menu."
+  },
+  "navMoreCurrent": {
+    "en": "Current page: {page}",
+    "ar": "الصفحة الحالية: {page}",
+    "description": "Accessible hint of the More button when the current page is one of the More menu's pages.",
+    "placeholders": {
+      "page": {
+        "type": "String"
+      }
+    }
+  },
+  "navMoreExplore": {
+    "en": "Explore the museum",
+    "ar": "استكشف المتحف",
+    "description": "Heading of the More menu group with Search, Categories, Compare and About."
+  },
+  "navMorePersonalize": {
+    "en": "Personalize your visit",
+    "ar": "خصّص زيارتك",
+    "description": "Heading of the More menu group with Settings, Appearance, experience mode, display options and language."
+  },
+  "navSearchTooltip": {
+    "en": "Search the collection",
+    "ar": "ابحث في المجموعة",
+    "description": "Tooltip and accessible name of the top bar search button."
+  }
+}

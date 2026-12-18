@@ -1,0 +1,244 @@
+{
+  "srchHint": {
+    "en": "Search names, descriptions, museums or numbers",
+    "ar": "ابحث في الأسماء والأوصاف والمتاحف والأرقام",
+    "description": "Collection and search pages: placeholder of the search field (the search covers names and descriptions)."
+  },
+  "srchScopeLabel": {
+    "en": "Search in",
+    "ar": "البحث في",
+    "description": "Label of the control choosing which fields the search text is matched against."
+  },
+  "srchScopeAll": {
+    "en": "All fields",
+    "ar": "كل الحقول",
+    "description": "Search scope: every searchable field."
+  },
+  "srchScopeName": {
+    "en": "Name",
+    "ar": "الاسم",
+    "description": "Search scope: the artifact name only."
+  },
+  "srchScopeDescription": {
+    "en": "Description",
+    "ar": "الوصف",
+    "description": "Search scope: the artifact description only."
+  },
+  "srchScopeMaterials": {
+    "en": "Materials",
+    "ar": "المواد",
+    "description": "Search scope: the materials and techniques field only."
+  },
+  "srchChipInScope": {
+    "en": "Search: {text} (in {scope})",
+    "ar": "البحث: {text} (في {scope})",
+    "description": "Active filter chip for search text limited to one field.",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      },
+      "scope": {
+        "type": "String"
+      }
+    }
+  },
+  "srchFilterDynasty": {
+    "en": "Dynasty",
+    "ar": "الأسرة",
+    "description": "Filter label: dynasty number, parsed mechanically from the catalogue's period/dynasty field."
+  },
+  "srchDynastyLabel": {
+    "en": "Dynasty {number}",
+    "ar": "الأسرة {number}",
+    "description": "Label of one dynasty filter option (a number parsed from the catalogue text).",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "srchSortRelevance": {
+    "en": "Best match",
+    "ar": "الأكثر تطابقًا",
+    "description": "Sort order: name matches first, then description matches, then other fields (catalogue order when there is no search text)."
+  },
+  "srchSidebarTitle": {
+    "en": "Refine",
+    "ar": "تنقية العرض",
+    "description": "Title of the persistent filter sidebar of the collection page (Explore mode, wide windows)."
+  },
+  "srchSidebarActive": {
+    "en": "{count, plural, =0{No filters} =1{1 filter} other{{count} filters}}",
+    "ar": "{count, plural, =0{بلا تصفية} =1{عامل تصفية واحد} =2{عاملا تصفية} few{{count} عوامل تصفية} other{{count} عامل تصفية}}",
+    "description": "Filter sidebar: number of active filters.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "srchEmptyFilters": {
+    "en": "No artifact matches all of these filters together. Remove one of them, or keep only the search text.",
+    "ar": "لا توجد قطعة تطابق كل عوامل التصفية هذه معًا. أزل أحدها، أو أبقِ على نص البحث وحده.",
+    "description": "Collection empty state when search text and filters are combined."
+  },
+  "srchEmptyKeepText": {
+    "en": "Keep the search, remove the filters",
+    "ar": "أبقِ البحث وأزل عوامل التصفية",
+    "description": "Collection empty state action: removes the filters but keeps the search text."
+  },
+  "srchEmptyAllFields": {
+    "en": "Search all fields",
+    "ar": "ابحث في كل الحقول",
+    "description": "Empty state action: widens the search scope to every field."
+  },
+  "srchEmptyArabicNote": {
+    "en": "The catalogue texts are in the original Arabic. English names of categories and periods (for example “Deities” or “New Kingdom”) are searched too; for other words, try Arabic.",
+    "ar": "نصوص الفهرس باللغة العربية الأصلية. ويمكن البحث أيضًا بأسماء التصنيفات والفترات بالإنجليزية (مثل «Deities» أو «New Kingdom»)، أما غيرها من الكلمات فجرّبها بالعربية.",
+    "description": "Empty state note shown when a Latin-script query finds nothing."
+  },
+  "srchAlsoEnglish": {
+    "en": "Category and period names work in English too, for example “Deities” or “New Kingdom”.",
+    "ar": "تعمل أسماء التصنيفات والفترات بالإنجليزية أيضًا، مثل «Deities» أو «New Kingdom».",
+    "description": "Search page: explains that English category and period names are searchable."
+  },
+  "srchDescriptionMatches": {
+    "en": "Found in the description",
+    "ar": "وُجدت في الوصف",
+    "description": "Search page: heading of the results whose description matches (and whose name does not)."
+  },
+  "srchFieldCategory": {
+    "en": "Proposed category",
+    "ar": "التصنيف المقترح",
+    "description": "Field label used when a search matched the proposed category name."
+  },
+  "srchFieldPeriod": {
+    "en": "Period",
+    "ar": "الفترة",
+    "description": "Field label used when a search matched the derived period name."
+  },
+  "srchRefineInCollection": {
+    "en": "Filter and sort these results",
+    "ar": "صفِّ هذه النتائج ورتّبها",
+    "description": "Search page: opens the collection page with the same search, where filters and sorting are available."
+  },
+
+  "cmpHighlightDifferences": {
+    "en": "Highlight differences",
+    "ar": "إبراز الاختلافات",
+    "description": "Comparison page: switch that highlights the rows whose values differ."
+  },
+  "cmpDifferencesCount": {
+    "en": "{count, plural, =0{No differing rows} =1{1 row differs} other{{count} rows differ}}",
+    "ar": "{count, plural, =0{لا توجد صفوف مختلفة} =1{صف واحد مختلف} =2{صفان مختلفان} few{{count} صفوف مختلفة} other{{count} صفًا مختلفًا}}",
+    "description": "Comparison page: number of rows whose values differ between the artifacts.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cmpRowDiffers": {
+    "en": "{label}: differs",
+    "ar": "{label}: مختلف",
+    "description": "Screen reader label of a highlighted comparison row.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "cmpPreviewRow": {
+    "en": "Artifact",
+    "ar": "معاينة القطعة",
+    "description": "Comparison page: label of the image row."
+  },
+  "cmpAddArtifact": {
+    "en": "Add an artifact",
+    "ar": "أضف قطعة للمقارنة",
+    "description": "Comparison page: the empty slot that opens the artifact picker."
+  },
+  "cmpAddSheetTitle": {
+    "en": "Add to the comparison",
+    "ar": "أضف إلى المقارنة",
+    "description": "Title of the sheet listing artifacts that can be added to the comparison."
+  },
+  "cmpAddSearchHint": {
+    "en": "Find an artifact by name or number",
+    "ar": "ابحث عن قطعة بالاسم أو الرقم",
+    "description": "Artifact picker: search field placeholder."
+  },
+  "cmpAddNoResults": {
+    "en": "No artifact matches this search.",
+    "ar": "لا توجد قطعة تطابق هذا البحث.",
+    "description": "Artifact picker: nothing matches."
+  },
+  "cmpSlotsLeft": {
+    "en": "{count, plural, =0{The comparison is full} =1{1 more can be added} other{{count} more can be added}}",
+    "ar": "{count, plural, =0{اكتملت المقارنة} =1{يمكن إضافة قطعة واحدة أخرى} =2{يمكن إضافة قطعتين أخريين} few{يمكن إضافة {count} قطع أخرى} other{يمكن إضافة {count} قطعة أخرى}}",
+    "description": "Artifact picker and comparison page: how many artifacts can still be added (maximum four).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cmpUnknownIds": {
+    "en": "Not in the collection, so not compared: {ids}",
+    "ar": "غير موجودة في المجموعة فلم تُقارن: {ids}",
+    "description": "Comparison page: IDs from the link or the saved selection that are not artifacts of the collection.",
+    "placeholders": {
+      "ids": {
+        "type": "String"
+      }
+    }
+  },
+  "cmpTooMany": {
+    "en": "The link names more than {max} artifacts; the first {max} are compared.",
+    "ar": "يذكر الرابط أكثر من {max} قطع؛ فتُقارن أول {max} قطع فقط.",
+    "description": "Comparison page: the link has more IDs than can be compared.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "cmpInvalid": {
+    "en": "This artifact cannot be added to the comparison.",
+    "ar": "تعذّرت إضافة هذه القطعة إلى المقارنة.",
+    "description": "Shown when an artifact without a valid permanent ID is offered to the comparison."
+  },
+  "cmpOneMore": {
+    "en": "Add at least one more artifact to compare them side by side.",
+    "ar": "أضف قطعة أخرى على الأقل لتقارن بينها جنبًا إلى جنب.",
+    "description": "Comparison page: only one artifact is selected."
+  },
+  "cmpRemoveNamed": {
+    "en": "Remove {name} from the comparison",
+    "ar": "أزل «{name}» من المقارنة",
+    "description": "Screen reader label of the remove button of one compared artifact.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cmpScrollHint": {
+    "en": "Scroll sideways to see every artifact.",
+    "ar": "مرّر جانبًا لرؤية كل القطع.",
+    "description": "Comparison page (narrow windows): the table scrolls horizontally."
+  },
+  "cmpTraySlots": {
+    "en": "{count} of {max} selected",
+    "ar": "{count} من {max} مختارة",
+    "description": "Comparison tray: screen reader text for the slot indicator.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  }
+}

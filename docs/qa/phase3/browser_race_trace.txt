@@ -1,0 +1,21 @@
+Browser race trace (release build, headless Chrome, 1440x900, Arabic). Generated 2026-12-14T03:14:39Z by dbg_s7.mjs.
+Each run: open /search from the home page with semantics on, type 'سيرابيس', wait 120 ms, click the smallest node containing 'المعبود سيرابيس'.
+Times are performance.now() in the page (ms). The search URL update is debounced by 300 ms after typing.
+A run is a real race when the click comes less than 300 ms after typing starts; the expected result is /artifacts/ART-0003.
+A small target (w≈166, h=48) is a suggestion chip, not the result card: that run fills the search instead of opening the artifact (harness artifact).
+
+0 typed 7155 -> 7217 click 7343 {"x":1096.936767578125,"y":859,"w":166.125,"h":48} => /search ["8015 replaceState /search?q=سيرابيس"]
+1 typed 6036 -> 6039 click 6168 {"x":1096.936767578125,"y":859,"w":166.125,"h":48} => /search ["6561 replaceState /search?q=سيرابيس"]
+2 typed 5907 -> 5927 click 6448 {"x":720,"y":616.5,"w":1440,"h":233} => /artifacts/ART-0003 ["6489 replaceState /search?q=سيرابيس","7485 pushState /artifacts/ART-0003"]
+3 typed 6386 -> 6389 click 6752 {"x":720,"y":616.5,"w":1440,"h":233} => /artifacts/ART-0003 ["7162 replaceState /search?q=سيرابيس","7704 pushState /artifacts/ART-0003"]
+
+Reading of the run above: runs 0 and 1 clicked the suggestion chip (harness artifact); runs 2 and 3 clicked 541 and 366 ms after typing, after the 300 ms update, so they are not races (both opened the artifact correctly).
+
+Earlier run of the same script on the same build (output copied from the session log, 2026-12-14):
+0 typed 7355 -> 7377 click 7537 {"x":1096.936767578125,"y":859,"w":166.125,"h":48} => /search ["8320 replaceState /search?q=سيرابيس"]
+1 typed 6284 -> 6286 click 6544 {"x":720,"y":616.5,"w":1440,"h":233} => /artifacts/ART-0003 ["7359 replaceState /search?q=سيرابيس","7916 pushState /artifacts/ART-0003"]
+2 typed 7845 -> 8021 click 8151 {"x":720,"y":616.5,"w":1440,"h":233} => /artifacts/ART-0003 ["8601 replaceState /search?q=سيرابيس","8943 pushState /artifacts/ART-0003"]
+3 typed 7190 -> 7193 click 7447 {"x":720,"y":616.5,"w":1440,"h":233} => /artifacts/ART-0003 ["7909 replaceState /search?q=سيرابيس","8220 pushState /artifacts/ART-0003"]
+Runs 1 and 3 are real races: the click came 260 and 257 ms after typing, before the debounced URL update (which landed after the click), and the artifact stayed open.
+
+Conclusion: the browser confirms the behaviour when a race happens, but headless timing (0–1 s per simulated keystroke) cannot produce one on demand. The race is proven deterministically by the widget tests on a fake clock (search_screen_test, collection_screen_test), which fail when the fix is removed.

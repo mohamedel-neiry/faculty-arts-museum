@@ -1,0 +1,40 @@
+{
+  "note": "Google Stitch mockups for the expanded Phase 3 (liquid glass, appearance studio, three-item navigation, gallery mode, comparison, experience modes), generated with generate_screen_from_text in project projects/14399101758680967020 with design system assets/12549786240044492591. DESIGN REFERENCES ONLY, never implementation evidence. Prompts contained only real catalogue data; image areas are labelled placeholders. q02 was retried once after a network reset.",
+  "screens": [
+    {
+      "label": "q01_appearance_desktop",
+      "screenId": "4f7885bc79dd461eabe2ff072ac6be57",
+      "stitchTool": "generate_screen_from_text",
+      "screenshot": "screens/q01_appearance_desktop.png",
+      "html": "html/q01_appearance_desktop.html"
+    },
+    {
+      "label": "q02_home_mobile_nav",
+      "screenId": "6689bb94b10f412cad8ad5aa66a15d8f",
+      "stitchTool": "generate_screen_from_text",
+      "screenshot": "screens/q02_home_mobile_nav.png",
+      "html": "html/q02_home_mobile_nav.html"
+    },
+    {
+      "label": "q03_artifact_gallery_mode",
+      "screenId": "369bcfbec7d94cceb5bfffbd86ed0204",
+      "stitchTool": "generate_screen_from_text",
+      "screenshot": "screens/q03_artifact_gallery_mode.png",
+      "html": "html/q03_artifact_gallery_mode.html"
+    },
+    {
+      "label": "q04_compare_desktop",
+      "screenId": "8fb142d40a124f22a4c88bcbcfd200d1",
+      "stitchTool": "generate_screen_from_text",
+      "screenshot": "screens/q04_compare_desktop.png",
+      "html": "html/q04_compare_desktop.html"
+    },
+    {
+      "label": "q05_modes_sheet_mobile",
+      "screenId": "f854b1f6cf78426e823b404ff5d9a4da",
+      "stitchTool": "generate_screen_from_text",
+      "screenshot": "screens/q05_modes_sheet_mobile.png",
+      "html": "html/q05_modes_sheet_mobile.html"
+    }
+  ]
+}

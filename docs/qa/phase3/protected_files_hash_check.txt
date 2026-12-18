@@ -1,0 +1,9 @@
+Phase 3 protected-file check — 2026-12-14T02:26:44Z
+
+Expected (Phase 0/1 baseline):
+ad159361e57e41a8411585ffcc451b16330750b0677250830913b78f98d6b1f3  داتة متحف الكليه.pdf
+61cd91a7450af07b73b77fd31949fc9611e07784d3349cae72c541f3914ded5e  data/artifacts.draft.json
+
+Actual:
+ad159361e57e41a8411585ffcc451b16330750b0677250830913b78f98d6b1f3 *داتة متحف الكليه.pdf
+61cd91a7450af07b73b77fd31949fc9611e07784d3349cae72c541f3914ded5e *data/artifacts.draft.json

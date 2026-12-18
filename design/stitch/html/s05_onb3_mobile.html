@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>المتحف الرقمي — عِش تجربة المتحف رقمياً</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500&amp;family=Inter:wght@400;500&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-container": "#fed48d",
+            "on-error-container": "#93000a",
+            "on-secondary-container": "#795a1f",
+            "on-tertiary": "#ffffff",
+            "on-primary-fixed-variant": "#2a4d47",
+            "surface-container-high": "#f9e6c7",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed-variant": "#574237",
+            "on-background": "#241a07",
+            "on-surface": "#241a07",
+            "on-tertiary-container": "#a78c7e",
+            "inverse-on-surface": "#ffefd6",
+            "secondary-fixed": "#ffdea9",
+            "background": "#fff8f2",
+            "on-secondary-fixed": "#271900",
+            "tertiary-container": "#39261c",
+            "error": "#ba1a1a",
+            "surface-dim": "#ebd8ba",
+            "surface-container-low": "#fff2e0",
+            "tertiary-fixed": "#fcdccc",
+            "on-surface-variant": "#414846",
+            "surface-tint": "#42655f",
+            "outline": "#717976",
+            "error-container": "#ffdad6",
+            "tertiary-fixed-dim": "#dfc0b1",
+            "secondary": "#78591e",
+            "on-primary": "#ffffff",
+            "primary-fixed": "#c5eae2",
+            "outline-variant": "#c1c8c5",
+            "on-error": "#ffffff",
+            "tertiary": "#221209",
+            "primary-fixed-dim": "#a9cec6",
+            "surface-container-lowest": "#ffffff",
+            "secondary-fixed-dim": "#e9c07b",
+            "inverse-surface": "#3a2f1a",
+            "surface-variant": "#f3e0c2",
+            "surface-container-highest": "#f3e0c2",
+            "on-tertiary-fixed": "#28180e",
+            "inverse-primary": "#a9cec6",
+            "on-secondary-fixed-variant": "#5d4206",
+            "surface-bright": "#fff8f2",
+            "surface": "#fff8f2",
+            "surface-container": "#ffebcd",
+            "primary-container": "#0b302b",
+            "primary": "#001a16",
+            "on-primary-fixed": "#00201c",
+            "on-primary-container": "#759992"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Manrope"
+            ],
+            "display": [
+              "Manrope"
+            ],
+            "body": [
+              "Inter"
+            ],
+            "label": [
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+      background-color: #040F0D;
+      color: #EAD7B9;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-cairo {
+      font-family: 'Cairo', 'Manrope', sans-serif;
+    }
+
+    .font-ibm {
+      font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+    }
+
+    .midnight-canvas {
+      background-color: #040F0D;
+      background-image: radial-gradient(circle at 50% 28%, rgba(198, 160, 94, 0.05) 0%, rgba(11, 48, 43, 0.14) 40%, rgba(4, 15, 13, 1) 75%);
+    }
+
+    .midnight-glass-panel {
+      background: rgba(250, 243, 232, 0.05);
+      backdrop-filter: blur(32px);
+      -webkit-backdrop-filter: blur(32px);
+      border: 1px solid rgba(234, 215, 185, 0.10);
+      box-shadow: 0 24px 48px -12px rgba(4, 15, 13, 0.75);
+    }
+
+    .midnight-glass-chip {
+      background: rgba(250, 243, 232, 0.06);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(234, 215, 185, 0.12);
+    }
+
+    .vessel-silhouette {
+      background: linear-gradient(155deg, rgba(234, 215, 185, 0.22) 0%, rgba(198, 160, 94, 0.12) 38%, rgba(11, 48, 43, 0.55) 85%, rgba(4, 15, 13, 0.9) 100%);
+      box-shadow: inset 1px 1px 0 rgba(250, 243, 232, 0.14), inset -6px -10px 20px rgba(4, 15, 13, 0.65);
+    }
+
+    .vessel-neck {
+      background: linear-gradient(160deg, rgba(234, 215, 185, 0.20) 0%, rgba(11, 48, 43, 0.6) 80%);
+      box-shadow: inset 1px 1px 0 rgba(250, 243, 232, 0.14);
+    }
+
+    .pedestal-surface {
+      background: radial-gradient(ellipse at center, rgba(234, 215, 185, 0.11) 0%, rgba(11, 48, 43, 0.35) 65%, rgba(4, 15, 13, 0.9) 100%);
+      border: 1px solid rgba(234, 215, 185, 0.10);
+    }
+
+    .contact-shadow {
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.85) 0%, rgba(4, 15, 13, 0) 70%);
+    }
+
+    @keyframes subtle-rise {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-entrance {
+      animation: subtle-rise 700ms cubic-bezier(0.05, 0.7, 0.1, 1) forwards;
+    }
+
+    .animate-entrance-delayed {
+      opacity: 0;
+      animation: subtle-rise 700ms cubic-bezier(0.05, 0.7, 0.1, 1) 120ms forwards;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen flex items-center justify-center bg-[#040F0D]">
+<main class="w-full max-w-[390px] min-h-[844px] midnight-canvas relative flex flex-col justify-between px-6 pt-12 pb-8 overflow-hidden">
+<header class="w-full flex items-center justify-between min-h-[32px]">
+<span class="text-xs font-ibm text-[#EAD7B9]/50 tracking-normal">المتحف الرقمي</span>
+<span class="text-xs font-ibm text-[#EAD7B9]/40" dir="ltr">03 / 03</span>
+</header>
+<section class="relative flex-1 flex flex-col items-center justify-center my-4 animate-entrance">
+<div class="relative w-72 h-72 flex items-center justify-center">
+<div class="absolute w-64 h-24 rounded-full border border-[#EAD7B9]/15 translate-y-16 pointer-events-none"></div>
+<div class="absolute translate-y-[112px] z-20 flex items-center justify-center w-8 h-8 rounded-full midnight-glass-chip text-[#C6A05E]" title="تدوير النموذج">
+<span class="material-symbols-outlined text-[18px]" data-icon="360">360</span>
+</div>
+<div class="absolute top-6 left-2 z-20 midnight-glass-chip rounded-full px-3 py-1.5 flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-[#C6A05E]/80"></span>
+<span class="text-[11px] font-ibm text-[#EAD7B9]/85 leading-none">نموذج معاينة</span>
+</div>
+<div class="relative flex flex-col items-center justify-end cursor-grab active:cursor-grabbing select-none transition-transform duration-300 ease-out" id="vessel-stage" style="transform: rotateY(0deg);">
+<div class="w-14 h-2.5 rounded-full vessel-neck border border-[#EAD7B9]/15 mb-[-2px] z-10"></div>
+<div class="w-9 h-8 vessel-neck border-x border-[#EAD7B9]/10"></div>
+<div class="w-32 h-36 rounded-[48%_48%_42%_42%/58%_58%_42%_42%] vessel-silhouette border border-[#EAD7B9]/12 relative overflow-hidden">
+<div class="absolute top-3 right-5 w-6 h-24 rounded-full bg-gradient-to-b from-[#EAD7B9]/10 to-transparent blur-[2px]"></div>
+</div>
+<div class="w-16 h-3 rounded-b-lg vessel-neck border-x border-b border-[#EAD7B9]/10 mt-[-2px]"></div>
+<div class="w-24 h-4 rounded-full contact-shadow -mt-1 z-10"></div>
+<div class="w-40 h-10 rounded-[50%] pedestal-surface -mt-3 flex items-center justify-center">
+<div class="w-28 h-5 rounded-[50%] border border-[#EAD7B9]/10"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="w-full midnight-glass-panel rounded-[24px] p-6 flex flex-col gap-5 animate-entrance-delayed">
+<div class="flex flex-col gap-2.5">
+<span class="text-xs font-label text-[#C6A05E] font-medium tracking-wider" dir="ltr">03 / 03</span>
+<h1 class="font-cairo font-bold text-[24px] leading-[1.4] text-[#EAD7B9]">
+          عِش تجربة المتحف رقمياً
+        </h1>
+<p class="font-ibm text-[14px] leading-[1.7] text-[#EAD7B9]/80">
+          تجوّل في المعرض من أي مكان: عرض ثلاثي الأبعاد تفاعلي، ورموز QR تقودك مباشرة إلى صفحة كل قطعة.
+        </p>
+</div>
+<div class="flex items-center justify-between pt-2">
+<div aria-label="تقدم الجولة" class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-[#EAD7B9]/25"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-[#EAD7B9]/25"></span>
+<span class="w-6 h-1.5 rounded-full bg-[#C6A05E]"></span>
+</div>
+</div>
+<button class="w-full min-h-[48px] rounded-[16px] bg-[#C6A05E] hover:bg-[#d1ad6d] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 text-[#040F0D] font-cairo font-bold text-[15px] focus:outline-none focus:ring-2 focus:ring-[#EAD7B9] focus:ring-offset-2 focus:ring-offset-[#040F0D]" type="button">
+<span>ابدأ الجولة</span>
+</button>
+</section>
+</main>
+<script>
+    const stage = document.getElementById('vessel-stage');
+    let isDragging = false;
+    let startX = 0;
+    let currentRotation = 0;
+
+    stage.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      startX = e.clientX;
+      stage.setPointerCapture(e.pointerId);
+    });
+
+    stage.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const deltaX = e.clientX - startX;
+      const rotation = currentRotation + deltaX * 0.4;
+      stage.style.transform = `perspective(600px) rotateY(${rotation}deg)`;
+    });
+
+    stage.addEventListener('pointerup', (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      const deltaX = e.clientX - startX;
+      currentRotation += deltaX * 0.4;
+      stage.releasePointerCapture(e.pointerId);
+    });
+  </script>
+</body></html>

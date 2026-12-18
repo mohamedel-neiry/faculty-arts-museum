@@ -1,0 +1,197 @@
+{
+  "note": "Google Stitch mockups produced during Phase 2. They are DESIGN REFERENCES ONLY: not implementation evidence and not part of the app build. Text inside them may be placeholder copy written by Stitch; the Flutter app uses its own reviewed strings.",
+  "stitchProject": "projects/14399101758680967020",
+  "designSystemAsset": "assets/12549786240044492591",
+  "screens": [
+    {
+      "label": "s01_splash_desktop",
+      "screenId": "38767630cac443c78550dc4c98f69df2",
+      "title": "Splash — desktop (dark)",
+      "stitchTool": "generate",
+      "decision": "Adopted: arch, sun-disk/doorway emblem, hairline loader.",
+      "screenshot": "screens/s01_splash_desktop.png",
+      "html": "html/s01_splash_desktop.html",
+      "originalSize": "2560x2048",
+      "exportedSize": "1280x1024"
+    },
+    {
+      "label": "s02_splash_mobile",
+      "screenId": "65052ec958284a95af5c656a255cd346",
+      "title": "Splash — mobile",
+      "stitchTool": "generate",
+      "decision": "Adopted.",
+      "screenshot": "screens/s02_splash_mobile.png",
+      "html": "html/s02_splash_mobile.html",
+      "originalSize": "780x1768",
+      "exportedSize": "390x884"
+    },
+    {
+      "label": "s03_onb1_mobile",
+      "screenId": "67dd0be5a4b0408588e604d84e05f0f6",
+      "title": "Onboarding 1 — mobile (light)",
+      "stitchTool": "generate",
+      "decision": "Reference; layout superseded by r3 variant 1.",
+      "screenshot": "screens/s03_onb1_mobile.png",
+      "html": "html/s03_onb1_mobile.html",
+      "originalSize": "780x1768",
+      "exportedSize": "390x884"
+    },
+    {
+      "label": "s04_onb2_mobile",
+      "screenId": "7984c3112848454287ea97945e48ee76",
+      "title": "Onboarding 2 — mobile (dark)",
+      "stitchTool": "generate",
+      "decision": "Adopted idea: vitrine of fanned glass cards.",
+      "screenshot": "screens/s04_onb2_mobile.png",
+      "html": "html/s04_onb2_mobile.html",
+      "originalSize": "780x1768",
+      "exportedSize": "390x884"
+    },
+    {
+      "label": "s05_onb3_mobile",
+      "screenId": "50d247504e194f1486ee3a6a50675580",
+      "title": "Onboarding 3 — mobile (midnight)",
+      "stitchTool": "generate",
+      "decision": "Adopted idea: 3D object with a \"preview model\" chip.",
+      "screenshot": "screens/s05_onb3_mobile.png",
+      "html": "html/s05_onb3_mobile.html",
+      "originalSize": "780x1768",
+      "exportedSize": "390x884"
+    },
+    {
+      "label": "s06_onb_desktop",
+      "screenId": "ffb96ef3029340d4ad33a2fb6ca947b5",
+      "title": "Onboarding — desktop split layout",
+      "stitchTool": "generate",
+      "decision": "Adopted for laptop/desktop.",
+      "screenshot": "screens/s06_onb_desktop.png",
+      "html": "html/s06_onb_desktop.html",
+      "originalSize": "2560x2048",
+      "exportedSize": "1280x1024"
+    },
+    {
+      "label": "s09_overlays_mobile",
+      "screenId": "d91630c6efcf48608558d6466625a513",
+      "title": "Dialog + bottom sheet — mobile",
+      "stitchTool": "generate",
+      "decision": "Adopted: confirm dialog, sheet with settings tiles.",
+      "screenshot": "screens/s09_overlays_mobile.png",
+      "html": "html/s09_overlays_mobile.html",
+      "originalSize": "780x1768",
+      "exportedSize": "390x884"
+    },
+    {
+      "label": "s10_viewer_desktop",
+      "screenId": "addefd13d0ee4df6a8147e8948ea9fc2",
+      "title": "3D viewer — desktop",
+      "stitchTool": "generate",
+      "decision": "Adopted: stage, preview chip, floating control bar, info panel.",
+      "screenshot": "screens/s10_viewer_desktop.png",
+      "html": "html/s10_viewer_desktop.html",
+      "originalSize": "2560x2048",
+      "exportedSize": "1280x1024"
+    },
+    {
+      "label": "s11_viewer_mobile",
+      "screenId": "9f41e4a62c6e47b886df230fa659807a",
+      "title": "3D viewer — mobile",
+      "stitchTool": "generate",
+      "decision": "Adopted.",
+      "screenshot": "screens/s11_viewer_mobile.png",
+      "html": "html/s11_viewer_mobile.html",
+      "originalSize": "780x1768",
+      "exportedSize": "390x884"
+    },
+    {
+      "label": "s12_ds_tablet",
+      "screenId": "a59a3acf98ba4503be933a7ccb4f309b",
+      "title": "Design system — tablet with rail",
+      "stitchTool": "generate",
+      "decision": "Adopted: compact rail on tablets.",
+      "screenshot": "screens/s12_ds_tablet.png",
+      "html": "html/s12_ds_tablet.html",
+      "originalSize": "2560x2048",
+      "exportedSize": "1280x1024"
+    },
+    {
+      "label": "r1_edit_content_1",
+      "screenId": "36982ef0b27d473291e8ffb9182537e2",
+      "title": "Foundations — desktop (refined: invented text removed)",
+      "stitchTool": "edit_screens",
+      "decision": "Adopted: palette, typography, glass levels, spacing.",
+      "screenshot": "screens/r1_edit_content_1.png",
+      "html": "html/r1_edit_content_1.html",
+      "originalSize": "2560x5994",
+      "exportedSize": "1280x2997"
+    },
+    {
+      "label": "r1_edit_content_2",
+      "screenId": "3fa68e8bb6d044e1a5cf9b76a668b6aa",
+      "title": "Components — desktop (refined: invented text removed)",
+      "stitchTool": "edit_screens",
+      "decision": "Adopted: 16 px buttons, circular icon buttons, pill search, settings tiles, states.",
+      "screenshot": "screens/r1_edit_content_2.png",
+      "html": "html/r1_edit_content_2.html",
+      "originalSize": "2560x3510",
+      "exportedSize": "1280x1755"
+    },
+    {
+      "label": "r2_viewer_themes_1",
+      "screenId": "a3efa45b97a34f6696d4225e37ba5d22",
+      "title": "3D viewer — colour-scheme variant 1",
+      "stitchTool": "generate_variants",
+      "decision": "Theme study.",
+      "screenshot": "screens/r2_viewer_themes_1.png",
+      "html": "html/r2_viewer_themes_1.html",
+      "originalSize": "2560x2050",
+      "exportedSize": "1280x1025"
+    },
+    {
+      "label": "r2_viewer_themes_2",
+      "screenId": "8c830ad09b6c411196d1462bfb016e03",
+      "title": "3D viewer — colour-scheme variant 2",
+      "stitchTool": "generate_variants",
+      "decision": "Theme study.",
+      "screenshot": "screens/r2_viewer_themes_2.png",
+      "html": "html/r2_viewer_themes_2.html",
+      "originalSize": "2560x2050",
+      "exportedSize": "1280x1025"
+    },
+    {
+      "label": "r3_onb_layouts_1",
+      "screenId": "c26d448bbcc04efbb6432ea2363ffafe",
+      "title": "Onboarding — layout variant 1 (floating architectural composition)",
+      "stitchTool": "generate_variants",
+      "decision": "ADOPTED for mobile onboarding.",
+      "screenshot": "screens/r3_onb_layouts_1.png",
+      "html": "html/r3_onb_layouts_1.html",
+      "originalSize": "780x1768",
+      "exportedSize": "390x884"
+    },
+    {
+      "label": "r3_onb_layouts_2",
+      "screenId": "ab8b66dff0cc4cfaa0b2ee8bf908834b",
+      "title": "Onboarding — layout variant 2 (open layout)",
+      "stitchTool": "generate_variants",
+      "decision": "Not adopted.",
+      "screenshot": "screens/r3_onb_layouts_2.png",
+      "html": "html/r3_onb_layouts_2.html",
+      "originalSize": "780x1768",
+      "exportedSize": "390x884"
+    }
+  ],
+  "excludedFirstDrafts": [
+    {
+      "label": "s07_ds_foundations_desktop",
+      "screenId": "174f9c7f4c30448cbb970485e74e9d6b",
+      "title": "Foundations — first draft",
+      "reason": "Contained Stitch-invented sample records; replaced by r1_edit_content_1."
+    },
+    {
+      "label": "s08_ds_components_desktop",
+      "screenId": "86ecdd6057ff4077a6ac7cf65fe2ac75",
+      "title": "Components — first draft",
+      "reason": "Contained Stitch-invented sample records; replaced by r1_edit_content_2."
+    }
+  ]
+}
