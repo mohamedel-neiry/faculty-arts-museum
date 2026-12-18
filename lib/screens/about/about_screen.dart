@@ -9,9 +9,10 @@ import 'widgets/about_sections.dart';
 
 /// About the museum (spec §11, R11).
 ///
-/// The editorial texts (introduction, mission, educational importance,
-/// faculty and university) must come from the faculty and have not been
-/// supplied, so every chapter is a clearly marked placeholder. The other
+/// The four chapters (introduction, mission, educational importance,
+/// faculty and university) show the official text supplied by the Faculty
+/// of Arts. The pull quote above them is still awaiting a quotation from
+/// the faculty, so it remains a clearly marked placeholder. The other
 /// sections state only verifiable facts about this website, with figures
 /// counted from the loaded collection. Nothing is said about whether the
 /// objects are originals or replicas, or about what the faculty holds

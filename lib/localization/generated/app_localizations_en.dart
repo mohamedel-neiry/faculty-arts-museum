@@ -1164,14 +1164,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aboutPlaceholderTag => 'Placeholder';
 
   @override
-  String get aboutPlaceholderBody =>
-      'Text to be supplied by the Faculty of Arts.';
-
-  @override
-  String get aboutPlaceholderNote =>
-      'This section is waiting for the official text. Nothing has been written in its place.';
-
-  @override
   String get aboutQuotePlaceholder =>
       'A quotation chosen by the Faculty of Arts will appear here.';
 
@@ -1179,11 +1171,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aboutChaptersEyebrow => 'The museum\'s story';
 
   @override
-  String get aboutChaptersTitle => 'Four chapters awaiting their text';
+  String get aboutChaptersTitle => 'Four chapters of the museum\'s story';
 
   @override
   String get aboutChaptersLead =>
-      'The Faculty of Arts will supply the official texts. Until then, every chapter is clearly marked as a placeholder.';
+      'The official text supplied by the Faculty of Arts.';
 
   @override
   String aboutChapterNumber(int number) {
@@ -3160,4 +3152,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutAdminLoginLabel => 'Admin Login';
+
+  @override
+  String get aboutChapterIntroductionBody =>
+      'The Educational Archaeology Museum at the Faculty of Arts, Kafr El-Sheikh University, stands as a scientific and cultural landmark reflecting the depth of human history and the grandeur of successive civilizations. It houses archaeological pieces that reflect the richness and diversity of our cultural heritage, forming a window of knowledge that links the present to the roots of the past, and embodying the value of antiquities as a living witness to human creativity across the ages.';
+
+  @override
+  String get aboutChapterMissionBody =>
+      'The museum seeks to instil archaeological and cultural awareness, safeguard humanity\'s heritage, and highlight its historical and cultural value, through an educational experience that bridges the authenticity of the past with the demands of scientific research — helping to prepare a generation conscious of the importance of preserving cultural identity.';
+
+  @override
+  String get aboutChapterEducationBody =>
+      'The museum\'s educational importance stems from its role in turning theoretical knowledge into a rich, hands-on scientific experience, allowing students to study archaeological pieces, learn their artistic and historical characteristics, and develop skills of observation, analysis and research — all of which raises the quality of education and the academic standard.';
+
+  @override
+  String get aboutChapterFacultyBody =>
+      'Kafr El-Sheikh University is one of the distinguished educational institutions striving for excellence in education, scientific research and community service. The Faculty of Arts stands as a beacon of the humanities and cultural sciences, contributing to building cultural and intellectual awareness and preparing scholars capable of studying and preserving history and heritage. The Archaeology Museum at the faculty reflects this role, serving as a link between academic knowledge and the civilizational evidence that preserves the memory of the past for generations to come.';
 }

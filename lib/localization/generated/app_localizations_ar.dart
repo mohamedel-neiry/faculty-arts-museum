@@ -1163,24 +1163,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get aboutPlaceholderTag => 'نص مؤقت';
 
   @override
-  String get aboutPlaceholderBody => 'تُقدِّم كلية الآداب هذا النص لاحقًا.';
-
-  @override
-  String get aboutPlaceholderNote =>
-      'هذا القسم في انتظار النص الرسمي، ولم يُكتب أي نص بديل عنه.';
-
-  @override
   String get aboutQuotePlaceholder => 'سيظهر هنا اقتباس تختاره كلية الآداب.';
 
   @override
   String get aboutChaptersEyebrow => 'حكاية المتحف';
 
   @override
-  String get aboutChaptersTitle => 'أربعة فصول في انتظار نصوصها';
+  String get aboutChaptersTitle => 'أربعة فصول من حكاية المتحف';
 
   @override
-  String get aboutChaptersLead =>
-      'ستقدّم كلية الآداب النصوص الرسمية، وإلى ذلك الحين يحمل كل فصل علامة واضحة بأنه نص مؤقت.';
+  String get aboutChaptersLead => 'النصوص الرسمية التي قدّمتها كلية الآداب.';
 
   @override
   String aboutChapterNumber(int number) {
@@ -3180,4 +3172,20 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aboutAdminLoginLabel => 'دخول الإدارة';
+
+  @override
+  String get aboutChapterIntroductionBody =>
+      'يمثل متحف الآثار التعليمي بكلية الآداب جامعة كفر الشيخ صرحًا علميًا وثقافيًا يجسد عمق التاريخ الإنساني وعراقة الحضارات المتعاقبة، ويحتضن نماذج أثرية تعكس ثراء التراث الحضاري وتنوعه، ليكون نافذة معرفية تربط الحاضر بجذور الماضي، وتجسد قيمة الآثار بوصفها شاهدًا حيًا على إبداع الإنسان عبر العصور.';
+
+  @override
+  String get aboutChapterMissionBody =>
+      'يسعى المتحف إلى ترسيخ الوعي الأثري والحضاري، وصون التراث الإنساني والتعريف بقيمته التاريخية والثقافية، من خلال تقديم تجربة معرفية تجمع بين أصالة الماضي ومتطلبات البحث العلمي، وتسهم في إعداد جيل واعٍ بأهمية الحفاظ على الهوية الحضارية.';
+
+  @override
+  String get aboutChapterEducationBody =>
+      'تنبع الأهمية التعليمية للمتحف من دوره في تحويل المعرفة النظرية إلى تجربة علمية وتطبيقية ثرية، تتيح للطلاب دراسة المقتنيات الأثرية والتعرف على خصائصها الفنية والتاريخية، وتنمية مهارات الملاحظة والتحليل والبحث، بما يعزز جودة العملية التعليمية ويرتقي بالمستوى الأكاديمي.';
+
+  @override
+  String get aboutChapterFacultyBody =>
+      'تُعد جامعة كفر الشيخ من الصروح التعليمية المتميزة التي تسعى إلى تحقيق الريادة في التعليم والبحث العلمي وخدمة المجتمع، وتأتي كلية الآداب باعتبارها منارة للعلوم الإنسانية والحضارية، تسهم في بناء الوعي الثقافي والمعرفي، وإعداد كوادر علمية قادرة على دراسة التاريخ والتراث وصونهما، ويأتي متحف الآثار بالكلية ليعكس هذا الدور، باعتباره حلقة وصل بين المعرفة الأكاديمية والشواهد الحضارية التي تحفظ ذاكرة الماضي للأجيال القادمة.';
 }

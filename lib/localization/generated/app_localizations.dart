@@ -2177,18 +2177,6 @@ abstract class AppLocalizations {
   /// **'Placeholder'**
   String get aboutPlaceholderTag;
 
-  /// About page: body of a placeholder chapter (spec R11: the text comes from the owner).
-  ///
-  /// In en, this message translates to:
-  /// **'Text to be supplied by the Faculty of Arts.'**
-  String get aboutPlaceholderBody;
-
-  /// About page: explanation under a placeholder chapter.
-  ///
-  /// In en, this message translates to:
-  /// **'This section is waiting for the official text. Nothing has been written in its place.'**
-  String get aboutPlaceholderNote;
-
   /// About page: placeholder for the large pull quote (no quotation is invented).
   ///
   /// In en, this message translates to:
@@ -2204,13 +2192,13 @@ abstract class AppLocalizations {
   /// About page: title of the chapters section.
   ///
   /// In en, this message translates to:
-  /// **'Four chapters awaiting their text'**
+  /// **'Four chapters of the museum\'s story'**
   String get aboutChaptersTitle;
 
   /// About page: lead of the chapters section.
   ///
   /// In en, this message translates to:
-  /// **'The Faculty of Arts will supply the official texts. Until then, every chapter is clearly marked as a placeholder.'**
+  /// **'The official text supplied by the Faculty of Arts.'**
   String get aboutChaptersLead;
 
   /// About page: chapter eyebrow.
@@ -5560,6 +5548,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Admin Login'**
   String get aboutAdminLoginLabel;
+
+  /// About page: official text of the Introduction chapter, supplied by the Faculty of Arts.
+  ///
+  /// In en, this message translates to:
+  /// **'The Educational Archaeology Museum at the Faculty of Arts, Kafr El-Sheikh University, stands as a scientific and cultural landmark reflecting the depth of human history and the grandeur of successive civilizations. It houses archaeological pieces that reflect the richness and diversity of our cultural heritage, forming a window of knowledge that links the present to the roots of the past, and embodying the value of antiquities as a living witness to human creativity across the ages.'**
+  String get aboutChapterIntroductionBody;
+
+  /// About page: official text of the Mission chapter, supplied by the Faculty of Arts.
+  ///
+  /// In en, this message translates to:
+  /// **'The museum seeks to instil archaeological and cultural awareness, safeguard humanity\'s heritage, and highlight its historical and cultural value, through an educational experience that bridges the authenticity of the past with the demands of scientific research — helping to prepare a generation conscious of the importance of preserving cultural identity.'**
+  String get aboutChapterMissionBody;
+
+  /// About page: official text of the Educational importance chapter, supplied by the Faculty of Arts.
+  ///
+  /// In en, this message translates to:
+  /// **'The museum\'s educational importance stems from its role in turning theoretical knowledge into a rich, hands-on scientific experience, allowing students to study archaeological pieces, learn their artistic and historical characteristics, and develop skills of observation, analysis and research — all of which raises the quality of education and the academic standard.'**
+  String get aboutChapterEducationBody;
+
+  /// About page: official text of the Faculty and university chapter, supplied by the Faculty of Arts.
+  ///
+  /// In en, this message translates to:
+  /// **'Kafr El-Sheikh University is one of the distinguished educational institutions striving for excellence in education, scientific research and community service. The Faculty of Arts stands as a beacon of the humanities and cultural sciences, contributing to building cultural and intellectual awareness and preparing scholars capable of studying and preserving history and heritage. The Archaeology Museum at the faculty reflects this role, serving as a link between academic knowledge and the civilizational evidence that preserves the memory of the past for generations to come.'**
+  String get aboutChapterFacultyBody;
 }
 
 class _AppLocalizationsDelegate

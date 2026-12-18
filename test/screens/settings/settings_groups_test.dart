@@ -1,4 +1,3 @@
-import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -18,7 +17,7 @@ import '../../helpers/test_app.dart';
 
 /// The unified Settings page: every preference group is present and really
 /// changes (and persists) its own preference without touching the others,
-/// the saved values come back after a reload, and the credit stays last.
+/// and the saved values come back after a reload.
 
 const Size tallDesktop = Size(1440, 3200);
 const Size phone = Size(390, 844);
@@ -75,7 +74,7 @@ T selectedOf<T>(WidgetTester tester, String key) =>
     tester.widget<GlassSegmentedControl<T>>(find.byKey(ValueKey(key))).selected;
 
 void main() {
-  testWidgets('every preference group is present, titled and ordered, with the credit last', (tester) async {
+  testWidgets('every preference group is present and titled and ordered', (tester) async {
     await openSettings(tester);
     for (final String key in groupKeys) {
       expect(find.byKey(ValueKey(key)), findsOneWidget, reason: key);
@@ -88,6 +87,9 @@ void main() {
     final double appearanceTop = tester.getTopLeft(find.byKey(const ValueKey('settings-appearance'))).dy;
     expect(experienceTop, lessThan(appearanceTop));
 
+    // No developer credit anywhere on the page: it was removed, with no
+    // replacement attribution text.
+    expect(find.byKey(const ValueKey('developer-credit')), findsNothing);
     final ScrollableState state = tester.state<ScrollableState>(
       find.descendant(of: find.byType(PublicPage), matching: find.byType(Scrollable)).first,
     );
@@ -95,24 +97,7 @@ void main() {
       state.position.jumpTo(state.position.maxScrollExtent);
       await tester.pump(const Duration(milliseconds: 100));
     }
-    final Finder credit = find.byKey(const ValueKey('developer-credit'));
-    expect(credit, findsOneWidget);
-    final double creditTop = tester.getTopLeft(credit).dy;
-    for (final String key in [...groupKeys, 'settings-review-tools', 'footer-settings']) {
-      final Finder group = find.byKey(ValueKey(key));
-      if (group.evaluate().isEmpty) continue; // scrolled out of the built range: above
-      expect(creditTop, greaterThan(tester.getBottomLeft(group).dy), reason: key);
-    }
-    // Nothing is painted below the credit.
-    final Rect creditRect = tester.getRect(credit);
-    final Iterable<RenderParagraph> paragraphs = tester.renderObjectList<RenderParagraph>(
-      find.descendant(of: find.byType(PublicPage), matching: find.byType(RichText)),
-    );
-    for (final RenderParagraph paragraph in paragraphs) {
-      if (!paragraph.attached || !paragraph.hasSize) continue;
-      final double top = paragraph.localToGlobal(Offset.zero).dy;
-      expect(top, lessThanOrEqualTo(creditRect.bottom), reason: paragraph.text.toPlainText());
-    }
+    expect(find.byKey(const ValueKey('developer-credit')), findsNothing);
   });
 
   testWidgets('experience mode is chosen here, applied at once and persisted', (tester) async {

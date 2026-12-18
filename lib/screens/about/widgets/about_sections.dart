@@ -137,12 +137,14 @@ class PullQuotePlaceholder extends StatelessWidget {
   }
 }
 
-/// One About chapter whose official text has not been supplied.
-class ChapterPlaceholderCard extends StatelessWidget {
-  const ChapterPlaceholderCard({super.key, required this.number, required this.title});
+/// One About chapter, showing its official text as supplied by the
+/// Faculty of Arts.
+class ChapterCard extends StatelessWidget {
+  const ChapterCard({super.key, required this.number, required this.title, required this.body});
 
   final int number;
   final String title;
+  final String body;
 
   @override
   Widget build(BuildContext context) {
@@ -156,40 +158,19 @@ class ChapterPlaceholderCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Row(
-            children: [
-              Expanded(child: Text(l10n.aboutChapterNumber(number), style: AppTypography.eyebrow(context))),
-              const SizedBox(width: AppSpacing.sm),
-              const PlaceholderTag(),
-            ],
-          ),
+          Text(l10n.aboutChapterNumber(number), style: AppTypography.eyebrow(context)),
           const SizedBox(height: AppSpacing.md),
           Semantics(header: true, child: Text(title, style: theme.textTheme.headlineMedium)),
           const SizedBox(height: AppSpacing.md),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(AppSpacing.md),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(AppRadii.md),
-              border: Border.all(color: colors.hairline),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(l10n.aboutPlaceholderBody, style: theme.textTheme.titleSmall),
-                const SizedBox(height: AppSpacing.xs),
-                Text(l10n.aboutPlaceholderNote, style: theme.textTheme.bodySmall?.copyWith(color: colors.mutedText)),
-              ],
-            ),
-          ),
+          Text(body, style: theme.textTheme.bodyLarge?.copyWith(color: colors.mutedText, height: 1.6)),
         ],
       ),
     );
   }
 }
 
-/// The four chapters (spec R11), all placeholders until the faculty
-/// supplies the texts. Wide windows offset the second column.
+/// The four chapters (spec R11), with their official text as supplied by
+/// the Faculty of Arts. Wide windows offset the second column.
 class AboutChapters extends StatelessWidget {
   const AboutChapters({super.key});
 
@@ -203,8 +184,14 @@ class AboutChapters extends StatelessWidget {
       l10n.aboutChapterEducation,
       l10n.aboutChapterFaculty,
     ];
+    final List<String> bodies = [
+      l10n.aboutChapterIntroductionBody,
+      l10n.aboutChapterMissionBody,
+      l10n.aboutChapterEducationBody,
+      l10n.aboutChapterFacultyBody,
+    ];
     final List<Widget> cards = [
-      for (int i = 0; i < titles.length; i++) ChapterPlaceholderCard(number: i + 1, title: titles[i]),
+      for (int i = 0; i < titles.length; i++) ChapterCard(number: i + 1, title: titles[i], body: bodies[i]),
     ];
     final Widget heading = EditorialHeading(
       eyebrow: l10n.aboutChaptersEyebrow,
@@ -325,7 +312,7 @@ class AboutPrinciples extends StatelessWidget {
       (Icons.menu_book_outlined, l10n.aboutFactVerbatimTitle, l10n.aboutFactVerbatimBody),
       (Icons.category_outlined, l10n.aboutFactCategoriesTitle, l10n.aboutFactCategoriesBody),
       (Icons.photo_camera_outlined, l10n.aboutFactMediaTitle, l10n.aboutFactMediaBody),
-      (Icons.translate, l10n.aboutFactEnglishTitle, l10n.aboutFactEnglishBody),
+      (Icons.translate_outlined, l10n.aboutFactEnglishTitle, l10n.aboutFactEnglishBody),
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -410,7 +397,7 @@ class AboutHowTo extends StatelessWidget {
         action: link('about-link-collection', l10n.exploreCollection, AppRoute.collection),
       ),
       _InfoCard(
-        icon: Icons.search,
+        icon: Icons.search_outlined,
         title: l10n.aboutHowSearchTitle,
         body: l10n.aboutHowSearchBody,
         action: link('about-link-search', l10n.aboutOpenSearch, AppRoute.search),

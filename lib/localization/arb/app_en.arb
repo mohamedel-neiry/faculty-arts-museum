@@ -1562,14 +1562,6 @@
   "@aboutPlaceholderTag": {
     "description": "About page: tag marking a block whose official text has not been supplied."
   },
-  "aboutPlaceholderBody": "Text to be supplied by the Faculty of Arts.",
-  "@aboutPlaceholderBody": {
-    "description": "About page: body of a placeholder chapter (spec R11: the text comes from the owner)."
-  },
-  "aboutPlaceholderNote": "This section is waiting for the official text. Nothing has been written in its place.",
-  "@aboutPlaceholderNote": {
-    "description": "About page: explanation under a placeholder chapter."
-  },
   "aboutQuotePlaceholder": "A quotation chosen by the Faculty of Arts will appear here.",
   "@aboutQuotePlaceholder": {
     "description": "About page: placeholder for the large pull quote (no quotation is invented)."
@@ -1578,11 +1570,11 @@
   "@aboutChaptersEyebrow": {
     "description": "About page: eyebrow of the chapters section."
   },
-  "aboutChaptersTitle": "Four chapters awaiting their text",
+  "aboutChaptersTitle": "Four chapters of the museum's story",
   "@aboutChaptersTitle": {
     "description": "About page: title of the chapters section."
   },
-  "aboutChaptersLead": "The Faculty of Arts will supply the official texts. Until then, every chapter is clearly marked as a placeholder.",
+  "aboutChaptersLead": "The official text supplied by the Faculty of Arts.",
   "@aboutChaptersLead": {
     "description": "About page: lead of the chapters section."
   },
@@ -4165,5 +4157,21 @@
   "aboutAdminLoginLabel": "Admin Login",
   "@aboutAdminLoginLabel": {
     "description": "About page only, at the very bottom: a quiet link to the administrator sign-in screen. Not shown anywhere else in the public site."
+  },
+  "aboutChapterIntroductionBody": "The Educational Archaeology Museum at the Faculty of Arts, Kafr El-Sheikh University, stands as a scientific and cultural landmark reflecting the depth of human history and the grandeur of successive civilizations. It houses archaeological pieces that reflect the richness and diversity of our cultural heritage, forming a window of knowledge that links the present to the roots of the past, and embodying the value of antiquities as a living witness to human creativity across the ages.",
+  "@aboutChapterIntroductionBody": {
+    "description": "About page: official text of the Introduction chapter, supplied by the Faculty of Arts."
+  },
+  "aboutChapterMissionBody": "The museum seeks to instil archaeological and cultural awareness, safeguard humanity's heritage, and highlight its historical and cultural value, through an educational experience that bridges the authenticity of the past with the demands of scientific research — helping to prepare a generation conscious of the importance of preserving cultural identity.",
+  "@aboutChapterMissionBody": {
+    "description": "About page: official text of the Mission chapter, supplied by the Faculty of Arts."
+  },
+  "aboutChapterEducationBody": "The museum's educational importance stems from its role in turning theoretical knowledge into a rich, hands-on scientific experience, allowing students to study archaeological pieces, learn their artistic and historical characteristics, and develop skills of observation, analysis and research — all of which raises the quality of education and the academic standard.",
+  "@aboutChapterEducationBody": {
+    "description": "About page: official text of the Educational importance chapter, supplied by the Faculty of Arts."
+  },
+  "aboutChapterFacultyBody": "Kafr El-Sheikh University is one of the distinguished educational institutions striving for excellence in education, scientific research and community service. The Faculty of Arts stands as a beacon of the humanities and cultural sciences, contributing to building cultural and intellectual awareness and preparing scholars capable of studying and preserving history and heritage. The Archaeology Museum at the faculty reflects this role, serving as a link between academic knowledge and the civilizational evidence that preserves the memory of the past for generations to come.",
+  "@aboutChapterFacultyBody": {
+    "description": "About page: official text of the Faculty and university chapter, supplied by the Faculty of Arts."
   }
 }
